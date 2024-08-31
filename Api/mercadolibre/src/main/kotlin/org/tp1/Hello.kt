@@ -1,4 +1,4 @@
-package org.example
+package org.tp1
 
 import io.javalin.Javalin
 
