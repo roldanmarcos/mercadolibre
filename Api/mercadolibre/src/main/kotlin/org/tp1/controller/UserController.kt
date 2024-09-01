@@ -1,9 +1,10 @@
 package org.tp1.controller
 
+import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
-import org.eclipse.jetty.server.handler.ContextHandler
-import org.tp1.dto.LoginBodyDTO
-import org.tp1.dto.UserDTO
+import model.DraftNewUser
+import model.UserException
+import org.tp1.dto.*
 import service.MercadoLibreService
 
 class UserController {
@@ -11,14 +12,15 @@ class UserController {
     private val mercadoLibreService = MercadoLibreService()
 
     fun login(ctx: Context) {
+
         // Extraemos los datos del cuerpo de la petición en un DTO
-        val loginBody = ctx.body<LoginBodyDTO>()
+        val loginBody = ctx.bodyAsClass(LoginBodyDTO::class.java)
 
         try {
             // Intentamos obtener el usuario con las credenciales proporcionadas
             val user = mercadoLibreService.getUser(loginBody.email, loginBody.password)
 
-            // Aca definimos lo que quieremos devolver, por ejemplo, una respuesta con un token de sesión
+            // Devolvemos una respuesta con un token de sesión o un mensaje de éxito
             ctx.status(200).json(mapOf("message" to "Login successful", "user" to user))
         } catch (ex: UserException) {
             // Manejamos el caso en que el usuario no se encuentre o las credenciales sean incorrectas
@@ -27,8 +29,11 @@ class UserController {
     }
 
     fun register(ctx: Context) {
+
+
+
         // Extraer los datos del cuerpo de la petición en un DTO
-        val registerBody = ctx.body<RegisterBodyDTO>()
+        val registerBody = ctx.bodyAsClass(RegisterBodyDTO::class.java)
 
         try {
             // Crear un DraftNewUser con los datos del DTO
@@ -42,8 +47,12 @@ class UserController {
             // Registrar al nuevo usuario utilizando el servicio
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
 
+            val purchaseHistory = PurchaseHistoryDTO(mutableListOf(), )
+
+            val user = UserDTO(newUser.id, newUser.name, newUser.email, newUser.image, purchaseHistory, )
+
             // Devolver una respuesta exitosa con los datos del nuevo usuario
-            ctx.status(201).json(mapOf("message" to "User registered successfully", "user" to newUser))
+            ctx.status(200).json(simpleUser)
 
         } catch (ex: UserException) {
             // Manejar el caso en que el registro falle, por ejemplo, si el email ya está registrado
@@ -53,17 +62,21 @@ class UserController {
 
     fun getUser(ctx: Context) {
         try {
-            // Extraer el id del usuario desde los parámetros de la ruta
-            val userId = ctx.pathParam("id")
+            // Extraer el email y password de los parámetros de la ruta o del query string
+            val email = ctx.queryParam("email") ?: throw BadRequestResponse("Email is required")
+            val password = ctx.queryParam("password") ?: throw BadRequestResponse("Password is required")
 
-            // Obtener el usuario utilizando el servicio
-            val user = mercadoLibreService.getUser(userId)
+            // Obtener el usuario utilizando el método getUser que recibe email y password
+            val user = mercadoLibreService.getUser(email, password)
 
             // Devolver el usuario encontrado en formato JSON
             ctx.json(user)
         } catch (ex: UserException) {
             // Manejar el caso en que el usuario no sea encontrado
             ctx.status(404).json(mapOf("message" to ex.message))
+        } catch (ex: BadRequestResponse) {
+            // Manejar el caso de un parámetro faltante o incorrecto
+            ctx.status(400).json(mapOf("message" to ex.message))
         }
     }
 
