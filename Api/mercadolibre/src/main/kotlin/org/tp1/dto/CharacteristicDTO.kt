@@ -1,4 +1,3 @@
 package org.tp1.dto
 
-class CharacteristicDTO {
-}
+class CharacteristicDTO (val name: String, val value: String)

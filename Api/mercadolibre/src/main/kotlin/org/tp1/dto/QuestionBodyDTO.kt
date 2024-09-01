@@ -1,4 +1,3 @@
 package org.tp1.dto
 
-class QuestionBodyDTO {
-}
+class QuestionBodyDTO (val text: String)

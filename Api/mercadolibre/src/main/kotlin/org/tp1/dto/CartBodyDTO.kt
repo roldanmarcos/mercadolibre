@@ -1,4 +1,3 @@
 package org.tp1.dto
 
-class CartBodyDTO {
-}
+class CartBodyDTO (val productId: String, val amount: Int)

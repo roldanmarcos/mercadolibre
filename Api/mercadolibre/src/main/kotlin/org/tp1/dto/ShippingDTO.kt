@@ -1,4 +1,6 @@
 package org.tp1.dto
 
-class ShippingDTO {
-}
+import java.time.LocalDate
+
+
+class ShippingDTO(val method: String, val cost: Double, val estimatedDelivery: LocalDate)
