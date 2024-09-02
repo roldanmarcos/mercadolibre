@@ -1,5 +1,5 @@
 package org.tp1.token
-
+/*
 import com.auth0.jwt.JWT
 import com.auth0.jwt.JWTCreator
 import com.auth0.jwt.algorithms.Algorithm
@@ -11,4 +11,4 @@ class UserGenerator : JWTGenerator<User> {
             .withClaim("id", user.id)
         return token.sign(alg)
     }
-}
+}*/

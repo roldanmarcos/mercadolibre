@@ -13,7 +13,7 @@ class MercadoLibre {
     private val mercadoLibre = initSystem()
     private val userController = UserController(mercadoLibre)
     private val productController = ProductController(mercadoLibre)
-    private val categoryController = CategoryController()
+    private val categoryController = CategoryController(mercadoLibre)
     private val cartController = CartController()
 
 
@@ -64,12 +64,12 @@ class MercadoLibre {
 //                    get(productController::searchProducts)
 //                }
 //                //rutas de las categorias
-//                path("/categories") {
-//                    get(categoryController::getCategories)
-//                    path("{id}") {
-//                        get(categoryController::getCategoryByID)
-//                    }
-//                }
+                path("categories") {
+                    get(categoryController::getCategories)
+                   path("{id}") {
+                       get(categoryController::getCategoryByID)
+                    }
+                }
 //                //rutas de los carritos
 //                path("/cart") {
 //                    get(cartController::getCart)

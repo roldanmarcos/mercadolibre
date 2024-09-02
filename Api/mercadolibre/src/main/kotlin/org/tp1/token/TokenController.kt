@@ -1,5 +1,5 @@
 package org.tp1.token
-
+/*
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import javalinjwt.JWTProvider
@@ -47,4 +47,4 @@ class TokenController() {
             }
         }
     }
-}
+}*/
