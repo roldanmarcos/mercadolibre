@@ -55,7 +55,18 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
     }
 
     fun getUser(ctx: Context) {
+        val loginBody = ctx.bodyValidator(LoginBodyDTO::class.java)
+            .check({ it.email.isNotBlank() }, "Email cannot be blank")
+            .check({ it.email.contains("@") }, "Email does not contain the @ symbol")
+            .check({ it.password.isNotBlank() }, "Password cannot be blank")
+            .getOrThrow { throw BadRequestResponse("Invalid login data") }
+        try {
+            val user = mercadoLibreService.getUser(loginBody.email, loginBody.password)
+            ctx.status(200).json(UserDTO(user))
+        } catch (ex: UserException) {
+            ctx.status(400).json(NotFoundResponse("Invalid email or password"))
 
+        }
     }
 
     fun getUserByID(ctx: Context) {
