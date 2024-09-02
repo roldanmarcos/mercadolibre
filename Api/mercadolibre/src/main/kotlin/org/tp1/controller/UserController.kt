@@ -3,6 +3,8 @@ package org.tp1.controller
 import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
 import model.DraftNewUser
+import model.Item
+import model.Payment
 import model.UserException
 import org.tp1.dto.*
 import service.MercadoLibreService
@@ -30,8 +32,6 @@ class UserController {
 
     fun register(ctx: Context) {
 
-
-
         // Extraer los datos del cuerpo de la petición en un DTO
         val registerBody = ctx.bodyAsClass(RegisterBodyDTO::class.java)
 
@@ -47,9 +47,12 @@ class UserController {
             // Registrar al nuevo usuario utilizando el servicio
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
 
-            val purchaseHistory = PurchaseHistoryDTO(mutableListOf(), )
+            val payment = PaymentDTO(newUser.name, newUser.purchaseHistory[0].payment.cardNumber,
+                            newUser.purchaseHistory[0].payment.cvv, newUser.purchaseHistory[0].payment.expirationDate)
 
-            val user = UserDTO(newUser.id, newUser.name, newUser.email, newUser.image, purchaseHistory, )
+            val purchaseHistory = newUser.purchaseHistory.map{PurchaseHistoryDTO(itemsToDTO(it.items), it.payment, it.date)}
+
+            val user = UserDTO(newUser.id, newUser.name, newUser.email, newUser.image, purchaseHistory, newUser.products)
 
             // Devolver una respuesta exitosa con los datos del nuevo usuario
             ctx.status(200).json(simpleUser)
@@ -58,6 +61,15 @@ class UserController {
             // Manejar el caso en que el registro falle, por ejemplo, si el email ya está registrado
             ctx.status(400).json(mapOf("message" to ex.message))
         }
+    }
+
+    private fun itemsToDTO(items: MutableList<Item>): MutableList<ItemDTO> {
+
+        val itemsDTO = items.map{
+            val simpleProduct = SimpleProductDTO(it.product.id, it.product.title, it.product.description, it.product.price, it.product.image,
+                it.product.owner, it.product.category, it.product.shipping)
+            ItemDTO(it.amount)}
+
     }
 
     fun getUser(ctx: Context) {
