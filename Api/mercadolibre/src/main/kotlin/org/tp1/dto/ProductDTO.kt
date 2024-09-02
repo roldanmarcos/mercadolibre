@@ -1,6 +1,17 @@
 package org.tp1.dto
 
-class ProductDTO (val id: String, val owner: SimpleUserDTO, val title: String, val description: String,
-                    val images: MutableList<String>, val stock: Int, val price: Double,
-                    val shipping: String, val characteristics: MutableList<CharacteristicDTO>, val category: String,
-                    val questions: MutableList<QuestionDTO>)
+import model.Product
+import net.bytebuddy.description.modifier.Ownership
+
+class ProductDTO ()
+
+class SimpleProductDTO (private val product: Product) {
+    val id = product.id
+    val title = product.title
+    val description = product.description
+    val price = product.price
+    val images = product.images
+    val category = product.category.name
+    val owner = SimpleUserDTO(product.owner)
+    val shipping = product.shipping.price
+}

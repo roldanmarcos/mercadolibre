@@ -1,3 +1,8 @@
 package org.tp1.dto
 
-class ItemDTO (val product: SimpleProductDTO, val amount: Int)
+import model.Item
+
+class ItemDTO (private val item: Item){
+    val product = SimpleProductDTO(item.product)
+    val amount = item.amount
+}

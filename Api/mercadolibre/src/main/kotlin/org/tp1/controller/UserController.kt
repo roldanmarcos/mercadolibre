@@ -44,7 +44,7 @@ class UserController {
             // Registrar al nuevo usuario utilizando el servicio
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
 
-            ctx.header(HEADER, TokenController.userToken(newUser))
+            //ctx.header(HEADER, TokenController.userToken(newUser))
 
             // Devolver una respuesta exitosa con los datos del nuevo usuario
             ctx.status(200).json(newUser)
@@ -58,139 +58,20 @@ class UserController {
     fun getUser(ctx: Context) {}
 
     fun getUserByID(ctx: Context) {}
-
-    //OTHER FUNCTIONS
-    private fun itemsToDTO(items: MutableList<Item>): MutableList<ItemDTO> {
-
-        val itemsDTO = items.map{
-            val simpleOwner = SimpleUserDTO(it.product.owner.id, it.product.owner.name, it.product.owner.email,
-                it.product.owner.image)
-            val simpleProduct = SimpleProductDTO(it.product.id, it.product.title, it.product.description,
-                it.product.price, it.product.images, simpleOwner, it.product.category.name,
-                it.product.shipping.price.toString())
-            ItemDTO(simpleProduct, it.amount)
-        }
-        return itemsDTO.toMutableList()
-    }
-}
-
-
-
-
-
-
-
-
-{
-    "id": "user123",
-    "name": "John Doe",
-    "email": "john.doe@example.com",
-    "image": "https://example.com/profile.jpg",
-    "purchaseHistory":
-    [
-        {
-            "items": [
-            {
-                "product": {
-                    "id": "prod123",
-                    "title": "Smartphone",
-                    "description": "A high-end smartphone",
-                    "price": 699.99,
-                    "images": [ "https://example.com/image1.jpg" ],
-                    "owner": {
-                    "id": "user123",
-                    "name": "John Doe",
-                    "email": "john.doe@example.com",
-                    "image": "https://example.com/profile.jpg"
-                    },
-                    "category": "Electronics",
-                    "shipping": "Standard shipping"
-                },
-                "amount": 2
-            }
-    ],
-    "payment": {
-        "name": "John Doe",
-        "cardNumber": "4111111111111111",
-        "cvv": "123",
-        "expirationDate": "2025/08"
-    },
-        "date": "2024/08/14"
-    }
-    ],
-    "products": [
-    {
-        "id": "prod123",
-        "title": "Smartphone",
-        "description": "A high-end smartphone",
-        "price": 699.99,
-        "images": [
-        "https://example.com/image1.jpg"
-        ],
-        "owner": {
-        "id": "user123",
-        "name": "John Doe",
-        "email": "john.doe@example.com",
-        "image": "https://example.com/profile.jpg"
-    },
-        "category": "Electronics",
-        "shipping": "Standard shipping"
-    }
-    ],
-    "likedProducts": [
-    {
-        "id": "prod123",
-        "title": "Smartphone",
-        "description": "A high-end smartphone",
-        "price": 699.99,
-        "images": [
-        "https://example.com/image1.jpg"
-        ],
-        "owner": {
-        "id": "user123",
-        "name": "John Doe",
-        "email": "john.doe@example.com",
-        "image": "https://example.com/profile.jpg"
-    },
-        "category": "Electronics",
-        "shipping": "Standard shipping"
-    }
-    ],
-    "salesHistory": [
-    {
-        "product": {
-        "id": "prod123",
-        "title": "Smartphone",
-        "description": "A high-end smartphone",
-        "price": 699.99,
-        "images": [
-        "https://example.com/image1.jpg"
-        ],
-        "owner": {
-        "id": "user123",
-        "name": "John Doe",
-        "email": "john.doe@example.com",
-        "image": "https://example.com/profile.jpg"
-    },
-        "category": "Electronics",
-        "shipping": "Standard shipping"
-    },
-        "amount": 1,
-        "payment": {
-        "name": "John Doe",
-        "cardNumber": "4111111111111111",
-        "cvv": "123",
-        "expirationDate": "2025/08"
-    },
-        "date": "2024/08/14",
-        "user": {
-        "id": "user123",
-        "name": "John Doe",
-        "email": "john.doe@example.com",
-        "image": "https://example.com/profile.jpg"
-    }
-    }
-    ]
+//
+//    //OTHER FUNCTIONS
+//    private fun itemsToDTO(items: MutableList<Item>): MutableList<ItemDTO> {
+//
+//        val itemsDTO = items.map{
+//            val simpleOwner = SimpleUserDTO(it.product.owner.id, it.product.owner.name, it.product.owner.email,
+//                it.product.owner.image)
+//            val simpleProduct = SimpleProductDTO(it.product.id, it.product.title, it.product.description,
+//                it.product.price, it.product.images, simpleOwner, it.product.category.name,
+//                it.product.shipping.price.toString())
+//            ItemDTO(simpleProduct, it.amount)
+//        }
+//        return itemsDTO.toMutableList()
+//    }
 }
 
 

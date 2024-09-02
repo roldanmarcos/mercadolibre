@@ -1,15 +1,19 @@
 package org.tp1.controller
 
 import io.javalin.http.Context
+import org.tp1.dto.PageDTO
+import service.MercadoLibreService
 
-class ProductController {
+class ProductController(val mercadoLibre : MercadoLibreService) {
 
     fun getUserProducts(ctx: Context) {
 
     }
     fun getProducts(ctx: Context) {
-
+        val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
+        ctx.json(PageDTO(mercadoLibre.getAllProducts(page)))
     }
+
     fun addProduct(ctx: Context) {
 
     }
