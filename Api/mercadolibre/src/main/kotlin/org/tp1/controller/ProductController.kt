@@ -8,7 +8,7 @@ import org.tp1.dto.ProductDTO
 import org.tp1.dto.SimpleProductDTO
 import service.MercadoLibreService
 
-class ProductController(val mercadoLibre : MercadoLibreService) {
+class ProductController(private val mercadoLibre : MercadoLibreService) {
 
     fun getUserProducts(ctx: Context) {
         val id = ctx.pathParam("id")

@@ -4,7 +4,7 @@ import io.javalin.http.Context
 import model.CategoryException
 import service.MercadoLibreService
 
-class CategoryController(val mercadoLibreService: MercadoLibreService) {
+class CategoryController(private val mercadoLibreService: MercadoLibreService) {
 
     fun getCategories(ctx: Context) {
         val categories = mercadoLibreService.getAllCategories()

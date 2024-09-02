@@ -5,7 +5,7 @@ import org.tp1.dto.LoginBodyDTO
 import org.tp1.dto.UserDTO
 import service.MercadoLibreService
 
-class CartController(val mercadoLibreService: MercadoLibreService) {
+class CartController(private val mercadoLibreService: MercadoLibreService) {
 
     fun getCart(ctx: Context) {
 //        val header = "Authorization"
