@@ -1,15 +1,32 @@
 package org.tp1.controller
 
 import io.javalin.http.Context
+import io.javalin.http.NotFoundResponse
+import model.UserException
+import org.tp1.dto.PageDTO
+import org.tp1.dto.ProductDTO
+import org.tp1.dto.SimpleProductDTO
+import service.MercadoLibreService
 
-class ProductController {
+class ProductController(val mercadoLibre : MercadoLibreService) {
 
     fun getUserProducts(ctx: Context) {
-
+        val id = ctx.pathParam("id")
+        val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
+        try {
+            val user = mercadoLibre.getUser(id)
+            val products = mercadoLibre.getProductsByUser(id,page)
+            ctx.json((products.items.map {SimpleProductDTO(it)}))
+        }
+        catch (ex: UserException) {
+            throw NotFoundResponse("User not found")
+        }
     }
-    fun getProducts(ctx: Context) {
-
+    fun getAllProducts(ctx: Context) {
+        val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
+        ctx.json(PageDTO(mercadoLibre.getAllProducts(page)))
     }
+
     fun addProduct(ctx: Context) {
 
     }

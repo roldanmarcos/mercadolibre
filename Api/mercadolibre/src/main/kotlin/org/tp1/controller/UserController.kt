@@ -2,38 +2,34 @@ package org.tp1.controller
 
 import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
+import io.javalin.http.NotFoundResponse
+import io.javalin.http.bodyValidator
 import model.DraftNewUser
+import model.Item
+import model.Payment
 import model.UserException
 import org.tp1.dto.*
+import org.tp1.token.*
 import service.MercadoLibreService
+import javax.accessibility.AccessibleRole.HEADER
 
-class UserController {
+class UserController(val mercadoLibreService: MercadoLibreService) {
 
-    private val mercadoLibreService = MercadoLibreService()
-
-    fun login(ctx: Context) {
-
-        // Extraemos los datos del cuerpo de la petición en un DTO
-        val loginBody = ctx.bodyAsClass(LoginBodyDTO::class.java)
-
-        try {
-            // Intentamos obtener el usuario con las credenciales proporcionadas
-            val user = mercadoLibreService.getUser(loginBody.email, loginBody.password)
-
-            // Devolvemos una respuesta con un token de sesión o un mensaje de éxito
-            ctx.status(200).json(mapOf("message" to "Login successful", "user" to user))
-        } catch (ex: UserException) {
-            // Manejamos el caso en que el usuario no se encuentre o las credenciales sean incorrectas
-            ctx.status(401).json(mapOf("message" to "Invalid email or password"))
-        }
-    }
+    fun login(ctx: Context) {}
 
     fun register(ctx: Context) {
 
-
-
-        // Extraer los datos del cuerpo de la petición en un DTO
-        val registerBody = ctx.bodyAsClass(RegisterBodyDTO::class.java)
+        // Extraer los datos del cuerpo de la petición en un DTO y hacer las validaciones
+        val registerBody = ctx.bodyValidator(RegisterBodyDTO::class.java)
+            .check({it.name.isNotBlank()}, "Name cannot be blank")
+            .check({ it.email.isNotBlank()}, "Email cannot be blank")
+            .check({ it.email.contains("@")}, "Email does not contain the @ symbol")
+            .check({ !mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
+            .check({ it.password.isNotBlank()}, "Password cannot be blank")
+            .check({ it.image.contains("jpg")
+                     it.image.contains("png")
+                     it.image.contains("bmp")}, "Image does not respect a valid format")
+            .getOrThrow { throw BadRequestResponse("Invalid registration data") }
 
         try {
             // Crear un DraftNewUser con los datos del DTO
@@ -47,12 +43,10 @@ class UserController {
             // Registrar al nuevo usuario utilizando el servicio
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
 
-            val purchaseHistory = PurchaseHistoryDTO(mutableListOf(), )
-
-            val user = UserDTO(newUser.id, newUser.name, newUser.email, newUser.image, purchaseHistory, )
+            //ctx.header(HEADER, TokenController.userToken(newUser))
 
             // Devolver una respuesta exitosa con los datos del nuevo usuario
-            ctx.status(200).json(simpleUser)
+            ctx.status(200).json(newUser)
 
         } catch (ex: UserException) {
             // Manejar el caso en que el registro falle, por ejemplo, si el email ya está registrado
@@ -61,38 +55,40 @@ class UserController {
     }
 
     fun getUser(ctx: Context) {
-        try {
-            // Extraer el email y password de los parámetros de la ruta o del query string
-            val email = ctx.queryParam("email") ?: throw BadRequestResponse("Email is required")
-            val password = ctx.queryParam("password") ?: throw BadRequestResponse("Password is required")
 
-            // Obtener el usuario utilizando el método getUser que recibe email y password
-            val user = mercadoLibreService.getUser(email, password)
-
-            // Devolver el usuario encontrado en formato JSON
-            ctx.json(user)
-        } catch (ex: UserException) {
-            // Manejar el caso en que el usuario no sea encontrado
-            ctx.status(404).json(mapOf("message" to ex.message))
-        } catch (ex: BadRequestResponse) {
-            // Manejar el caso de un parámetro faltante o incorrecto
-            ctx.status(400).json(mapOf("message" to ex.message))
-        }
     }
 
     fun getUserByID(ctx: Context) {
-        try {
-            // Extraer el ID del usuario desde los parámetros de la ruta
-            val userId = ctx.pathParam("id")
-
-            // Obtener el usuario utilizando el servicio
-            val user = mercadoLibreService.getUser(userId)
-
-            // Devolver el usuario encontrado en formato JSON
-            ctx.json(user)
-        } catch (ex: UserException) {
-            // Manejar el caso en que el usuario no sea encontrado
-            ctx.status(404).json(mapOf("message" to ex.message))
-        }
+       val id = ctx.pathParam("id")
+       try {
+           val user = mercadoLibreService.getUser(id)
+           ctx.json(UserDTO(user))
+       }
+       catch (ex: UserException) {
+           throw NotFoundResponse("User not found")
+       }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
