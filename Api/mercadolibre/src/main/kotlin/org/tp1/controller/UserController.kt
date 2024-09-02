@@ -62,7 +62,7 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
        val id = ctx.pathParam("id")
        try {
            val user = mercadoLibreService.getUser(id)
-           ctx.json(SimpleUserDTO(user))
+           ctx.json(UserDTO(user))
        }
        catch (ex: UserException) {
            throw NotFoundResponse("user not found")

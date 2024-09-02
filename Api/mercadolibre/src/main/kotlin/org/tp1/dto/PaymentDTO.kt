@@ -1,13 +1,14 @@
 package org.tp1.dto
 
+import com.fasterxml.jackson.annotation.JsonFormat
 import model.Payment
-import java.time.LocalDateTime
 
-class PaymentDTO (private val payment: Payment) {
+class PaymentDTO (payment: Payment) {
 
     val name = payment.name
     val cardNumber = payment.cardNumber
     val cvv = payment.cvv
+    @JsonFormat(pattern = "yyyy-MM")
     val expirationDate = payment.expirationDate
 
 

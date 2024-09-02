@@ -1,6 +1,14 @@
 package org.tp1.dto
 
-import java.time.LocalDate
+import com.fasterxml.jackson.annotation.JsonFormat
+import model.SaleHistory
 
-class SaleHistoryDTO (val product: SimpleProductDTO, val amount: Int, val payment: PaymentDTO, val date: LocalDate,
-                      val user: SimpleUserDTO)
+
+class SaleHistoryDTO (saleHistory: SaleHistory){
+    val product = SimpleProductDTO(saleHistory.product)
+    val amount = saleHistory.amount
+    val payment = PaymentDTO(saleHistory.payment)
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    val date = saleHistory.date
+    val user = SimpleUserDTO(saleHistory.user)
+}
