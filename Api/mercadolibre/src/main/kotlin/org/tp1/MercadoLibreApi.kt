@@ -14,7 +14,7 @@ class MercadoLibre {
     private val userController = UserController(mercadoLibre)
     private val productController = ProductController(mercadoLibre)
     private val categoryController = CategoryController(mercadoLibre)
-    private val cartController = CartController()
+    private val cartController = CartController(mercadoLibre)
 
 
     init {

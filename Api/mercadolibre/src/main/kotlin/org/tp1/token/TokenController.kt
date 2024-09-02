@@ -1,50 +1,26 @@
 package org.tp1.token
-/*
+
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
+import io.javalin.http.UnauthorizedResponse
 import javalinjwt.JWTProvider
+import model.User
+//import service.MercadoLibreService
 
-class TokenController() {
+class TokenController/*(val mercadoLibreService: MercadoLibreService)*/ {
 
-    private val algorithm = Algorithm.HMAC256("very_secret")
-    private val verifier = JWT.require(algorithm).build()
+    private val algorithm = Algorithm.HMAC256("XOXO Gossip Girl")
     private val generator = UserGenerator()
-    private val provider = JWTProvider(algorithm, generator, verifier)
-    val header = "Authorization"
+    private val verifier  = JWT.require(algorithm).build()
+    private val provider  = JWTProvider(algorithm, generator, verifier)
 
-    fun userToToken(user: User): String {
+    fun generateToken(user: User): String {
         return provider.generateToken(user)
     }
 
-    fun tokenToUser(token: String): User {
-        val validateToken = provider.validateToken(token)
-        val userId = validateToken.get().getClaim("id").asString()
-        return users.find { it.id == userId } ?: throw Exception("T_T")
+    fun validate(thisToken: String): String {
+        val token = provider.validateToken(thisToken)
+        if (!token.isPresent) throw UnauthorizedResponse("Token is not valid")
+        return token.get().getClaim("id").asString()
     }
-
-    fun validate(handler: Handler, ctx: Context, permittedRoles: Set<RouteRole>) {
-        val header = ctx.header(header)
-        when {
-            permittedRoles.contains(Roles.ANYONE) -> handler.handle(ctx)
-            header == null -> {
-                throw UnauthorizedResponse("Invalid token")
-            }
-            else -> {
-                val token = provider.validateToken(header)
-                if (token.isPresent) {
-                    val userId = token.get().getClaim("id").asString()
-                    val user = users.find { it.id == userId } ?: throw ForbiddenResponse("Invalid token")
-                    if (permittedRoles.contains(Roles.ADMIN) && user.isAdmin || permittedRoles.contains(Roles.USER)) {
-                        ctx.attribute("user", user)
-                        handler.handle(ctx)
-                    } else {
-                        throw ForbiddenResponse("You are not authorized")
-                    }
-
-                } else {
-                    throw UnauthorizedResponse("Invalid token")
-                }
-            }
-        }
-    }
-}*/
+}

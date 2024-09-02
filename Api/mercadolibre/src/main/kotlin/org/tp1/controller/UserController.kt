@@ -3,17 +3,18 @@ package org.tp1.controller
 import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
 import io.javalin.http.NotFoundResponse
-import io.javalin.http.bodyValidator
+//import io.javalin.http.bodyValidator
 import model.DraftNewUser
-import model.Item
-import model.Payment
 import model.UserException
 import org.tp1.dto.*
-import org.tp1.token.*
+import org.tp1.token.TokenController
 import service.MercadoLibreService
 import javax.accessibility.AccessibleRole.HEADER
 
-class UserController(val mercadoLibreService: MercadoLibreService) {
+class UserController(
+    private val mercadoLibreService: MercadoLibreService,
+    private val tokenController: TokenController
+) {
 
     fun login(ctx: Context) {}
 
@@ -26,9 +27,9 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
             .check({ it.email.contains("@")}, "Email does not contain the @ symbol")
             .check({ !mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
             .check({ it.password.isNotBlank()}, "Password cannot be blank")
-            .check({ it.image.contains("jpg")
-                     it.image.contains("png")
-                     it.image.contains("bmp")}, "Image does not respect a valid format")
+            .check({ it.image.endsWith(".jpg") ||
+                     it.image.endsWith(".png") ||
+                     it.image.endsWith(".bmp") }, "Image does not respect a valid format")
             .getOrThrow { throw BadRequestResponse("Invalid registration data") }
 
         try {
@@ -42,15 +43,16 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
 
             // Registrar al nuevo usuario utilizando el servicio
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
-
-            //ctx.header(HEADER, TokenController.userToken(newUser))
+            val token = tokenController.generateToken(newUser)
+            ctx.header("Authorization", token)
+            //ctx.header(HEADER, TokenController.generateToken(newUser))
 
             // Devolver una respuesta exitosa con los datos del nuevo usuario
             ctx.status(200).json(newUser)
 
         } catch (ex: UserException) {
             // Manejar el caso en que el registro falle, por ejemplo, si el email ya está registrado
-            ctx.status(400).json(mapOf("message" to ex.message))
+            ctx.status(400).json(mapOf("message" to "Invalid registration data or email already in use"))
         }
     }
 
@@ -64,8 +66,7 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
             val user = mercadoLibreService.getUser(loginBody.email, loginBody.password)
             ctx.status(200).json(UserDTO(user))
         } catch (ex: UserException) {
-            ctx.status(400).json(NotFoundResponse("Invalid email or password"))
-
+            ctx.status(404).json(mapOf("message" to "Invalid email or password"))
         }
     }
 
@@ -73,10 +74,10 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
        val id = ctx.pathParam("id")
        try {
            val user = mercadoLibreService.getUser(id)
-           ctx.json(UserDTO(user))
+           ctx.status(200).json(UserDTO(user))
        }
        catch (ex: UserException) {
-           throw NotFoundResponse("User not found")
+           ctx.status(404).json(mapOf("message" to "User not found"))
        }
     }
 }
