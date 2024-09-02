@@ -65,7 +65,7 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
            ctx.json(UserDTO(user))
        }
        catch (ex: UserException) {
-           throw NotFoundResponse("user not found")
+           throw NotFoundResponse("User not found")
        }
     }
 }

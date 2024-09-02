@@ -43,8 +43,8 @@ class MercadoLibre {
                 path("/products"){
                     get (productController::getAllProducts) }
                     //post(productController::addProduct)
-//                    path("{id}") {
-//                        get(productController::getProductByID)
+                    path("/products/{id}") {
+                        get(productController::getProductByID)}
 //                        put(productController::updateProduct)
 //                        path("/related") {
 //                            get(productController::getRelatedProducts)
