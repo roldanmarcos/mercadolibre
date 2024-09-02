@@ -5,9 +5,8 @@ import com.auth0.jwt.algorithms.Algorithm
 import io.javalin.http.UnauthorizedResponse
 import javalinjwt.JWTProvider
 import model.User
-//import service.MercadoLibreService
 
-class TokenController/*(val mercadoLibreService: MercadoLibreService)*/ {
+class TokenController {
 
     private val algorithm = Algorithm.HMAC256("XOXO Gossip Girl")
     private val generator = UserGenerator()
@@ -23,4 +22,5 @@ class TokenController/*(val mercadoLibreService: MercadoLibreService)*/ {
         if (!token.isPresent) throw UnauthorizedResponse("Token is not valid")
         return token.get().getClaim("id").asString()
     }
+
 }

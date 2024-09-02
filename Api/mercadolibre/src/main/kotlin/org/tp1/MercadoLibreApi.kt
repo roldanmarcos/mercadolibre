@@ -1,17 +1,17 @@
 package org.tp1
 
 import io.javalin.Javalin
-
 import data.initSystem
-
 import io.javalin.apibuilder.ApiBuilder.*
 import org.tp1.controller.*
+import org.tp1.token.TokenController
 
 class MercadoLibre {
 
     private val app: Javalin
     private val mercadoLibre = initSystem()
-    private val userController = UserController(mercadoLibre)
+    private val tokenController = TokenController()
+    private val userController = UserController(mercadoLibre, tokenController)
     private val productController = ProductController(mercadoLibre)
     private val categoryController = CategoryController(mercadoLibre)
     private val cartController = CartController(mercadoLibre)
