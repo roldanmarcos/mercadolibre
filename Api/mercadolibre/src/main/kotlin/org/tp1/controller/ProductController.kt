@@ -9,7 +9,7 @@ class ProductController(val mercadoLibre : MercadoLibreService) {
     fun getUserProducts(ctx: Context) {
 
     }
-    fun getProducts(ctx: Context) {
+    fun getAllProducts(ctx: Context) {
         val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
         ctx.json(PageDTO(mercadoLibre.getAllProducts(page)))
     }

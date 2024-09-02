@@ -8,13 +8,13 @@ class UserDTO (user: User) {
     val name =  user.name
     val email = user.email
     val image = user.image
-    //val purchaseHistory = user.purchaseHistory.map{PurchaseHistoryDTO(it)}
+    val purchaseHistory = user.purchaseHistory.map{PurchaseHistoryDTO(it)}
     val products = user.products.map{SimpleProductDTO(it)}
     val likedProducts = user.likedProducts.map{SimpleProductDTO(it)}
-    //val salesHistory = user.salesHistory.map{SaleHistoryDTO(it)}
+    val salesHistory = user.salesHistory.map{SaleHistoryDTO(it)}
 }
 
-class SimpleUserDTO (private val user : User) {
+class SimpleUserDTO (user : User) {
     val id = user.id
     val name = user.name
     val email = user.email

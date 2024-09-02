@@ -11,7 +11,7 @@ class MercadoLibre {
 
     private val app: Javalin
     private val mercadoLibre = initSystem()
-    private val userController = UserController()
+    private val userController = UserController(mercadoLibre)
     private val productController = ProductController(mercadoLibre)
     private val categoryController = CategoryController()
     private val cartController = CartController()
@@ -19,7 +19,8 @@ class MercadoLibre {
 
     init {
          app = Javalin.create {
-            config->config.http.defaultContentType = "application/json"
+            config->
+             config.http.defaultContentType = "application/json"
             config.router.apiBuilder{
                 // rutas de user
 //                path("/login") {
@@ -28,18 +29,19 @@ class MercadoLibre {
 //                path("/register") {
 //                    post(userController::register)
 //                }
-//                path("/user") {
-//                    get(userController::getUser)
-//                    path("{id}") {
+                path("/user/{id}") {
+                    get(userController::getUserByID)
+                }
+//                path("/{id}") {
 //                        get(userController::getUserByID)
-//                        path("/products") {
-//                            get(productController::getUserProducts)
-//                        }
-//                    }
+////                        path("/products") {
+////                            get(productController::getUserProducts)
+////                        }
 //                }
+
                 //rutas de producto
-                path("/products") {
-                    get(productController::getProducts) }
+                path("/products"){
+                    get (productController::getAllProducts) }
                     //post(productController::addProduct)
 //                    path("{id}") {
 //                        get(productController::getProductByID)

@@ -2,6 +2,7 @@ package org.tp1.controller
 
 import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
+import io.javalin.http.NotFoundResponse
 import io.javalin.http.bodyValidator
 import model.DraftNewUser
 import model.Item
@@ -12,9 +13,7 @@ import org.tp1.token.*
 import service.MercadoLibreService
 import javax.accessibility.AccessibleRole.HEADER
 
-class UserController {
-
-    private val mercadoLibreService = MercadoLibreService()
+class UserController(val mercadoLibreService: MercadoLibreService) {
 
     fun login(ctx: Context) {}
 
@@ -55,23 +54,20 @@ class UserController {
         }
     }
 
-    fun getUser(ctx: Context) {}
+    fun getUser(ctx: Context) {
 
-    fun getUserByID(ctx: Context) {}
-//
-//    //OTHER FUNCTIONS
-//    private fun itemsToDTO(items: MutableList<Item>): MutableList<ItemDTO> {
-//
-//        val itemsDTO = items.map{
-//            val simpleOwner = SimpleUserDTO(it.product.owner.id, it.product.owner.name, it.product.owner.email,
-//                it.product.owner.image)
-//            val simpleProduct = SimpleProductDTO(it.product.id, it.product.title, it.product.description,
-//                it.product.price, it.product.images, simpleOwner, it.product.category.name,
-//                it.product.shipping.price.toString())
-//            ItemDTO(simpleProduct, it.amount)
-//        }
-//        return itemsDTO.toMutableList()
-//    }
+    }
+
+    fun getUserByID(ctx: Context) {
+       val id = ctx.pathParam("id")
+       try {
+           val user = mercadoLibreService.getUser(id)
+           ctx.json(SimpleUserDTO(user))
+       }
+       catch (ex: UserException) {
+           throw NotFoundResponse("user not found")
+       }
+    }
 }
 
 

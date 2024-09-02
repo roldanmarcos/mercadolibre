@@ -14,11 +14,10 @@ class ProductDTO (private val product: Product) {
     val shipping = product.shipping
     val characteristics = product.characteristics
     val category = product.category
-    val question = QuestionDTO(product.questions)
-
+    val question = product.questions.map {QuestionDTO(it)}
 }
 
-class SimpleProductDTO (private val product: Product) {
+class SimpleProductDTO (product: Product) {
     val id = product.id
     val title = product.title
     val description = product.description
