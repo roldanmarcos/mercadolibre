@@ -2,6 +2,7 @@ package org.tp1.controller
 
 import io.javalin.http.Context
 import io.javalin.http.UnauthorizedResponse
+import model.User
 import model.UserException
 import org.tp1.dto.LoginBodyDTO
 import org.tp1.dto.UserDTO
@@ -15,10 +16,10 @@ class CartController(
 
     fun getCart(ctx: Context) {
 
-//        val header = ctx.header("Authorization")
+//        val header = ctx.header("Authorization") //?: throw UnauthorizedResponse("Authorization header is missing")
 //
 //        try {
-//            val user = UserDTO(tokenController.tokenToUser(header))
+//            val user = tokenController.tokenToUser(header)
 //            val cart = mercadoLibreService.getCart(user.id)
 //            ctx.json(cart)
 //        }
@@ -26,10 +27,9 @@ class CartController(
 //            throw UnauthorizedResponse("Unauthorized User")
 //        }
 
-        val header = ctx.header("Authorization") ?: throw UnauthorizedResponse("Authorization header is missing")
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
 
         try {
-            val user = tokenController.tokenToUser(header)
             val cart = mercadoLibreService.getCart(user.id)
             ctx.json(cart)
         }
