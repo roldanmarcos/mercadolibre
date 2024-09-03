@@ -56,19 +56,16 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
     }
 
     fun tokenToUser(header: String): User {
-        // Validar el token
+
         val token = provider.validateToken(header)
         if (token.isPresent) {
             val userId = token.get().getClaim("id").asString()
             try {
-                // Obtener el usuario asociado al token
                 return mercadoLibreService.getUser(userId)
             } catch (error: UserException) {
-                // Manejar el error de usuario no encontrado
                 throw UnauthorizedResponse("Unauthorized User")
             }
         } else {
-            // Manejar el caso donde el token no es válido
             throw UnauthorizedResponse("Invalid Token")
         }
     }
