@@ -1,10 +1,17 @@
 package org.tp1.controller
 
+import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
 import io.javalin.http.NotFoundResponse
+import io.javalin.http.UnauthorizedResponse
+import model.DraftProduct
+import model.ProductException
+import model.User
 import model.UserException
+import net.bytebuddy.build.Plugin.Factory.Simple
 import org.tp1.dto.PageDTO
 import org.tp1.dto.ProductDTO
+import org.tp1.dto.RegisterBodyDTO
 import org.tp1.dto.SimpleProductDTO
 import service.MercadoLibreService
 
@@ -27,13 +34,26 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
         ctx.json(PageDTO(mercadoLibre.getAllProducts(page)))
     }
 
-    fun addProduct(ctx: Context) {
-
-
+    fun createProduct(ctx: Context) {
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val draftProduct = ctx.bodyValidator(DraftProduct::class.java)
+            .check({it.price >0}, "")
+            .check({ it.shipping.price > 0}, "")
+            .check({ it.description.isNotBlank()}, "")
+            .check({it.stock >0}, "")
+            .getOrThrow { throw BadRequestResponse("..") }
+        val product =  mercadoLibre.addProduct(user.id, draftProduct)
+        ctx.json(ProductDTO(product))
     }
 
     fun getProductByID(ctx: Context) {
-
+            val id = ctx.pathParam("id")
+            try {
+                val product = mercadoLibre.getProduct(id)
+                ctx.json(ProductDTO(product))
+            } catch (ex: ProductException) {
+                throw NotFoundResponse("Product not found")
+            }
     }
 
     fun updateProduct(ctx: Context) {
@@ -41,7 +61,13 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun getRelatedProducts(ctx: Context) {
-
+        val id = ctx.pathParam("id")
+        try {
+            val products = mercadoLibre.getRelatedProducts(id)
+            ctx.json(products.map { ProductDTO(it) })
+        } catch (ex: ProductException) {
+            throw NotFoundResponse("Product not found")
+        }
     }
 
     fun likeProduct(ctx: Context) {

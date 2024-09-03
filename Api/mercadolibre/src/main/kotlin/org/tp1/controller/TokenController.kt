@@ -1,4 +1,4 @@
-package org.tp1.token
+package org.tp1.controller
 
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
@@ -8,6 +8,7 @@ import javalinjwt.JWTGenerator
 import javalinjwt.JWTProvider
 import model.User
 import model.UserException
+import org.tp1.token.Role
 import service.MercadoLibreService
 
 
@@ -25,8 +26,8 @@ class UserGenerator : JWTGenerator<User> {
 class TokenController(private val mercadoLibreService: MercadoLibreService) {
 
     private val algorithm = Algorithm.HMAC256("xoxo")
-    private val generator = UserGenerator()
     private val verifier  = JWT.require(algorithm).build()
+    private val generator = UserGenerator()
     private val provider  = JWTProvider(algorithm, generator, verifier)
 
     fun generateToken(user: User): String {
@@ -58,15 +59,11 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
     fun tokenToUser(header: String): User {
 
         val token = provider.validateToken(header)
-        if (token.isPresent) {
-            val userId = token.get().getClaim("id").asString()
             try {
+                val userId = token.get().getClaim("id").asString()
                 return mercadoLibreService.getUser(userId)
             } catch (error: UserException) {
                 throw UnauthorizedResponse("Unauthorized User")
             }
-        } else {
-            throw UnauthorizedResponse("Invalid Token")
-        }
     }
 }

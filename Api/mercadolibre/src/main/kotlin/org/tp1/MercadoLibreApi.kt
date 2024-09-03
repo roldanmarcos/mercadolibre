@@ -4,7 +4,8 @@ import io.javalin.Javalin
 import data.initSystem
 import io.javalin.apibuilder.ApiBuilder.*
 import org.tp1.controller.*
-import org.tp1.token.TokenController
+import org.tp1.token.Role
+import org.tp1.controller.TokenController
 
 class MercadoLibre {
 
@@ -14,7 +15,7 @@ class MercadoLibre {
     private val userController = UserController(mercadoLibre, tokenController)
     private val productController = ProductController(mercadoLibre)
     private val categoryController = CategoryController(mercadoLibre)
-    private val cartController = CartController(mercadoLibre)
+    private val cartController = CartController(mercadoLibre,tokenController)
 
 
     init {
@@ -23,34 +24,36 @@ class MercadoLibre {
              config.http.defaultContentType = "application/json"
             config.router.apiBuilder{
                 // rutas de user
-//                path("/login") {
-//                    post(userController::login)
-//                }
+                path("/login") {
+                    post(userController::login, Role.ANYONE)
+                }
                path("/register") {
                     post(userController::register)
                }
 
-                path("/user/{id}") {
-                    get(userController::getUserByID)
-                }
-                path("/{id}") {
-                        get(userController::getUserByID)
+                path("/user") {
+                    get(userController::getUser)
+                    path("/{id}") {
+                        get(userController::getUserByID, Role.ANYONE)
                         path("/products") {
-                            get(productController::getUserProducts)
+                            get(productController::getUserProducts, Role.ANYONE)
                         }
+                    }
                 }
 
                 //rutas de producto
                 path("/products"){
-                    get (productController::getAllProducts)
-                    //post(productController::createProduct)
-//                    path("{id}") {
-//                        get(productController::getUserProducts)}
-                }
+                    get (productController::getAllProducts, Role.ANYONE)
+                    post(productController::createProduct, Role.ANYONE)
+                    path("/{id}") {
+                        get(productController::getProductByID, Role.ANYONE)
+
 //                        put(productController::updateProduct)
-//                        path("/related") {
-//                            get(productController::getRelatedProducts)
-//                        }
+                    path("/related") {
+                        get(productController::getRelatedProducts)
+                    }
+                }}
+
 //                        path("/like") {
 //                            put(productController::likeProduct)
 //                        }
@@ -67,9 +70,9 @@ class MercadoLibre {
 //                }
 //                //rutas de las categorias
                 path("categories") {
-                    get(categoryController::getCategories)
+                    get(categoryController::getCategories, Role.ANYONE)
                    path("{id}") {
-                       get(categoryController::getCategoryByID)
+                       get(categoryController::getCategoryByID, Role.ANYONE)
                     }
                 }
 //                //rutas de los carritos
@@ -85,6 +88,7 @@ class MercadoLibre {
 //                }
             }
         }
+        //app.beforeMatched(tokenController:: validate)
     }
 
     fun start() {

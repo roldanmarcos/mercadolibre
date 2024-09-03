@@ -1,44 +1,47 @@
 package org.tp1.controller
 
-import io.javalin.http.BadRequestResponse
-import io.javalin.http.Context
-import io.javalin.http.NotFoundResponse
-import io.javalin.http.UnauthorizedResponse
+import io.javalin.http.*
 import model.DraftNewUser
 import model.UserException
 import org.tp1.dto.*
-import org.tp1.token.TokenController
 import service.MercadoLibreService
-import javax.accessibility.AccessibleRole.HEADER
 
 class UserController(
     private val mercadoLibreService: MercadoLibreService,
     private val tokenController: TokenController
 ) {
 
-    fun login(ctx: Context) {}
+    fun login(ctx: Context) {
+        val logInBody = ctx.bodyValidator<LoginBodyDTO>(LoginBodyDTO::class.java)
+            .get()
+        try {
+            val user = mercadoLibreService.getUser(logInBody.email, logInBody.password)
+            val token = tokenController.generateToken(user)
+            ctx.header(HEADER,token)
+            ctx.json(SimpleUserDTO(user))
+        }
+        catch (e: UserException) {
+            throw BadRequestResponse("Invalid login credentials ")
+        }
+
+    }
 
     fun register(ctx: Context) {
-        val registerBody = ctx.bodyValidator(RegisterBodyDTO::class.java)
+        val draftNewUser = ctx.bodyValidator(DraftNewUser::class.java)
             .check({it.name.isNotBlank()}, "Name cannot be blank")
             .check({ it.email.isNotBlank()}, "Email cannot be blank")
             .check({ it.email.contains("@")}, "Email does not contain the @ symbol")
-            .check({ !mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
+            .check({ mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
             .check({ it.password.isNotBlank()}, "Password cannot be blank")
             .check({ it.image.endsWith(".jpg") ||
                      it.image.endsWith(".png") ||
                      it.image.endsWith(".bmp") }, "Image does not respect a valid format")
             .getOrThrow { throw BadRequestResponse("Invalid registration data") }
-        val draftNewUser = DraftNewUser(
-                registerBody.name,
-                registerBody.email,
-                registerBody.password,
-                registerBody.image
-        )
+
         try {
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
             val token = tokenController.generateToken(newUser)
-            ctx.header("Authorization", token)
+            ctx.header(HEADER, token)
             ctx.json(UserDTO(newUser))
         } catch (ex: UserException) {
             throw BadRequestResponse("Invalid registration data or email already in use")
@@ -53,7 +56,7 @@ class UserController(
             .getOrThrow { throw UnauthorizedResponse("Unauthorized") }
         try {
             val user = mercadoLibreService.getUser(loginBody.email, loginBody.password)
-            ctx.status(200).json(UserDTO(user))
+            ctx.json(UserDTO(user))
         } catch (ex: UserException) {
             throw NotFoundResponse("Invalid email or password")
         }
