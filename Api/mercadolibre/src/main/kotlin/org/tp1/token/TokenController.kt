@@ -4,12 +4,23 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import io.javalin.http.Context
 import io.javalin.http.UnauthorizedResponse
+import javalinjwt.JWTGenerator
 import javalinjwt.JWTProvider
 import model.User
 import model.UserException
 import service.MercadoLibreService
 
+
+
+
 const val HEADER = "Authorization"
+
+class UserGenerator : JWTGenerator<User> {
+    override fun generate(user: User, algorithm: Algorithm): String {
+        val token = JWT.create().withClaim("id", user.id)
+        return token.sign(algorithm)
+    }
+}
 
 class TokenController(private val mercadoLibreService: MercadoLibreService) {
 

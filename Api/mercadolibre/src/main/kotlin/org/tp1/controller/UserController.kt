@@ -19,8 +19,6 @@ class UserController(
     fun login(ctx: Context) {}
 
     fun register(ctx: Context) {
-
-        // Extraer los datos del cuerpo de la petición en un DTO y hacer las validaciones
         val registerBody = ctx.bodyValidator(RegisterBodyDTO::class.java)
             .check({it.name.isNotBlank()}, "Name cannot be blank")
             .check({ it.email.isNotBlank()}, "Email cannot be blank")
@@ -31,7 +29,6 @@ class UserController(
                      it.image.endsWith(".png") ||
                      it.image.endsWith(".bmp") }, "Image does not respect a valid format")
             .getOrThrow { throw BadRequestResponse("Invalid registration data") }
-
         val draftNewUser = DraftNewUser(
                 registerBody.name,
                 registerBody.email,
@@ -39,20 +36,11 @@ class UserController(
                 registerBody.image
         )
         try {
-            // Crear un DraftNewUser con los datos del DTO
-
-
-            // Registrar al nuevo usuario utilizando el servicio
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
             val token = tokenController.generateToken(newUser)
             ctx.header("Authorization", token)
-
-            // Devolver una respuesta exitosa con los datos del nuevo usuario
             ctx.json(UserDTO(newUser))
-
         } catch (ex: UserException) {
-            // Manejar el caso en que el registro falle, por ejemplo, si el email ya está registrado
-            //ctx.status(400).json(mapOf("message" to "Invalid registration data or email already in use"))
             throw BadRequestResponse("Invalid registration data or email already in use")
         }
     }
