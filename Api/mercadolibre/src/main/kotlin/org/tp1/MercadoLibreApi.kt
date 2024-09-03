@@ -29,6 +29,10 @@ class MercadoLibre {
                path("/register") {
                     post(userController::register)
                 }
+                path("/register") {
+                    post(userController::register)
+                }
+
                 path("/user/{id}") {
                     get(userController::getUserByID)
                 }
@@ -84,7 +88,6 @@ class MercadoLibre {
 //                }
             }
         }
-        app.beforeMatched(tokenController::validate)
     }
 
     fun start() {
