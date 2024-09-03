@@ -83,7 +83,6 @@ class MercadoLibre {
 //                }
             }
         }
-        app.beforeMatched(tokenController::validate)
     }
 
     fun start() {
