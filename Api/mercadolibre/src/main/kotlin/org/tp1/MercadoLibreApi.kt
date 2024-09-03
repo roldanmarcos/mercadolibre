@@ -26,9 +26,13 @@ class MercadoLibre {
 //                path("/login") {
 //                    post(userController::login)
 //                }
-//                path("/register") {
-//                    post(userController::register)
-//                }
+               path("/register") {
+                    post(userController::register)
+                }
+                path("/register") {
+                    post(userController::register)
+                }
+
                 path("/user/{id}") {
                     get(userController::getUserByID)
                 }
@@ -42,7 +46,7 @@ class MercadoLibre {
                 //rutas de producto
                 path("/products"){
                     get (productController::getAllProducts)
-                    //post(productController::addProduct)
+                    //post(productController::createProduct)
 //                    path("{id}") {
 //                        get(productController::getUserProducts)}
                 }
