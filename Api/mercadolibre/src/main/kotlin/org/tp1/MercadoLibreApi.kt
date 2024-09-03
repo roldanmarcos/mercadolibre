@@ -10,7 +10,7 @@ class MercadoLibre {
 
     private val app: Javalin
     private val mercadoLibre = initSystem()
-    private val tokenController = TokenController()
+    private val tokenController = TokenController(mercadoLibre)
     private val userController = UserController(mercadoLibre, tokenController)
     private val productController = ProductController(mercadoLibre)
     private val categoryController = CategoryController(mercadoLibre)
@@ -87,13 +87,11 @@ class MercadoLibre {
 
     fun start() {
         app.start(7070)
-
     }
 
 }
 
 
-
-    fun main() {
-        MercadoLibre().start()
-    }
+fun main() {
+    MercadoLibre().start()
+}

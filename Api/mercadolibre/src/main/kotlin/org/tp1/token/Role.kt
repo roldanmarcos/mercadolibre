@@ -3,5 +3,5 @@ import io.javalin.security.RouteRole
 
 enum class Role : RouteRole {
     USER,
-    ADMIN,
+    ANYONE,
 }
