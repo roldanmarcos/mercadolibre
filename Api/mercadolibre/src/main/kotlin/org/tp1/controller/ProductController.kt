@@ -2,6 +2,7 @@ package org.tp1.controller
 
 import io.javalin.http.Context
 import io.javalin.http.NotFoundResponse
+import model.DraftProduct
 import model.UserException
 import org.tp1.dto.PageDTO
 import org.tp1.dto.ProductDTO
@@ -37,7 +38,9 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun updateProduct(ctx: Context) {
-
+        val product       = ctx.pathParam("id")
+        val updatedProductData = ctx.bodyAsClass<DraftProduct>()
+        
     }
 
     fun getRelatedProducts(ctx: Context) {
