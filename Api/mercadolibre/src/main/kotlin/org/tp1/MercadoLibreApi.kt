@@ -42,7 +42,7 @@ class MercadoLibre {
                 //rutas de producto
                 path("/products"){
                     get (productController::getAllProducts)
-                    //post(productController::addProduct)
+                    //post(productController::createProduct)
 //                    path("{id}") {
 //                        get(productController::getUserProducts)}
                 }
