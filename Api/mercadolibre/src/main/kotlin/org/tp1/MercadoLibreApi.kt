@@ -14,7 +14,7 @@ class MercadoLibre {
     private val userController = UserController(mercadoLibre, tokenController)
     private val productController = ProductController(mercadoLibre)
     private val categoryController = CategoryController(mercadoLibre)
-    private val cartController = CartController(mercadoLibre)
+    private val cartController = CartController(mercadoLibre, tokenController)
 
 
     init {
@@ -27,9 +27,6 @@ class MercadoLibre {
 //                    post(userController::login)
 //                }
                path("/register") {
-                    post(userController::register)
-                }
-                path("/register") {
                     post(userController::register)
                 }
 
@@ -75,9 +72,9 @@ class MercadoLibre {
                        get(categoryController::getCategoryByID)
                     }
                 }
-//                //rutas de los carritos
-//                path("/cart") {
-//                    get(cartController::getCart)
+                //rutas de los carritos
+                path("/cart") {
+                    get(cartController::getCart)}
 //                    put(cartController::addProductToCart)
 //                    path("{id}") {
 //                        delete(cartController::removeProductFromCart)
