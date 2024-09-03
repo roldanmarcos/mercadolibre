@@ -54,7 +54,10 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
             catch (error: UserException) {
                 throw UnauthorizedResponse("Unauthorized User")
             }
+        } else {
+            throw UnauthorizedResponse("Invalid Token")
         }
     }
+
 
 }

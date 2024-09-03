@@ -26,9 +26,10 @@ class MercadoLibre {
 //                path("/login") {
 //                    post(userController::login)
 //                }
-//                path("/register") {
-//                    post(userController::register)
-//                }
+                path("/register") {
+                    post(userController::register)
+                }
+
                 path("/user/{id}") {
                     get(userController::getUserByID)
                 }
