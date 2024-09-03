@@ -15,8 +15,8 @@ class ProductController(val mercadoLibre : MercadoLibreService) {
         val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
         try {
             val user = mercadoLibre.getUser(id)
-            val products = mercadoLibre.getProductsByUser(id,page)
-            ctx.json((products.items.map {SimpleProductDTO(it)}))
+            val products = PageDTO(mercadoLibre.getProductsByUser(id,page))
+            ctx.json(products)
         }
         catch (ex: UserException) {
             throw NotFoundResponse("User not found")

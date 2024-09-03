@@ -32,19 +32,20 @@ class MercadoLibre {
                 path("/user/{id}") {
                     get(userController::getUserByID)
                 }
-//                path("/{id}") {
-//                        get(userController::getUserByID)
-////                        path("/products") {
-////                            get(productController::getUserProducts)
-////                        }
-//                }
+                path("/{id}") {
+                        get(userController::getUserByID)
+                        path("/products") {
+                            get(productController::getUserProducts)
+                        }
+                }
 
                 //rutas de producto
                 path("/products"){
-                    get (productController::getAllProducts) }
+                    get (productController::getAllProducts)
                     //post(productController::addProduct)
-                    path("/products/{id}") {
-                        get(productController::getProductByID)}
+//                    path("{id}") {
+//                        get(productController::getUserProducts)}
+                }
 //                        put(productController::updateProduct)
 //                        path("/related") {
 //                            get(productController::getRelatedProducts)

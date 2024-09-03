@@ -55,7 +55,7 @@ class UserController(val mercadoLibreService: MercadoLibreService) {
     }
 
     fun getUser(ctx: Context) {
-
+        val user
     }
 
     fun getUserByID(ctx: Context) {
