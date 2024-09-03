@@ -2,11 +2,16 @@ package org.tp1.token
 
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
+import io.javalin.http.Context
 import io.javalin.http.UnauthorizedResponse
 import javalinjwt.JWTProvider
 import model.User
+import model.UserException
+import service.MercadoLibreService
 
-class TokenController {
+const val HEADER = "Authorization"
+
+class TokenController(private val mercadoLibreService: MercadoLibreService) {
 
     private val algorithm = Algorithm.HMAC256("XOXO Gossip Girl")
     private val generator = UserGenerator()
@@ -21,6 +26,35 @@ class TokenController {
         val token = provider.validateToken(thisToken)
         if (!token.isPresent) throw UnauthorizedResponse("Token is not valid")
         return token.get().getClaim("id").asString()
+    }
+
+    fun validate(ctx : Context) {
+        val header = ctx.header(HEADER)
+        when {
+            ctx.routeRoles().contains(Role.ANYONE) -> return
+            header == null -> {
+                throw UnauthorizedResponse("Invalid Token")
+            }
+
+            else -> {
+                val user = tokenToUser(header)
+                ctx.attribute("user", user)
+                return
+            }
+        }
+    }
+
+    fun tokenToUser(header : String) : User {
+        val token = provider.validateToken(header)
+        if (token.isPresent){
+            val userId = token.get().getClaim("id").asString()
+            try {
+                return mercadoLibreService.getUser(userId)
+            }
+            catch (error: UserException) {
+                throw UnauthorizedResponse("Unauthorized User")
+            }
+        }
     }
 
 }
