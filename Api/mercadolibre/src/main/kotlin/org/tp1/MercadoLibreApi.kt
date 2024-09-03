@@ -1,20 +1,20 @@
 package org.tp1
 
 import io.javalin.Javalin
-
 import data.initSystem
-
 import io.javalin.apibuilder.ApiBuilder.*
 import org.tp1.controller.*
+import org.tp1.token.TokenController
 
 class MercadoLibre {
 
     private val app: Javalin
     private val mercadoLibre = initSystem()
-    private val userController = UserController(mercadoLibre)
+    private val tokenController = TokenController(mercadoLibre)
+    private val userController = UserController(mercadoLibre, tokenController)
     private val productController = ProductController(mercadoLibre)
-    private val categoryController = CategoryController()
-    private val cartController = CartController()
+    private val categoryController = CategoryController(mercadoLibre)
+    private val cartController = CartController(mercadoLibre)
 
 
     init {
@@ -65,12 +65,12 @@ class MercadoLibre {
 //                    get(productController::searchProducts)
 //                }
 //                //rutas de las categorias
-//                path("/categories") {
-//                    get(categoryController::getCategories)
-//                    path("{id}") {
-//                        get(categoryController::getCategoryByID)
-//                    }
-//                }
+                path("categories") {
+                    get(categoryController::getCategories)
+                   path("{id}") {
+                       get(categoryController::getCategoryByID)
+                    }
+                }
 //                //rutas de los carritos
 //                path("/cart") {
 //                    get(cartController::getCart)
@@ -88,13 +88,11 @@ class MercadoLibre {
 
     fun start() {
         app.start(7070)
-
     }
 
 }
 
 
-
-    fun main() {
-        MercadoLibre().start()
-    }
+fun main() {
+    MercadoLibre().start()
+}
