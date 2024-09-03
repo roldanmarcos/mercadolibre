@@ -32,22 +32,23 @@ class UserController(
                      it.image.endsWith(".bmp") }, "Image does not respect a valid format")
             .getOrThrow { throw BadRequestResponse("Invalid registration data") }
 
+        val draftNewUser = DraftNewUser(
+                registerBody.name,
+                registerBody.email,
+                registerBody.password,
+                registerBody.image
+        )
         try {
             // Crear un DraftNewUser con los datos del DTO
-            val draftNewUser = DraftNewUser(
-                name = registerBody.name,
-                email = registerBody.email,
-                password = registerBody.password,
-                image = registerBody.image
-            )
+
 
             // Registrar al nuevo usuario utilizando el servicio
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
             val token = tokenController.generateToken(newUser)
-            ctx.header(HEADER, token)
+            ctx.header("Authorization", token)
 
             // Devolver una respuesta exitosa con los datos del nuevo usuario
-            ctx.status(200).json(newUser)
+            ctx.json(UserDTO(newUser))
 
         } catch (ex: UserException) {
             // Manejar el caso en que el registro falle, por ejemplo, si el email ya está registrado
