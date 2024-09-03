@@ -28,7 +28,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun addProduct(ctx: Context) {
-        val productBody = ctx.bodyVa()
+        //val productBody = ctx.bodyVa()
 
     }
 
