@@ -13,7 +13,7 @@ const val HEADER = "Authorization"
 
 class TokenController(private val mercadoLibreService: MercadoLibreService) {
 
-    private val algorithm = Algorithm.HMAC256("XOXO Gossip Girl")
+    private val algorithm = Algorithm.HMAC256("xoxo")
     private val generator = UserGenerator()
     private val verifier  = JWT.require(algorithm).build()
     private val provider  = JWTProvider(algorithm, generator, verifier)
@@ -21,13 +21,13 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
     fun generateToken(user: User): String {
         return provider.generateToken(user)
     }
-
+/*
     fun validate(thisToken: String): String {
         val token = provider.validateToken(thisToken)
         if (!token.isPresent) throw UnauthorizedResponse("Token is not valid")
         return token.get().getClaim("id").asString()
     }
-
+*/
     fun validate(ctx : Context) {
         val header = ctx.header(HEADER)
         when {
@@ -44,20 +44,21 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
         }
     }
 
-    fun tokenToUser(header : String) : User {
+    fun tokenToUser(header: String): User {
+        // Validar el token
         val token = provider.validateToken(header)
-        if (token.isPresent){
+        if (token.isPresent) {
             val userId = token.get().getClaim("id").asString()
             try {
+                // Obtener el usuario asociado al token
                 return mercadoLibreService.getUser(userId)
-            }
-            catch (error: UserException) {
+            } catch (error: UserException) {
+                // Manejar el error de usuario no encontrado
                 throw UnauthorizedResponse("Unauthorized User")
             }
         } else {
+            // Manejar el caso donde el token no es válido
             throw UnauthorizedResponse("Invalid Token")
         }
     }
-
-
 }
