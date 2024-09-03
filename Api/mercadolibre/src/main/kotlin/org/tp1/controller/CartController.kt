@@ -43,7 +43,10 @@ class CartController(
     }
 
     fun removeProductFromCart(ctx: Context) {
+        val userId = ctx.pathParam("id")
+        val productId = ctx.pathParam("productId")
 
+        mercadoLibreService.deleteItemFromCart(userId, productId)
     }
 
     fun purchaseCart(ctx: Context) {
