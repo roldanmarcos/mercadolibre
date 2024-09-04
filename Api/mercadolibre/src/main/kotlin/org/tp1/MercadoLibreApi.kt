@@ -79,16 +79,16 @@ class MercadoLibre {
                     }
                 }
 //                //rutas de los carritos
-//                path("/cart") {
-//                    get(cartController::getCart)
-//                    put(cartController::addProductToCart)
+                path("/cart") {
+                    get(cartController::getCart)
+                    put(cartController::addProductToCart)
 //                    path("{id}") {
 //                        delete(cartController::removeProductFromCart)
 //                    }
 //                }
 //                path("/purchase") {
 //                    post(cartController::purchaseCart)
-//                }
+                }
             }
         }
         app.beforeMatched(tokenController:: validate)
