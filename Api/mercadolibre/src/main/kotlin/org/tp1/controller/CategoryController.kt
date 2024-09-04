@@ -2,6 +2,7 @@ package org.tp1.controller
 
 import io.javalin.http.Context
 import model.CategoryException
+import org.tp1.dto.ErrorDTO
 import service.MercadoLibreService
 
 class CategoryController(private val mercadoLibreService: MercadoLibreService) {
@@ -17,7 +18,7 @@ class CategoryController(private val mercadoLibreService: MercadoLibreService) {
             val category = mercadoLibreService.getCategory(id)
             ctx.status(200).json(category)
         } catch (ex: CategoryException) {
-            ctx.status(404).json("Category not found")
+            ctx.status(404).json(ErrorDTO("Category not found"))
         }
     }
 }
