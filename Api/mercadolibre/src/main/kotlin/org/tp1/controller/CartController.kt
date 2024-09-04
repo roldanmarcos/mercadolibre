@@ -1,9 +1,14 @@
 package org.tp1.controller
 
+import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
 import io.javalin.http.UnauthorizedResponse
+import io.javalin.plugin.bundled.RouteOverviewUtil.metaInfo
+import model.Product
 import model.User
 import model.UserException
+import org.tp1.dto.CartBodyDTO
+import org.tp1.dto.LoginBodyDTO
 import service.MercadoLibreService
 
 class CartController(
@@ -24,7 +29,15 @@ class CartController(
     }
 
     fun addProductToCart(ctx: Context) {
-
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
+        val cartBody = ctx.bodyAsClass(CartBodyDTO::class.java)
+        try {
+            val cart = mercadoLibreService.updateItemCart(user.id, cartBody.productId, cartBody.amount)
+            ctx.json(getCart(ctx))
+        }
+        catch (ex: UserException) {
+            throw BadRequestResponse("Invalid product data or insufficient stock")
+        }
     }
 
     fun removeProductFromCart(ctx: Context) {
