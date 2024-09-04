@@ -4,6 +4,6 @@ import model.Category
 import model.Characteristic
 import model.Shipping
 
-class ProductBodyDTO (val title: String, val  description: String, val price: Double, val images: MutableList<String>,
-                      val stock: Int, val shipping: Shipping, val characteristics: MutableList<Characteristic>,
-                      val category: Category)
+class ProductBodyDTO (var title: String, var  description: String, var price: Double, var images: MutableList<String>,
+                      var stock: Int, var shipping: Shipping, var characteristics: MutableList<Characteristic>,
+                      var categoryId: String)

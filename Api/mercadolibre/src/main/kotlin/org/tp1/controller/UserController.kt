@@ -2,6 +2,7 @@ package org.tp1.controller
 
 import io.javalin.http.*
 import model.DraftNewUser
+import model.User
 import model.UserException
 import org.tp1.dto.*
 import service.MercadoLibreService
@@ -49,17 +50,9 @@ class UserController(
     }
 
     fun getUser(ctx: Context) {
-        val loginBody = ctx.bodyValidator(LoginBodyDTO::class.java)
-            .check({ it.email.isNotBlank() }, "Email cannot be blank")
-            .check({ it.email.contains("@") }, "Email does not contain the @ symbol")
-            .check({ it.password.isNotBlank() }, "Password cannot be blank")
-            .getOrThrow { throw UnauthorizedResponse("Unauthorized") }
-        try {
-            val user = mercadoLibreService.getUser(loginBody.email, loginBody.password)
-            ctx.json(UserDTO(user))
-        } catch (ex: UserException) {
-            throw NotFoundResponse("Invalid email or password")
-        }
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val userDTO = UserDTO(mercadoLibreService.getUser(user.email, user.password))
+        ctx.json(userDTO)
     }
 
     fun getUserByID(ctx: Context) {

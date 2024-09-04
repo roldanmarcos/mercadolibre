@@ -3,6 +3,8 @@ package org.tp1.controller
 import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
 import io.javalin.http.UnauthorizedResponse
+import model.Product
+import model.ProductException
 import model.User
 import model.UserException
 import org.tp1.dto.*
@@ -32,7 +34,7 @@ class CartController(
             val cart = mercadoLibreService.updateItemCart(user.id, cartBody.productId, cartBody.amount)
             ctx.json(CartDTO(cart))
         }
-        catch (ex: UserException) {
+        catch (ex: ProductException) {
             throw BadRequestResponse("Invalid product data or insufficient stock")
         }
     }
