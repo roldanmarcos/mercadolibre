@@ -132,7 +132,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
 
     fun searchProducts(ctx: Context) {
         val text = ctx.pathParam("text")
-        val page = ctx.pathParam("page")?:toIntOrNull() ?: 1
+        val page = ctx.pathParam("page") ?.toIntOrNull() ?: 1
         try {
             val newPage = mercadoLibreService.searchProducts(text, page)
             ctx.json(newPage)
