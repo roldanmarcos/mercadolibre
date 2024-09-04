@@ -117,19 +117,19 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
         }
 
        }
-    fun addAnswerOfQuestion(ctx: Context) {
 
-            val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
-            val productId = ctx.pathParam("id")
-            val questionId = ctx.pathParam("questionId")
-            val answerBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
-            try {
-                val productWithAnswer = mercadoLibreService.addAnswer(user.id, productId, questionId, answerBody.text)
-                ctx.json(ProductDTO(productWithAnswer))
-            } catch (ex: ProductException) {
-                throw BadRequestResponse("Product not found")
-            }
+    fun addAnswerOfQuestion(ctx: Context) {
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val productId = ctx.pathParam("id")
+        val questionId = ctx.pathParam("questionId")
+        val answerBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
+        try {
+            val productWithAnswer = mercadoLibreService.addAnswer(user.id, productId, questionId, answerBody.text)
+            ctx.json(ProductDTO(productWithAnswer))
+        } catch (ex: ProductException) {
+            throw BadRequestResponse("Product not found")
         }
+    }
 
 
     fun searchProducts(ctx: Context) {
