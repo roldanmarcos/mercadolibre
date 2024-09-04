@@ -8,11 +8,7 @@ import model.DraftProduct
 import model.ProductException
 import model.User
 import model.UserException
-import net.bytebuddy.build.Plugin.Factory.Simple
-import org.tp1.dto.PageDTO
-import org.tp1.dto.ProductDTO
-import org.tp1.dto.RegisterBodyDTO
-import org.tp1.dto.SimpleProductDTO
+import org.tp1.dto.*
 import service.MercadoLibreService
 
 class ProductController(private val mercadoLibre : MercadoLibreService) {
@@ -36,12 +32,23 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
 
     fun createProduct(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
-        val draftProduct = ctx.bodyValidator(DraftProduct::class.java)
-            .check({it.price >0}, "")
-            .check({ it.shipping.price > 0}, "")
-            .check({ it.description.isNotBlank()}, "")
-            .check({it.stock >0}, "")
-            .getOrThrow { throw BadRequestResponse("..") }
+        val productBodyDTO = ctx.bodyValidator(ProductBodyDTO::class.java)
+//            .check({it.price > 0}, "")
+//            .check({ it.shipping.price > 0}, "")
+//            .check({ it.description.isNotBlank()}, "")
+//            .check({it.stock > 0}, "")
+//            .getOrThrow { throw BadRequestResponse("..") }
+            .get()
+        val draftProduct = DraftProduct(
+            productBodyDTO.title,
+            productBodyDTO.description,
+            productBodyDTO.price,
+            productBodyDTO.images,
+            productBodyDTO.stock,
+            productBodyDTO.shipping,
+            productBodyDTO.characteristics,
+            productBodyDTO.category
+        )
         val product =  mercadoLibre.addProduct(user.id, draftProduct)
         ctx.json(ProductDTO(product))
     }

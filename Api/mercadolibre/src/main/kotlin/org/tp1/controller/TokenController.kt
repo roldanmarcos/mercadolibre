@@ -43,7 +43,9 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
     fun validate(ctx : Context) {
         val header = ctx.header(HEADER)
         when {
-            ctx.routeRoles().contains(Role.ANYONE) -> return
+            ctx.routeRoles().contains(Role.ANYONE) -> {
+                return
+            }
             header == null -> {
                 throw UnauthorizedResponse("Invalid Token")
             }

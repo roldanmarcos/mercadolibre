@@ -17,6 +17,7 @@
         <junit.version>4.13.1</junit.version>
     </properties>
 
+
     <dependencies>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
@@ -58,7 +59,7 @@
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
-            <version>2.13.0</version> <!-- Usa la versión que prefieras -->
+            <version>2.13.0</version>
         </dependency>
         <dependency>
             <groupId>com.auth0</groupId>
@@ -69,6 +70,11 @@
             <groupId>com.github.kmehrunes</groupId>
             <artifactId>javalin-jwt</artifactId>
             <version>0.7.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.module</groupId>
+            <artifactId>jackson-module-kotlin</artifactId>
+            <version>2.17.0</version>
         </dependency>
     </dependencies>
 

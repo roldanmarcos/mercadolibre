@@ -25,14 +25,14 @@ class MercadoLibre {
             config.router.apiBuilder{
                 // rutas de user
                 path("/login") {
-                    post(userController::login, Role.ANYONE)
+                    post(userController::login, Role.USER)
                 }
                path("/register") {
-                    post(userController::register)
+                    post(userController::register, Role.ANYONE)
                }
 
                 path("/user") {
-                    get(userController::getUser)
+                    get(userController::getUser, Role.USER)
                     path("/{id}") {
                         get(userController::getUserByID, Role.ANYONE)
                         path("/products") {
@@ -44,7 +44,7 @@ class MercadoLibre {
                 //rutas de producto
                 path("/products"){
                     get (productController::getAllProducts, Role.ANYONE)
-                    post(productController::createProduct, Role.ANYONE)
+                    post(productController::createProduct, Role.USER)
                     path("/{id}") {
                         get(productController::getProductByID, Role.ANYONE)
 
@@ -88,7 +88,7 @@ class MercadoLibre {
 //                }
             }
         }
-        //app.beforeMatched(tokenController:: validate)
+        app.beforeMatched(tokenController:: validate)
     }
 
     fun start() {

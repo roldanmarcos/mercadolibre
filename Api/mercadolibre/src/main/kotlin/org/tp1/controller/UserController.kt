@@ -31,7 +31,7 @@ class UserController(
             .check({it.name.isNotBlank()}, "Name cannot be blank")
             .check({ it.email.isNotBlank()}, "Email cannot be blank")
             .check({ it.email.contains("@")}, "Email does not contain the @ symbol")
-            .check({ mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
+            .check({ !mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
             .check({ it.password.isNotBlank()}, "Password cannot be blank")
             .check({ it.image.endsWith(".jpg") ||
                      it.image.endsWith(".png") ||
