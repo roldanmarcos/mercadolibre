@@ -61,17 +61,17 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
 
     fun updateProduct(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
-        val productBody = ctx.bodyAsClass(ProductBodyDTO::class.java)
+        val productDTO = ctx.bodyAsClass(ProductDTO::class.java)
         val productId = ctx.pathParam("id")
         val draftProduct = DraftProduct(
-            productBody.title,
-            productBody.description,
-            productBody.price,
-            productBody.images,
-            productBody.stock,
-            productBody.shipping,
-            productBody.characteristics,
-            productBody.category
+            productDTO.title,
+            productDTO.description,
+            productDTO.price,
+            productDTO.images,
+            productDTO.stock,
+            productDTO.shipping,
+            productDTO.characteristics,
+            productDTO.category
         )
         try {
             val product = mercadoLibreService.editProduct(user.id, productId, draftProduct)
