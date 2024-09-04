@@ -38,11 +38,11 @@ class CartController(
     }
 
     fun removeProductFromCart(ctx: Context) {
-        val userId = ctx.pathParam("id")
-        val productId = ctx.pathParam("productId")
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val productId = ctx.pathParam("id")
 
         try {
-            val newCart = mercadoLibreService.deleteItemFromCart(userId, productId)
+            val newCart = mercadoLibreService.deleteItemFromCart(user.id, productId)
             ctx.json(CartDTO(newCart))
         } catch (ex: Exception) {
             ctx.status(401).json(ErrorDTO("Unauthorized"))

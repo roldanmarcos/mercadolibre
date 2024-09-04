@@ -95,6 +95,13 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun searchProducts(ctx: Context) {
-
+        val text = ctx.pathParam("text")
+        val page = ctx.pathParam("page")?.toIntOrNull() ?: 1
+        try {
+            val newPage = mercadoLibre.searchProducts(text, page)
+            ctx.json(newPage)
+        } catch (ex: Exception) {
+            ctx.status(400).json(ErrorDTO("Missing query parameter or invalid page number"))
+        }
     }
 }
