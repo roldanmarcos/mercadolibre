@@ -8,14 +8,14 @@ import model.*
 import org.tp1.dto.*
 import service.MercadoLibreService
 
-class ProductController(private val mercadoLibre : MercadoLibreService) {
+class ProductController(private val mercadoLibreService : MercadoLibreService) {
 
     fun getUserProducts(ctx: Context) {
         val id = ctx.pathParam("id")
         val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
         try {
-            val user = mercadoLibre.getUser(id)
-            val products = PageDTO(mercadoLibre.getProductsByUser(id,page))
+            val user = mercadoLibreService.getUser(id)
+            val products = PageDTO(mercadoLibreService.getProductsByUser(id,page))
             ctx.json(products)
         }
         catch (ex: UserException) {
@@ -24,7 +24,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
     fun getAllProducts(ctx: Context) {
         val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
-        ctx.json(PageDTO(mercadoLibre.getAllProducts(page)))
+        ctx.json(PageDTO(mercadoLibreService.getAllProducts(page)))
     }
 
     fun createProduct(ctx: Context) {
@@ -45,14 +45,14 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
             productBodyDTO.characteristics,
             productBodyDTO.category
         )
-        val product =  mercadoLibre.addProduct(user.id, draftProduct)
+        val product =  mercadoLibreService.addProduct(user.id, draftProduct)
         ctx.json(ProductDTO(product))
     }
 
     fun getProductByID(ctx: Context) {
             val id = ctx.pathParam("id")
             try {
-                val product = mercadoLibre.getProduct(id)
+                val product = mercadoLibreService.getProduct(id)
                 ctx.json(ProductDTO(product))
             } catch (ex: ProductException) {
                 throw NotFoundResponse("Product not found")
@@ -60,13 +60,32 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun updateProduct(ctx: Context) {
-
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
+        val productBody = ctx.bodyAsClass(ProductBodyDTO::class.java)
+        val productId = ctx.pathParam("id")
+        val draftProduct = DraftProduct(
+            productBody.title,
+            productBody.description,
+            productBody.price,
+            productBody.images,
+            productBody.stock,
+            productBody.shipping,
+            productBody.characteristics,
+            productBody.category
+        )
+        try {
+            val product = mercadoLibreService.editProduct(user.id, productId, draftProduct)
+            ctx.json(ProductDTO(product))
+        }
+        catch (ex: UserException) {
+            throw BadRequestResponse("Invalid product data")
+        }
     }
 
     fun getRelatedProducts(ctx: Context) {
         val id = ctx.pathParam("id")
         try {
-            val products = mercadoLibre.getRelatedProducts(id)
+            val products = mercadoLibreService.getRelatedProducts(id)
             ctx.json(products.map { ProductDTO(it) })
         } catch (ex: ProductException) {
             throw NotFoundResponse("Product not found")
@@ -77,7 +96,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
         try {
-            val updateUserWithLikedProducts = mercadoLibre.toggleLike(user.id, productId)
+            val updateUserWithLikedProducts = mercadoLibreService.toggleLike(user.id, productId)
             ctx.json(UserDTO(updateUserWithLikedProducts))
         } catch (ex: UserException) {
             throw NotFoundResponse("Product not found")
@@ -87,10 +106,11 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     fun addProductQuestion(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
+        val product = mercadoLibreService.getProduct(productId)
         val questionBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
 
         try {
-           val productWithQuestion = mercadoLibre.addQuestion(user.id, productId, questionBody.text)
+           val productWithQuestion = mercadoLibreService.addQuestion(user.id, productId, questionBody.text)
             ctx.json(ProductDTO(productWithQuestion))
         } catch (ex: ProductException) {
             throw BadRequestResponse("Product not found")
@@ -105,7 +125,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
         val text = ctx.pathParam("text")
         val page = ctx.pathParam("page")?.toIntOrNull() ?: 1
         try {
-            val newPage = mercadoLibre.searchProducts(text, page)
+            val newPage = mercadoLibreService.searchProducts(text, page)
             ctx.json(newPage)
         } catch (ex: Exception) {
             ctx.status(400).json(ErrorDTO("Missing query parameter or invalid page number"))
