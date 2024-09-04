@@ -90,7 +90,7 @@ class MercadoLibre {
 //                }
 //                path("/purchase") {
 //                    post(cartController::purchaseCart)
-                }
+                }}
             }
         }
         app.beforeMatched(tokenController:: validate)

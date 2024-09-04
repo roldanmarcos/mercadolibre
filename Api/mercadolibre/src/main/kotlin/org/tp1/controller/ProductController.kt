@@ -87,7 +87,6 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     fun addProductQuestion(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
-        val product = mercadoLibre.getProduct(productId)
         val questionBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
 
         try {
