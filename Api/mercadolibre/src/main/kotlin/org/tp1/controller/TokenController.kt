@@ -66,4 +66,8 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
                 throw UnauthorizedResponse("Unauthorized User")
             }
     }
+
+    fun userToToken(user: User): String {
+        return provider.generateToken(user)
+    }
 }
