@@ -91,7 +91,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
         val questionBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
 
         try {
-            productWithQuestion = mercadoLibre.addQuestion(user.id, productId, questionBody.text)
+           val productWithQuestion = mercadoLibre.addQuestion(user.id, productId, questionBody.text)
             ctx.json(ProductDTO(productWithQuestion))
         } catch (ex: ProductException) {
             throw BadRequestResponse("Product not found")
