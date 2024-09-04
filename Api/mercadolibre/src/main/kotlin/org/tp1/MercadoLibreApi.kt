@@ -50,10 +50,10 @@ class MercadoLibre {
 
 //                        put(productController::updateProduct)
                         path("/related") {
-                            get(productController::getRelatedProducts)
+                            get(productController::getRelatedProducts, Role.ANYONE)
                         }
                         path("/like") {
-                            put(productController::likeProduct)
+                            put(productController::likeProduct, Role.USER)
                         }
                     }
                 }
