@@ -33,12 +33,11 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     fun createProduct(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productBodyDTO = ctx.bodyValidator(ProductBodyDTO::class.java)
-//            .check({it.price > 0}, "")
-//            .check({ it.shipping.price > 0}, "")
-//            .check({ it.description.isNotBlank()}, "")
-//            .check({it.stock > 0}, "")
-//            .getOrThrow { throw BadRequestResponse("..") }
-            .get()
+            .check({it.price > 0}, "")
+            .check({ it.shipping.price > 0}, "")
+            .check({ it.description.isNotBlank()}, "")
+            .check({it.stock > 0}, "")
+            .getOrThrow { throw BadRequestResponse("..") }
         val draftProduct = DraftProduct(
             productBodyDTO.title,
             productBodyDTO.description,
@@ -78,7 +77,14 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun likeProduct(ctx: Context) {
-
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val productId = ctx.pathParam("id")
+        try {
+            val updateUserWithLikedProducts = mercadoLibre.toggleLike(user.id, productId)
+            ctx.json(UserDTO(updateUserWithLikedProducts))
+        } catch (ex: UserException) {
+            throw NotFoundResponse("Product not found")
+        }
     }
 
     fun addProductQuestion(ctx: Context) {
