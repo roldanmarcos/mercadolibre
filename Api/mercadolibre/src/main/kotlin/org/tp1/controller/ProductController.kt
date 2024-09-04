@@ -1,9 +1,6 @@
 package org.tp1.controller
 
-import io.javalin.http.BadRequestResponse
-import io.javalin.http.Context
-import io.javalin.http.NotFoundResponse
-import io.javalin.http.UnauthorizedResponse
+import io.javalin.http.*
 import model.*
 import org.tp1.dto.*
 import service.MercadoLibreService
@@ -91,7 +88,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
         val questionBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
 
         try {
-            productWithQuestion = mercadoLibre.addQuestion(user.id, productId, questionBody.text)
+          val productWithQuestion = mercadoLibre.addQuestion(user.id, productId, questionBody.text)
             ctx.json(ProductDTO(productWithQuestion))
         } catch (ex: ProductException) {
             throw BadRequestResponse("Product not found")
@@ -100,6 +97,17 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
        }
     fun addAnswerOfQuestion(ctx: Context) {
 
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val productId = ctx.pathParam("id")
+        val questionId = ctx.pathParam("questionId")
+        val answerBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
+        try {
+            val productWithAnswer = mercadoLibre.addAnswer(user.id, productId, questionId, answerBody.text)
+            ctx.json(ProductDTO(productWithAnswer))
+        } catch (ex: ProductException) {
+            throw BadRequestResponse("Product not found")
+        }
+        }
     }
 
     fun searchProducts(ctx: Context) {
