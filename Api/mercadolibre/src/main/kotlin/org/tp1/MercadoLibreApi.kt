@@ -61,12 +61,12 @@ class MercadoLibre {
                         }
                 }
 
-//
-//                        }
-//
-//                            path("{questionId}") {
-//                                put(productController::addAnswerOfQuestion)
-//                            }
+
+                          }
+
+                            path("{questionId}") {
+                                put(productController::addAnswerOfQuestion)
+                            }
 //                        }
 //                    }
 
