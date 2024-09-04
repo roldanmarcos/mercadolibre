@@ -30,7 +30,7 @@ class CartController(
         val cartBody = ctx.bodyAsClass(CartBodyDTO::class.java)
         try {
             val cart = mercadoLibreService.updateItemCart(user.id, cartBody.productId, cartBody.amount)
-            ctx.json(getCart(ctx))
+            ctx.json(CartDTO(cart))
         }
         catch (ex: UserException) {
             throw BadRequestResponse("Invalid product data or insufficient stock")
@@ -38,11 +38,11 @@ class CartController(
     }
 
     fun removeProductFromCart(ctx: Context) {
-        val userId = ctx.pathParam("id")
-        val productId = ctx.pathParam("productId")
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val productId = ctx.pathParam("id")
 
         try {
-            val newCart = mercadoLibreService.deleteItemFromCart(userId, productId)
+            val newCart = mercadoLibreService.deleteItemFromCart(user.id, productId)
             ctx.json(CartDTO(newCart))
         } catch (ex: Exception) {
             ctx.status(401).json(ErrorDTO("Unauthorized"))
@@ -50,8 +50,8 @@ class CartController(
     }
 
     fun purchaseCart(ctx: Context) {
-        val userId = ctx.pathParam("user")
+        val userId = ctx.pathParam("id")
         val paymentToken = ctx.pathParam("paymentToken")
-        //mercadoLibreService.purchase()
+       // mercadoLibreService.purchase(userId, )
     }
 }

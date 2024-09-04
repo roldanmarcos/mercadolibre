@@ -70,9 +70,9 @@ class MercadoLibre {
 //                        }
 //                    }
 
-//                path("/search") {
-//                    get(productController::searchProducts)
-//                }
+               path("/search") {
+                    get(productController::searchProducts)
+                }
 //                //rutas de las categorias
                 path("categories") {
                     get(categoryController::getCategories, Role.ANYONE)
@@ -84,9 +84,9 @@ class MercadoLibre {
                 path("/cart") {
                     get(cartController::getCart)
                     put(cartController::addProductToCart)
-//                    path("{id}") {
-//                        delete(cartController::removeProductFromCart)
-//                    }
+                    path("{id}") {
+                        delete(cartController::removeProductFromCart)
+                    }
 //                }
 //                path("/purchase") {
 //                    post(cartController::purchaseCart)
