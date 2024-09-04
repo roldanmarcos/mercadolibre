@@ -9,10 +9,7 @@ import model.ProductException
 import model.User
 import model.UserException
 import net.bytebuddy.build.Plugin.Factory.Simple
-import org.tp1.dto.PageDTO
-import org.tp1.dto.ProductDTO
-import org.tp1.dto.RegisterBodyDTO
-import org.tp1.dto.SimpleProductDTO
+import org.tp1.dto.*
 import service.MercadoLibreService
 
 class ProductController(private val mercadoLibre : MercadoLibreService) {
@@ -26,7 +23,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
             ctx.json(products)
         }
         catch (ex: UserException) {
-            throw NotFoundResponse("User not found")
+            ctx.status(404).json(ErrorDTO("User not found"))
         }
     }
     fun getAllProducts(ctx: Context) {
@@ -52,7 +49,7 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
                 val product = mercadoLibre.getProduct(id)
                 ctx.json(ProductDTO(product))
             } catch (ex: ProductException) {
-                throw NotFoundResponse("Product not found")
+                ctx.status(404).json(ErrorDTO("Product not found"))
             }
     }
 
@@ -82,6 +79,14 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun searchProducts(ctx: Context) {
-
+        val title = ctx.queryParam("title").toString()
+        val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
+        try {
+            val result = mercadoLibre.searchProducts(title, page)
+            val resultAsPageDTO = PageDTO(result)
+            ctx.status(200).json(resultAsPageDTO)
+        } catch (ex: Exception) {
+            ctx.status(400).json(ErrorDTO("Missing query parameter or invalid page number"))
+        }
     }
 }
