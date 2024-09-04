@@ -78,7 +78,17 @@ class ProductController(private val mercadoLibre : MercadoLibreService) {
     }
 
     fun likeProduct(ctx: Context) {
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val productId = ctx.pathParam("id")
 
+    try {
+
+       val updateUserWithLikedProducts = mercadoLibre.toggleLike(user.id, productId)
+        ctx.json(UserDTO(updateUserWithLikedProducts))
+    }
+
+    catch (ex : UserException) {
+        throw NotFoundResponse("Product not found")
     }
 
     fun addProductQuestion(ctx: Context) {

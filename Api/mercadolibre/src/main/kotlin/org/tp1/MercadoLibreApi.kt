@@ -49,13 +49,16 @@ class MercadoLibre {
                         get(productController::getProductByID, Role.ANYONE)
 
 //                        put(productController::updateProduct)
-                    path("/related") {
-                        get(productController::getRelatedProducts)
+                        path("/related") {
+                            get(productController::getRelatedProducts)
+                        }
+                        path("/like") {
+                            put(productController::likeProduct)
+                        }
                     }
-                }}
+                }
 
-//                        path("/like") {
-//                            put(productController::likeProduct)
+//
 //                        }
 //                        path("/question") {
 //                            post(productController::addProductQuestion)
