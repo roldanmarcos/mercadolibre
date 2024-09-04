@@ -3,14 +3,9 @@ package org.tp1.controller
 import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
 import io.javalin.http.UnauthorizedResponse
-import io.javalin.plugin.bundled.RouteOverviewUtil.metaInfo
-import model.Product
 import model.User
 import model.UserException
-import org.tp1.dto.CartBodyDTO
-import org.tp1.dto.LoginBodyDTO
-import org.tp1.dto.ErrorDTO
-import org.tp1.dto.ProductDTO
+import org.tp1.dto.*
 import service.MercadoLibreService
 
 class CartController(
