@@ -56,16 +56,16 @@ class MercadoLibre {
                             put(productController::likeProduct, Role.USER)
                         }
                         path("/question") {
-                            post(productController::addProductQuestion)
+                            post(productController::addProductQuestion, Role.USER)
                             path("{questionId}") {
-                                put(productController::addAnswerOfQuestion)
+                                put(productController::addAnswerOfQuestion, Role.USER)
                             }
                         }
                     }
                 }
 
                path("/search") {
-                    get(productController::searchProducts)
+                    get(productController::searchProducts, Role.ANYONE)
                 }
 //                //rutas de las categorias
                 path("categories") {
@@ -76,14 +76,14 @@ class MercadoLibre {
                 }
 //                //rutas de los carritos
                 path("/cart") {
-                    get(cartController::getCart)
-                    put(cartController::addProductToCart)
+                    get(cartController::getCart, Role.USER)
+                    put(cartController::addProductToCart, Role.USER)
                     path("{id}") {
-                        delete(cartController::removeProductFromCart)
+                        delete(cartController::removeProductFromCart, Role.USER)
                     }
-//                }
-//                path("/purchase") {
-//                    post(cartController::purchaseCart)
+                }
+                path("/purchase") {
+                    post(cartController::purchaseCart, Role.USER)
                 }
             }
         }
