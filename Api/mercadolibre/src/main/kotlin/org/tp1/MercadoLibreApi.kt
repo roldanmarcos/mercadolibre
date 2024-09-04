@@ -55,13 +55,15 @@ class MercadoLibre {
                         path("/like") {
                             put(productController::likeProduct, Role.USER)
                         }
-                    }
+                        path("/question") {
+                            post(productController::addProductQuestion)
+
+                        }
                 }
 
 //
 //                        }
-//                        path("/question") {
-//                            post(productController::addProductQuestion)
+//
 //                            path("{questionId}") {
 //                                put(productController::addAnswerOfQuestion)
 //                            }
