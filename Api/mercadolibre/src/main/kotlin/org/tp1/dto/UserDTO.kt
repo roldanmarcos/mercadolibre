@@ -2,7 +2,6 @@ package org.tp1.dto
 
 import model.User
 
-
 class UserDTO (user: User) {
     var id = user.id
     var name =  user.name

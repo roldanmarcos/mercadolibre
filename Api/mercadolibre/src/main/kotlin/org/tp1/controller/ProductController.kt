@@ -24,6 +24,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
             throw NotFoundResponse("User not found")
         }
     }
+
     fun getAllProducts(ctx: Context) {
         val page = (ctx.queryParam("page")?.toIntOrNull() ?: 1).coerceAtLeast(1)
         ctx.json(PageDTO(mercadoLibreService.getAllProducts(page)))
@@ -52,13 +53,13 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     }
 
     fun getProductByID(ctx: Context) {
-            val id = ctx.pathParam("id")
-            try {
-                val product = mercadoLibreService.getProduct(id)
-                ctx.json(ProductDTO(product))
-            } catch (ex: ProductException) {
-                throw NotFoundResponse("Product not found")
-            }
+        val id = ctx.pathParam("id")
+        try {
+            val product = mercadoLibreService.getProduct(id)
+            ctx.json(ProductDTO(product))
+        } catch (ex: ProductException) {
+            throw NotFoundResponse("Product not found")
+        }
     }
 
     fun updateProduct(ctx: Context) {

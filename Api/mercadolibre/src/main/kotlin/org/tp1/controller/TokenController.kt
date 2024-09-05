@@ -11,9 +11,6 @@ import model.UserException
 import org.tp1.token.Role
 import service.MercadoLibreService
 
-
-
-
 const val HEADER = "Authorization"
 
 class UserGenerator : JWTGenerator<User> {
@@ -24,7 +21,6 @@ class UserGenerator : JWTGenerator<User> {
 }
 
 class TokenController(private val mercadoLibreService: MercadoLibreService) {
-
     private val algorithm = Algorithm.HMAC256("xoxo")
     private val verifier  = JWT.require(algorithm).build()
     private val generator = UserGenerator()
@@ -42,9 +38,7 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
             }
             header == null -> {
                 throw UnauthorizedResponse("Invalid Token")
-            }
-
-            else -> {
+            } else -> {
                 val user = tokenToUser(header)
                 ctx.attribute("user", user)
                 return
@@ -53,7 +47,6 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
     }
 
     private fun tokenToUser(header: String): User {
-
         val token = provider.validateToken(header)
         try {
             val userId = token.get().getClaim("id").asString()

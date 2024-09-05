@@ -22,7 +22,7 @@ class UserController(
             ctx.header(HEADER,token)
             ctx.json(SimpleUserDTO(user))
         }
-        catch (e: UserException) {
+        catch (ex: UserException) {
             throw BadRequestResponse("Invalid login credentials ")
         }
 

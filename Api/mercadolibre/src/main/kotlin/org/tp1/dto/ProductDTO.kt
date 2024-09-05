@@ -1,7 +1,6 @@
 package org.tp1.dto
 
 import model.Product
-import net.bytebuddy.description.modifier.Ownership
 
 class ProductDTO (product: Product) {
     var id = product.id

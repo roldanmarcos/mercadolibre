@@ -14,7 +14,6 @@ import java.time.format.DateTimeFormatter
 class CartController(private val mercadoLibreService: MercadoLibreService) {
 
     fun getCart(ctx: Context) {
-
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val cart = mercadoLibreService.getCart(user.id)
         ctx.json(CartDTO(cart))
@@ -39,14 +38,12 @@ class CartController(private val mercadoLibreService: MercadoLibreService) {
         ctx.json(CartDTO(newCart))
     }
 
-
     fun purchaseCart(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
         val paymentBody = ctx.bodyAsClass(PaymentBody::class.java)
 
         val localDate = LocalDate.parse(paymentBody.expirationDate + "/01", DateTimeFormatter.ofPattern("yyyy/MM/dd"))
         val expirationDay = localDate.atStartOfDay()
-        //val expirationDay = localDateTime.format(DateTimeFormatter.ofPattern("yyyy/MM/dd"))
         val payment = Payment(
             paymentBody.cardNumber,
             expirationDay,

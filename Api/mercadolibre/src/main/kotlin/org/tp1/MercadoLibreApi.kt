@@ -21,7 +21,6 @@ class MercadoLibre {
          app = Javalin.create {
             config-> config.http.defaultContentType = "application/json"
             config.router.apiBuilder{
-                // rutas de user
                 path("/login") {
                     post(userController::login, Role.ANYONE)
                 }
@@ -37,7 +36,6 @@ class MercadoLibre {
                         }
                     }
                 }
-                //rutas de producto
                 path("/products") {
                     get(productController::getAllProducts, Role.ANYONE)
                     post(productController::createProduct, Role.USER)
@@ -61,14 +59,12 @@ class MercadoLibre {
                 path("/search") {
                     get(productController::searchProducts, Role.ANYONE)
                 }
-                //rutas de las categorias
                 path("/categories") {
                     get(categoryController::getCategories, Role.ANYONE)
                     path("/{id}") {
                         get(categoryController::getCategoryByID, Role.ANYONE)
                     }
                 }
-                //rutas de los carritos
                 path("/cart") {
                     get(cartController::getCart, Role.USER)
                     put(cartController::addProductToCart, Role.USER)
