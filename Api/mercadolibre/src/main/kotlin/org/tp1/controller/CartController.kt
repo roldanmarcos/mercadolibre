@@ -16,13 +16,8 @@ class CartController(private val mercadoLibreService: MercadoLibreService) {
     fun getCart(ctx: Context) {
 
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
-        try {
-            val cart = mercadoLibreService.getCart(user.id)
-            ctx.json(CartDTO(cart))
-        }
-        catch (ex: UserException) {
-            throw UnauthorizedResponse("Unauthorized User")
-        }
+        val cart = mercadoLibreService.getCart(user.id)
+        ctx.json(CartDTO(cart))
     }
 
     fun addProductToCart(ctx: Context) {
@@ -40,14 +35,10 @@ class CartController(private val mercadoLibreService: MercadoLibreService) {
     fun removeProductFromCart(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
-
-        try {
-            val newCart = mercadoLibreService.deleteItemFromCart(user.id, productId)
-            ctx.json(CartDTO(newCart))
-        } catch (ex: Exception) {
-            ctx.status(401).json(ErrorDTO("Unauthorized"))
-        }
+        val newCart = mercadoLibreService.deleteItemFromCart(user.id, productId)
+        ctx.json(CartDTO(newCart))
     }
+
 
     fun purchaseCart(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
@@ -64,9 +55,9 @@ class CartController(private val mercadoLibreService: MercadoLibreService) {
 
         try {
             mercadoLibreService.purchase(user.id, payment)
-            ctx.status(201).json(UserDTO(user))
-        } catch(e: Exception) {
-            ctx.status(400).json(ErrorDTO("Invalid payment data or empty cart"))
+            ctx.json(UserDTO(user))
+        } catch (ex: PurchaseException) {
+            throw BadRequestResponse("Invalid payment data or empty cart")
         }
     }
 }

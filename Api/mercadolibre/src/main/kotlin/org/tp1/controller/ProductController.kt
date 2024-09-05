@@ -32,11 +32,11 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     fun createProduct(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productBody = ctx.bodyValidator(ProductBody::class.java)
-            .check({it.price > 0}, "")
-            .check({ it.shipping.price > 0}, "")
-            .check({ it.description.isNotBlank()}, "")
-            .check({it.stock > 0}, "")
-            .getOrThrow { throw BadRequestResponse("..") }
+            .check({it.price > 0}, "Price must be over 0")
+            .check({ it.shipping.price > 0}, "Shipping price must be over 0")
+            .check({ it.description.isNotBlank()}, "Description cannot be blank")
+            .check({it.stock > 0}, "Stock must be over 0")
+            .getOrThrow { throw BadRequestResponse("Invalid data creation") }
         val draftProduct = DraftProduct(
             productBody.title,
             productBody.description,
@@ -78,8 +78,9 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
         try {
             val product = mercadoLibreService.editProduct(user.id, productId, draftProduct)
             ctx.json(ProductDTO(product))
-        }
-        catch (ex: UserException) {
+        } catch (ex: ProductException) {
+            throw NotFoundResponse("Product not found")
+        } catch (ex: ProductException) {
             throw BadRequestResponse("Invalid product data")
         }
     }
@@ -100,7 +101,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
         try {
             val updateUserWithLikedProducts = mercadoLibreService.toggleLike(user.id, productId)
             ctx.json(UserDTO(updateUserWithLikedProducts))
-        } catch (ex: UserException) {
+        } catch (ex: ProductException) {
             throw NotFoundResponse("Product not found")
         }
     }
@@ -139,7 +140,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
             val productWithAnswer = mercadoLibreService.addAnswer(user.id, productId, questionId, answerBody.text)
             ctx.json(ProductDTO(productWithAnswer))
         } catch (ex: ProductException) {
-            throw NotFoundResponse("Product not found")
+            throw NotFoundResponse("Comment not found")
         } catch (ex: QuestionException) {
             throw BadRequestResponse("Invalid comment data or user is not the owner of the product")
         }

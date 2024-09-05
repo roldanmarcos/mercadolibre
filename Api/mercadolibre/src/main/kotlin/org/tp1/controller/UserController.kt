@@ -39,7 +39,6 @@ class UserController(
                      it.image.endsWith(".png") ||
                      it.image.endsWith(".bmp") }, "Image does not respect a valid format")
             .getOrThrow { throw BadRequestResponse("Invalid registration data") }
-
         try {
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
             val token = tokenController.generateToken(newUser)
