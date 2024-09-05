@@ -1,3 +1,4 @@
 package org.tp1.body
 
-class RegisterBody (val name: String, val email: String, val password: String, val image: String)
+class RegisterBody (private var name: String, private var email: String, private var password: String,
+                    private var image: String)

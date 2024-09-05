@@ -1,3 +1,3 @@
 package org.tp1.body
 
-class LoginBody (val email: String, var password: String)
+class LoginBody (private var email: String, private var password: String)

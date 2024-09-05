@@ -1,3 +1,4 @@
 package org.tp1.body
 
-class PaymentBody (val cardNumber: String, val expirationDate: String, val cvv:String, val  name: String)
+class PaymentBody (private var cardNumber: String, private var expirationDate: String,
+                   private var cvv:String, private var  name: String)

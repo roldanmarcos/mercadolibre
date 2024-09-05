@@ -11,5 +11,4 @@ class PaymentDTO (payment: Payment) {
     @JsonFormat(pattern = "yyyy/MM")
     var expirationDate = payment.expirationDate
 
-
 }

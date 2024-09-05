@@ -3,7 +3,7 @@ package org.tp1.dto
 import model.Product
 import net.bytebuddy.description.modifier.Ownership
 
-class ProductDTO (private val product: Product) {
+class ProductDTO (product: Product) {
     var id = product.id
     var owner = SimpleUserDTO(product.owner)
     var title = product.title

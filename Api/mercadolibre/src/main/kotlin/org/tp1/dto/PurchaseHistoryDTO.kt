@@ -10,5 +10,4 @@ class PurchaseHistoryDTO(purchaseHistory: PurchaseHistory) {
     @JsonFormat(pattern = "yyyy/MM/dd")
     var date = purchaseHistory.date
 
-
 }
