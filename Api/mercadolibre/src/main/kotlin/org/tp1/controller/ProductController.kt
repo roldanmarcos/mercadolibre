@@ -25,7 +25,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
         }
     }
     fun getAllProducts(ctx: Context) {
-        val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
+        val page = (ctx.queryParam("page")?.toIntOrNull() ?: 1).coerceAtLeast(1)
         ctx.json(PageDTO(mercadoLibreService.getAllProducts(page)))
     }
 
@@ -113,13 +113,15 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
             val productWithQuestion = mercadoLibreService.addQuestion(user.id, productId, questionBody.text)
             ctx.json(ProductDTO(productWithQuestion))
         } catch (ex: ProductException) {
-            throw BadRequestResponse("Product not found")
+            throw NotFoundResponse("Product not found")
+        } catch (ex: QuestionException) {
+            throw BadRequestResponse("Invalid comment data or try to comment on your own product")
         }
     }
 
     fun searchProducts(ctx: Context) {
         val text = ctx.queryParam("query")!!
-        val page = ctx.queryParam("page") ?.toIntOrNull() ?: 1
+        val page = (ctx.queryParam("page") ?.toIntOrNull() ?: 1).coerceAtLeast(1)
         try {
             val newPage = mercadoLibreService.searchProducts(text, page)
             ctx.json(PageDTO(newPage))
