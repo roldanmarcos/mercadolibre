@@ -5,10 +5,10 @@ import model.SaleHistory
 
 
 class SaleHistoryDTO (saleHistory: SaleHistory){
-    val product = SimpleProductDTO(saleHistory.product)
-    val amount = saleHistory.amount
-    val payment = PaymentDTO(saleHistory.payment)
+    var product = SimpleProductDTO(saleHistory.product)
+    var amount = saleHistory.amount
+    var payment = PaymentDTO(saleHistory.payment)
     @JsonFormat(pattern = "yyyy-MM-dd")
-    val date = saleHistory.date
-    val user = SimpleUserDTO(saleHistory.user)
+    var date = saleHistory.date
+    var user = SimpleUserDTO(saleHistory.user)
 }
