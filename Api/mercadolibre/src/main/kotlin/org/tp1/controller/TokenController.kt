@@ -33,13 +33,7 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
     fun generateToken(user: User): String {
         return provider.generateToken(user)
     }
-/*
-    fun validate(thisToken: String): String {
-        val token = provider.validateToken(thisToken)
-        if (!token.isPresent) throw UnauthorizedResponse("Token is not valid")
-        return token.get().getClaim("id").asString()
-    }
-*/
+
     fun validate(ctx : Context) {
         val header = ctx.header(HEADER)
         when {
@@ -58,18 +52,14 @@ class TokenController(private val mercadoLibreService: MercadoLibreService) {
         }
     }
 
-    fun tokenToUser(header: String): User {
+    private fun tokenToUser(header: String): User {
 
         val token = provider.validateToken(header)
-            try {
-                val userId = token.get().getClaim("id").asString()
-                return mercadoLibreService.getUser(userId)
-            } catch (error: UserException) {
-                throw UnauthorizedResponse("Unauthorized User")
-            }
-    }
-
-    fun userToToken(user: User): String {
-        return provider.generateToken(user)
+        try {
+            val userId = token.get().getClaim("id").asString()
+            return mercadoLibreService.getUser(userId)
+        } catch (error: UserException) {
+             throw UnauthorizedResponse("Unauthorized User")
+        }
     }
 }

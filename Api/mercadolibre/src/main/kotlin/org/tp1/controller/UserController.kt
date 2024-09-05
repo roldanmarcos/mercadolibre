@@ -4,6 +4,7 @@ import io.javalin.http.*
 import model.DraftNewUser
 import model.User
 import model.UserException
+import org.tp1.body.LoginBody
 import org.tp1.dto.*
 import service.MercadoLibreService
 
@@ -13,7 +14,7 @@ class UserController(
 ) {
 
     fun login(ctx: Context) {
-        val logInBody = ctx.bodyValidator<LoginBodyDTO>(LoginBodyDTO::class.java)
+        val logInBody = ctx.bodyValidator(LoginBody::class.java)
             .get()
         try {
             val user = mercadoLibreService.getUser(logInBody.email, logInBody.password)

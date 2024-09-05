@@ -8,7 +8,7 @@ class PaymentDTO (payment: Payment) {
     val name = payment.name
     val cardNumber = payment.cardNumber
     val cvv = payment.cvv
-    @JsonFormat(pattern = "yyyy-MM")
+    @JsonFormat(pattern = "yyyy/MM")
     val expirationDate = payment.expirationDate
 
 

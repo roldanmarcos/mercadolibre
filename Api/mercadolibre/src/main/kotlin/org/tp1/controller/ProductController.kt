@@ -5,6 +5,8 @@ import io.javalin.http.Context
 import io.javalin.http.NotFoundResponse
 import io.javalin.http.UnauthorizedResponse
 import model.*
+import org.tp1.body.ProductBody
+import org.tp1.body.QuestionBody
 import org.tp1.dto.*
 import service.MercadoLibreService
 
@@ -29,21 +31,21 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
 
     fun createProduct(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
-        val productBodyDTO = ctx.bodyValidator(ProductBodyDTO::class.java)
+        val productBody = ctx.bodyValidator(ProductBody::class.java)
             .check({it.price > 0}, "")
             .check({ it.shipping.price > 0}, "")
             .check({ it.description.isNotBlank()}, "")
             .check({it.stock > 0}, "")
             .getOrThrow { throw BadRequestResponse("..") }
         val draftProduct = DraftProduct(
-            productBodyDTO.title,
-            productBodyDTO.description,
-            productBodyDTO.price,
-            productBodyDTO.images,
-            productBodyDTO.stock,
-            productBodyDTO.shipping,
-            productBodyDTO.characteristics,
-            mercadoLibreService.getCategory(productBodyDTO.categoryId)
+            productBody.title,
+            productBody.description,
+            productBody.price,
+            productBody.images,
+            productBody.stock,
+            productBody.shipping,
+            productBody.characteristics,
+            mercadoLibreService.getCategory(productBody.categoryId)
         )
         val product =  mercadoLibreService.addProduct(user.id, draftProduct)
         ctx.json(ProductDTO(product))
@@ -61,7 +63,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
 
     fun updateProduct(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
-        val productDTO = ctx.bodyAsClass(ProductBodyDTO::class.java)
+        val productDTO = ctx.bodyAsClass(ProductBody::class.java)
         val productId = ctx.pathParam("id")
         val draftProduct = DraftProduct(
             productDTO.title,
@@ -106,7 +108,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     fun addProductQuestion(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
-        val questionBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
+        val questionBody = ctx.bodyAsClass(QuestionBody::class.java)
         try {
             val productWithQuestion = mercadoLibreService.addQuestion(user.id, productId, questionBody.text)
             ctx.json(ProductDTO(productWithQuestion))
@@ -130,7 +132,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
         val questionId = ctx.pathParam("questionId")
-        val answerBody = ctx.bodyAsClass(QuestionBodyDTO::class.java)
+        val answerBody = ctx.bodyAsClass(QuestionBody::class.java)
         try {
             val productWithAnswer = mercadoLibreService.addAnswer(user.id, productId, questionId, answerBody.text)
             ctx.json(ProductDTO(productWithAnswer))

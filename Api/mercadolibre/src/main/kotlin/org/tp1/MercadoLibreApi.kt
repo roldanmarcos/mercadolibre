@@ -15,7 +15,7 @@ class MercadoLibre {
     private val userController = UserController(mercadoLibre, tokenController)
     private val productController = ProductController(mercadoLibre)
     private val categoryController = CategoryController(mercadoLibre)
-    private val cartController = CartController(mercadoLibre,tokenController)
+    private val cartController = CartController(mercadoLibre)
 
     init {
          app = Javalin.create {
