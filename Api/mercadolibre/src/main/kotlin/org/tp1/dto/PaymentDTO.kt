@@ -5,11 +5,11 @@ import model.Payment
 
 class PaymentDTO (payment: Payment) {
 
-    val name = payment.name
-    val cardNumber = payment.cardNumber
-    val cvv = payment.cvv
+    var name = payment.name
+    var cardNumber = payment.cardNumber
+    var cvv = payment.cvv
     @JsonFormat(pattern = "yyyy/MM")
-    val expirationDate = payment.expirationDate
+    var expirationDate = payment.expirationDate
 
 
 }

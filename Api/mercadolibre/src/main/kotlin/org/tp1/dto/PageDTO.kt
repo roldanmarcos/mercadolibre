@@ -4,9 +4,8 @@ import model.Product
 import utilities.Page
 
 class PageDTO ( page: Page<Product>) {
-    val products = page.items.map {SimpleProductDTO(it)}
-    val currentPage = page.currentPage
-    val amountOfPages = page.amountOfPages
-    val amountOfElements = page.amountOfElements
-
+    var products = page.items.map {SimpleProductDTO(it)}
+    var currentPage = page.currentPage
+    var amountOfPages = page.amountOfPages
+    var amountOfElements = page.amountOfElements
 }

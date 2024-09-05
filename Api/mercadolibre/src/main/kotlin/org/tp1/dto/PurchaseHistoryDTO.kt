@@ -5,10 +5,10 @@ import model.PurchaseHistory
 
 class PurchaseHistoryDTO(purchaseHistory: PurchaseHistory) {
 
-    val items = purchaseHistory.items.map { ItemDTO (it) }
-    val payment = PaymentDTO(purchaseHistory.payment)
+    var items = purchaseHistory.items.map { ItemDTO (it) }
+    var payment = PaymentDTO(purchaseHistory.payment)
     @JsonFormat(pattern = "yyyy/MM/dd")
-    val date = purchaseHistory.date
+    var date = purchaseHistory.date
 
 
 }
