@@ -3,12 +3,11 @@ package org.tp1.controller
 import io.javalin.http.BadRequestResponse
 import io.javalin.http.Context
 import io.javalin.http.UnauthorizedResponse
-import model.Product
-import model.ProductException
-import model.User
-import model.UserException
+import model.*
 import org.tp1.dto.*
 import service.MercadoLibreService
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 class CartController(
     private val mercadoLibreService: MercadoLibreService,
@@ -52,8 +51,23 @@ class CartController(
     }
 
     fun purchaseCart(ctx: Context) {
-        val userId = ctx.pathParam("id")
-        val paymentToken = ctx.pathParam("paymentToken")
-       // mercadoLibreService.purchase(userId, )
+        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
+        val paymentBody = ctx.bodyAsClass(PaymentBodyDTO::class.java)
+
+        val localDate = LocalDate.parse(paymentBody.expirationDate + "/01", DateTimeFormatter.ofPattern("yyyy/MM/dd"))
+        val expirationDay = localDate.atStartOfDay()
+
+        val payment = Payment(
+            paymentBody.cardNumber,
+            expirationDay,
+            paymentBody.cvv,
+            paymentBody.name)
+
+        try {
+            mercadoLibreService.purchase(user.id, payment)
+            ctx.status(201).json(UserDTO(user))
+        } catch(e: Exception) {
+            ctx.status(400).json(ErrorDTO("Invalid payment data or empty cart"))
+        }
     }
 }
