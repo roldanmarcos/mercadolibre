@@ -17,20 +17,17 @@ class MercadoLibre {
     private val categoryController = CategoryController(mercadoLibre)
     private val cartController = CartController(mercadoLibre,tokenController)
 
-
     init {
          app = Javalin.create {
-            config->
-             config.http.defaultContentType = "application/json"
+            config-> config.http.defaultContentType = "application/json"
             config.router.apiBuilder{
                 // rutas de user
                 path("/login") {
                     post(userController::login, Role.ANYONE)
                 }
-               path("/register") {
+                path("/register") {
                     post(userController::register, Role.ANYONE)
-               }
-
+                }
                 path("/user") {
                     get(userController::getUser, Role.USER)
                     path("/{id}") {
@@ -40,14 +37,12 @@ class MercadoLibre {
                         }
                     }
                 }
-
                 //rutas de producto
                 path("/products") {
                     get(productController::getAllProducts, Role.ANYONE)
                     post(productController::createProduct, Role.USER)
                     path("/{id}") {
                         get(productController::getProductByID, Role.ANYONE)
-
                         put(productController::updateProduct, Role.USER)
                         path("/related") {
                             get(productController::getRelatedProducts, Role.ANYONE)
@@ -63,18 +58,17 @@ class MercadoLibre {
                         }
                     }
                 }
-
-               path("/search") {
+                path("/search") {
                     get(productController::searchProducts, Role.ANYONE)
                 }
-//                //rutas de las categorias
+                //rutas de las categorias
                 path("categories") {
                     get(categoryController::getCategories, Role.ANYONE)
-                   path("{id}") {
-                       get(categoryController::getCategoryByID, Role.ANYONE)
+                    path("{id}") {
+                        get(categoryController::getCategoryByID, Role.ANYONE)
                     }
                 }
-//                //rutas de los carritos
+                //rutas de los carritos
                 path("/cart") {
                     get(cartController::getCart, Role.USER)
                     put(cartController::addProductToCart, Role.USER)
@@ -93,9 +87,7 @@ class MercadoLibre {
     fun start() {
         app.start(7070)
     }
-
 }
-
 
 fun main() {
     MercadoLibre().start()
