@@ -52,7 +52,7 @@ class MercadoLibre {
                         }
                         path("/question") {
                             post(productController::addProductQuestion, Role.USER)
-                            path("{questionId}") {
+                            path("/{questionId}") {
                                 put(productController::addAnswerOfQuestion, Role.USER)
                             }
                         }
@@ -62,9 +62,9 @@ class MercadoLibre {
                     get(productController::searchProducts, Role.ANYONE)
                 }
                 //rutas de las categorias
-                path("categories") {
+                path("/categories") {
                     get(categoryController::getCategories, Role.ANYONE)
-                    path("{id}") {
+                    path("/{id}") {
                         get(categoryController::getCategoryByID, Role.ANYONE)
                     }
                 }
@@ -72,7 +72,7 @@ class MercadoLibre {
                 path("/cart") {
                     get(cartController::getCart, Role.USER)
                     put(cartController::addProductToCart, Role.USER)
-                    path("{id}") {
+                    path("/{id}") {
                         delete(cartController::removeProductFromCart, Role.USER)
                     }
                 }
