@@ -139,7 +139,9 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
             val productWithAnswer = mercadoLibreService.addAnswer(user.id, productId, questionId, answerBody.text)
             ctx.json(ProductDTO(productWithAnswer))
         } catch (ex: ProductException) {
-            throw BadRequestResponse("Product not found")
+            throw NotFoundResponse("Product not found")
+        } catch (ex: QuestionException) {
+            throw BadRequestResponse("Invalid comment data or user is not the owner of the product")
         }
     }
 }
