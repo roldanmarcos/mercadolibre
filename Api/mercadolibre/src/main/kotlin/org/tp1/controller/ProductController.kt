@@ -64,25 +64,29 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
 
     fun updateProduct(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
-        val productDTO = ctx.bodyAsClass(ProductBody::class.java)
+        val productBody = ctx.bodyValidator(ProductBody::class.java)
+            .check({it.price > 0}, "Price must be over 0")
+            .check({it.shipping.price > 0}, "Shipping price must be over 0")
+            .check({it.description.isNotBlank()}, "Description cannot be blank")
+            .check({it.stock > 0}, "Stock must be over 0")
+            .check({it.title.isNotBlank()}, "Title cannot be blank")
+            .getOrThrow { throw BadRequestResponse("Invalid data") }
         val productId = ctx.pathParam("id")
         val draftProduct = DraftProduct(
-            productDTO.title,
-            productDTO.description,
-            productDTO.price,
-            productDTO.images,
-            productDTO.stock,
-            productDTO.shipping,
-            productDTO.characteristics,
-            mercadoLibreService.getCategory(productDTO.categoryId)
+            productBody.title,
+            productBody.description,
+            productBody.price,
+            productBody.images,
+            productBody.stock,
+            productBody.shipping,
+            productBody.characteristics,
+            mercadoLibreService.getCategory(productBody.categoryId)
         )
         try {
             val product = mercadoLibreService.editProduct(user.id, productId, draftProduct)
             ctx.json(ProductDTO(product))
         } catch (ex: ProductException) {
             throw NotFoundResponse("Product not found")
-        } catch (ex: ProductException) {
-            throw BadRequestResponse("Invalid product data")
         }
     }
 
@@ -122,13 +126,13 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     }
 
     fun searchProducts(ctx: Context) {
-        val text = ctx.queryParam("query")!!
+        val text = ctx.queryParam("query") ?: throw BadRequestResponse("Missing query parameter")
         val page = (ctx.queryParam("page") ?.toIntOrNull() ?: 1).coerceAtLeast(1)
         try {
             val newPage = mercadoLibreService.searchProducts(text, page)
             ctx.json(PageDTO(newPage))
         } catch (ex: Exception) {
-            throw BadRequestResponse("Missing query parameter or invalid page number")
+            throw BadRequestResponse("Invalid page number")
         }
     }
 
