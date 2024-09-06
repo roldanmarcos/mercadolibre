@@ -40,7 +40,12 @@ class CartController(private val mercadoLibreService: MercadoLibreService) {
 
     fun purchaseCart(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
-        val paymentBody = ctx.bodyAsClass(PaymentBody::class.java)
+        val paymentBody = ctx.bodyValidator(PaymentBody::class.java)
+            .check({ it.cardNumber.isNotBlank()}, "Card number cannot be blank")
+            .check({ it.expirationDate.isNotBlank()}, "Expiration date cannot be blank")
+            .check({ it.cvv.isNotBlank()}, "Card CVV cannot be blank")
+            .check({ it.name.isNotBlank()}, "Name cannot be blank")
+            .getOrThrow { throw BadRequestResponse("Invalid payment data") }
 
         val localDate = LocalDate.parse(paymentBody.expirationDate + "/01", DateTimeFormatter.ofPattern("yyyy/MM/dd"))
         val expirationDay = localDate.atStartOfDay()
@@ -54,7 +59,7 @@ class CartController(private val mercadoLibreService: MercadoLibreService) {
             mercadoLibreService.purchase(user.id, payment)
             ctx.json(UserDTO(user))
         } catch (ex: PurchaseException) {
-            throw BadRequestResponse("Invalid payment data or empty cart")
+            throw BadRequestResponse("Empty cart")
         }
     }
 }
