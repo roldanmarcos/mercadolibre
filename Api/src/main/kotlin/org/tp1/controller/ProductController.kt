@@ -14,11 +14,10 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
 
     fun getUserProducts(ctx: Context) {
         val id = ctx.pathParam("id")
-        val page = ctx.queryParam("page")?.toIntOrNull() ?: 1
+        val page = (ctx.queryParam("page")?.toIntOrNull() ?: 1).coerceAtLeast(1)
         try {
-            val user = mercadoLibreService.getUser(id)
-            val products = PageDTO(mercadoLibreService.getProductsByUser(id,page))
-            ctx.json(products)
+            val products = mercadoLibreService.getProductsByUser(id,page)
+            ctx.json(PageDTO(products))
         }
         catch (ex: UserException) {
             throw NotFoundResponse("User not found")
@@ -34,22 +33,30 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productBody = ctx.bodyValidator(ProductBody::class.java)
             .check({it.price > 0}, "Price must be over 0")
-            .check({ it.shipping.price > 0}, "Shipping price must be over 0")
-            .check({ it.description.isNotBlank()}, "Description cannot be blank")
+            .check({it.shipping.price > 0}, "Shipping price must be over 0")
+            .check({it.title.isNotBlank()}, "Title cannot be blank")
+            .check({it.description.isNotBlank()}, "Description cannot be blank")
             .check({it.stock > 0}, "Stock must be over 0")
+            .check({it.images.isNotEmpty()}, "Images cannot be empty")
             .getOrThrow { throw BadRequestResponse("Invalid data creation") }
-        val draftProduct = DraftProduct(
-            productBody.title,
-            productBody.description,
-            productBody.price,
-            productBody.images,
-            productBody.stock,
-            productBody.shipping,
-            productBody.characteristics,
-            mercadoLibreService.getCategory(productBody.categoryId)
-        )
-        val product =  mercadoLibreService.addProduct(user.id, draftProduct)
-        ctx.json(ProductDTO(product))
+        try {
+            val category = mercadoLibreService.getCategory(productBody.categoryId)
+            val draftProduct = DraftProduct(
+                productBody.title,
+                productBody.description,
+                productBody.price,
+                productBody.images,
+                productBody.stock,
+                productBody.shipping,
+                productBody.characteristics,
+                category
+            )
+            val product =  mercadoLibreService.addProduct(user.id, draftProduct)
+            ctx.json(ProductDTO(product))
+        } catch (ex : CategoryException) {
+            throw NotFoundResponse("Category not found")
+        }
+
     }
 
     fun getProductByID(ctx: Context) {
@@ -70,21 +77,25 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
             .check({it.description.isNotBlank()}, "Description cannot be blank")
             .check({it.stock > 0}, "Stock must be over 0")
             .check({it.title.isNotBlank()}, "Title cannot be blank")
+            .check({it.images.isNotEmpty()}, "Images cannot be empty")
             .getOrThrow { throw BadRequestResponse("Invalid data") }
         val productId = ctx.pathParam("id")
-        val draftProduct = DraftProduct(
-            productBody.title,
-            productBody.description,
-            productBody.price,
-            productBody.images,
-            productBody.stock,
-            productBody.shipping,
-            productBody.characteristics,
-            mercadoLibreService.getCategory(productBody.categoryId)
-        )
+
         try {
+            val draftProduct = DraftProduct(
+                productBody.title,
+                productBody.description,
+                productBody.price,
+                productBody.images,
+                productBody.stock,
+                productBody.shipping,
+                productBody.characteristics,
+                mercadoLibreService.getCategory(productBody.categoryId)
+            )
             val product = mercadoLibreService.editProduct(user.id, productId, draftProduct)
             ctx.json(ProductDTO(product))
+        } catch (ex: CategoryException) {
+            throw NotFoundResponse("Category not found")
         } catch (ex: ProductException) {
             throw NotFoundResponse("Product not found")
         }
@@ -114,7 +125,9 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     fun addProductQuestion(ctx: Context) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
-        val questionBody = ctx.bodyAsClass(QuestionBody::class.java)
+        val questionBody = ctx.bodyValidator(QuestionBody::class.java)
+            .check({it.text.isNotBlank()}, "Title cannot be blank")
+            .getOrThrow { throw BadRequestResponse("Invalid data") }
         try {
             val productWithQuestion = mercadoLibreService.addQuestion(user.id, productId, questionBody.text)
             ctx.json(ProductDTO(productWithQuestion))
@@ -140,7 +153,9 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
         val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
         val productId = ctx.pathParam("id")
         val questionId = ctx.pathParam("questionId")
-        val answerBody = ctx.bodyAsClass(QuestionBody::class.java)
+        val answerBody = ctx.bodyValidator(QuestionBody::class.java)
+            .check({it.text.isNotBlank()}, "Title cannot be blank")
+            .getOrThrow { throw BadRequestResponse("Invalid data") }
         try {
             val productWithAnswer = mercadoLibreService.addAnswer(user.id, productId, questionId, answerBody.text)
             ctx.json(ProductDTO(productWithAnswer))

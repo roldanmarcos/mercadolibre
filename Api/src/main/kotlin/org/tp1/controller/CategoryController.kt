@@ -3,6 +3,7 @@ package org.tp1.controller
 import io.javalin.http.Context
 import io.javalin.http.NotFoundResponse
 import model.CategoryException
+import org.tp1.dto.PageDTO
 import service.MercadoLibreService
 
 class CategoryController(private val mercadoLibreService: MercadoLibreService) {
@@ -14,9 +15,10 @@ class CategoryController(private val mercadoLibreService: MercadoLibreService) {
 
     fun getCategoryByID(ctx: Context) {
         val id = ctx.pathParam("id")
+        val page = (ctx.queryParam("page")?.toIntOrNull() ?: 1).coerceAtLeast(1)
         try {
-            val category = mercadoLibreService.getCategory(id)
-            ctx.json(category)
+            val productsByCategory = mercadoLibreService.getProductsByCategory(id,page)
+            ctx.json(PageDTO(productsByCategory))
         } catch (ex: CategoryException) {
             throw NotFoundResponse("Category not found")
         }

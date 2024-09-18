@@ -20,7 +20,7 @@ class UserController(
             val user = mercadoLibreService.getUser(logInBody.email, logInBody.password)
             val token = tokenController.generateToken(user)
             ctx.header(HEADER,token)
-            ctx.json(SimpleUserDTO(user))
+            ctx.json(UserDTO(user))
         }
         catch (ex: UserException) {
             throw BadRequestResponse("Invalid login credentials ")
@@ -31,13 +31,13 @@ class UserController(
     fun register(ctx: Context) {
         val draftNewUser = ctx.bodyValidator(DraftNewUser::class.java)
             .check({it.name.isNotBlank()}, "Name cannot be blank")
-            .check({ it.email.isNotBlank()}, "Email cannot be blank")
-            .check({ it.email.contains("@")}, "Email does not contain the @ symbol")
-            .check({ !mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
-            .check({ it.password.isNotBlank()}, "Password cannot be blank")
-            .check({ it.image.endsWith(".jpg") ||
-                     it.image.endsWith(".png") ||
-                     it.image.endsWith(".bmp") }, "Image does not respect a valid format")
+            .check({it.email.isNotBlank()}, "Email cannot be blank")
+            .check({it.email.contains("@")}, "Email does not contain the @ symbol")
+            .check({!mercadoLibreService.users.any { user -> user.email == it.email }}, "Email is all ready registered")
+            .check({it.password.isNotBlank()}, "Password cannot be blank")
+            .check({it.image.startsWith("http://") ||
+                    it.image.startsWith("https://") ||
+                    it.image.startsWith("www.")}, "Image does not respect a valid format")
             .getOrThrow { throw BadRequestResponse("Invalid registration data") }
         try {
             val newUser = mercadoLibreService.registerNewUser(draftNewUser)
