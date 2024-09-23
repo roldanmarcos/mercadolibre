@@ -1,0 +1,33 @@
+.SearchBar {
+    display: flex; /* Cambia el contenedor a flexbox */
+    align-items: center; /* Alinea el contenido verticalmente */
+    margin-left: 20px; /* Ajusta el margen según sea necesario */
+    position: relative;
+    margin: 20px 0;
+}
+
+.SearchBar input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 400px; /* Cambia este valor según lo que desees */
+}
+
+.SearchBar button {
+    position: absolute;
+    right: 0px;
+    top: 52%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent; /* Fondo transparente */
+    cursor: pointer;
+}
+
+.SearchBar button img {
+    width: 20px; /* Ajusta el tamaño del ícono */
+    height: 20px; /* Ajusta el tamaño del ícono */
+}
+
+.SearchBar button:hover img {
+    opacity: 0.8; /* Cambia la opacidad al pasar el ratón */
+}

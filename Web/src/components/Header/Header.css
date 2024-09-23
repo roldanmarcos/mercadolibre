@@ -1,0 +1,12 @@
+.Header {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    background-color: #FFE600;
+    color: #000000;
+    padding: 0 20px;
+}
+
+.Header img {
+    margin-right: 40px; /* Ajusta este valor según sea necesario */
+}

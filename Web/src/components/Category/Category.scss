@@ -1,0 +1,23 @@
+.Category {
+    background-color: #FFF;
+    width: 212px;
+    height: 106px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15); /* Sombra suave */
+    display: flex;
+    flex-direction: column; /* Coloca los elementos en columna */
+    align-items: center; /* Centra horizontalmente */
+    justify-content: center; /* Centra verticalmente */
+    text-align: center;
+}
+
+.Category img {
+    width: 40px; /* Ajusta el tamaño del icono según sea necesario */
+    height: 40px;
+    margin-bottom: 8px; /* Espacio entre el icono y el texto */
+}
+
+.Category p {
+    font-size: 14px;
+    color: #000; /* Cambia el color o el estilo según sea necesario */
+}
