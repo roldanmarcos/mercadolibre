@@ -10,31 +10,39 @@
     padding: 10px;
     border: none;
     border-radius: 2px;
-    width: 400px;
-    height: 35px;
+    width: 500px;
+    height: 32px;
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
 }
 
+.SearchBar input::placeholder {
+    position: relative;
+    top: -2px;
+}
+
 .SearchBar button {
+    height: 20px;
     position: absolute;
-    right: -35px;
+    right: -34px;
     top: 50%;
     transform: translateY(-50%);
     border: none;
-    background: transparent; /* Fondo transparente */
+    background: transparent;
     cursor: pointer;
     border-left: 1px solid rgba(0, 0, 0, 0.6);
+    padding-left: 10px;
 }
 
 .SearchBar button img {
-    width: 20px; /* Ajusta el tamaño del ícono */
-    height: 20px; /* Ajusta el tamaño del ícono */
+    width: 20px;
+    height: 20px;
+    transform: translateY(-5px);
 }
 
 .SearchBar button:hover img {
-    opacity: 0.8; /* Cambia la opacidad al pasar el ratón */
+    opacity: 0.8;
 }
 
 .SearchBar input:focus {
-    outline: none; /* Elimina el borde de foco */
+    outline: none;
 }
