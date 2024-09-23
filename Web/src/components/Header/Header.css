@@ -10,3 +10,10 @@
 .Header img {
     margin-right: 40px; /* Ajusta este valor según sea necesario */
 }
+
+.vertical-line {
+    width: 0.5px; /* Ancho de la barra vertical */
+    height: 30px; /* Altura de la barra vertical */
+    background-color: #00000066; /* Color de la barra vertical */
+    margin: 0 10px; /* Espaciado alrededor de la barra */
+}
