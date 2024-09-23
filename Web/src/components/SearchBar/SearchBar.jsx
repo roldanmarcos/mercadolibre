@@ -20,7 +20,7 @@ const SearchBar = ({ onSearch }) => {
                 placeholder="Buscar productos, marcas y más..."
             />
             <button onClick={handleSearch} aria-label="Buscar">
-            <img src={searchIcon} alt="Buscar" className="search-icon" />
+                <img src={searchIcon} alt="Buscar" className="search-icon" />
             </button>
         </div>
     );
