@@ -9,9 +9,9 @@ const App = () => {
     <div className="App">
         <Header />
         <Category text="Categoría 1"/> 
-        <Button text="chupapija"/>
-        <Button text="mas chupapija" />
-        <BasicButton text="extrachupapija" />
+        <Button text="boton"/>
+        <Button text="boton2" />
+        <BasicButton text="boton basico" />
     </div>
   );
 }

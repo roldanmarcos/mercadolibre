@@ -2,7 +2,7 @@ import './BasicButton.css'
 
 const BasicButton = ({text}) => {
     return (
-        <button type="button" class="btn">{text}</button>
+        <button type="button" className="btn">{text}</button>
     );
 }
 
