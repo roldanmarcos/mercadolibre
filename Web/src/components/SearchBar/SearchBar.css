@@ -23,7 +23,7 @@
     border: none;
     background: transparent; /* Fondo transparente */
     cursor: pointer;
-    border-left: 2px solid rgba(0, 0, 0, 0.6);
+    border-left: 1px solid rgba(0, 0, 0, 0.6);
 }
 
 .SearchBar button img {
@@ -35,6 +35,6 @@
     opacity: 0.8; /* Cambia la opacidad al pasar el ratón */
 }
 
-.SearchBar button:hover {
-    
+.SearchBar input:focus {
+    outline: none; /* Elimina el borde de foco */
 }
