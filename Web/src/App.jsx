@@ -6,6 +6,7 @@ import BasicButton from './components/Button/BasicButton';
 import CartProduct from './components/CartProduct/CartProduct';
 import Amount from './components/Amount/Amount';
 import DataProduct from './components/DataProduct/DataProduct';
+import ProductImg from '../public/productGlasses.svg'
 
 const App = () => {
   return (
@@ -15,7 +16,7 @@ const App = () => {
         <Button text="holis"/>
         <Button text="aguante ui" />
         <BasicButton text="tkmprofes" />
-        <CartProduct price="$ 60" priceProduct="$ 1000"/>
+        <CartProduct price="$ 60" priceProduct="$ 1000" image={ProductImg} owner="Pepito"/>
     </div>
   );
 }

@@ -8,7 +8,7 @@ const CartProduct = ({ price, priceProduct, image, owner }) => {
             <div className="Top">
                 <DataProduct image={image} owner={owner} />
                 <Amount />
-                <p>{priceProduct}</p>
+                <p className="Top-price">{priceProduct}</p>
             </div>
             <div className="Bottom">
                 <p className="left">Envío</p>

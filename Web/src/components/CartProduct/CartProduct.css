@@ -11,12 +11,17 @@
 .Top {
     width: 651px;
     height: 97.75px;
+    padding: 30px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-
+.Top-price {
+    font-weight: bold;
+    font-size: 18px;
+    font-weight: 500;
+}
 
 .Bottom {
     width: 651px;
