@@ -1,10 +1,15 @@
+import Amount from '../Amount/Amount';
+import DataProduct from '../DataProduct/DataProduct';
 import './CartProduct.css';
 
-const CartProduct = ({price, priceProduct}) => {
+const CartProduct = ({ price, priceProduct, image, owner }) => {
     return (
         <div className="CartProduct">
-            <div className="Top"></div>
-                {/* <p>{priceProduct}</p> */}
+            <div className="Top">
+                <DataProduct image={image} owner={owner} />
+                <Amount />
+                <p>{priceProduct}</p>
+            </div>
             <div className="Bottom">
                 <p className="left">Envío</p>
                 <p className="right">{price}</p>
@@ -14,3 +19,4 @@ const CartProduct = ({price, priceProduct}) => {
 };
 
 export default CartProduct;
+

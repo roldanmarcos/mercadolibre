@@ -5,6 +5,7 @@ import Button from './components/Button/Button';
 import BasicButton from './components/Button/BasicButton';
 import CartProduct from './components/CartProduct/CartProduct';
 import Amount from './components/Amount/Amount';
+import DataProduct from './components/DataProduct/DataProduct';
 
 const App = () => {
   return (
@@ -15,7 +16,6 @@ const App = () => {
         <Button text="aguante ui" />
         <BasicButton text="tkmprofes" />
         <CartProduct price="$ 60" priceProduct="$ 1000"/>
-        <Amount />
     </div>
   );
 }

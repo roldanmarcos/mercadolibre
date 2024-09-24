@@ -1,0 +1,41 @@
+.DataProduct { 
+
+    background-color: #fff;
+    width: 274px;
+    height: 81.75px;
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between; 
+
+
+}
+
+.Image { 
+
+    width: 100px;
+    height: 81.75px;
+
+}
+.Info { 
+    
+    width: 164px; 
+    height: 62px;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: flex-start; 
+}
+
+.Info p, .Info button {
+    margin: 0; 
+}
+
+.Info button { 
+
+    color: #3483FA;
+    border: none;
+    background: transparent;
+    padding: 0; 
+    margin: 0; 
+    text-align: left; 
+}
