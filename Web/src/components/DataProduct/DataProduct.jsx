@@ -8,7 +8,7 @@ const DataProduct = ({ image, owner }) => {
             </div>
             <div className="Info">
                 <p>Nombre del Producto</p>
-                <p>{owner}</p>
+                <p className="Owner">{owner}</p>
                 <button>Eliminar</button>
             </div>
         </div>

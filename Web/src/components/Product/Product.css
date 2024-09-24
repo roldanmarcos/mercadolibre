@@ -1,0 +1,31 @@
+.Product {
+    display: flex; /**/
+    flex-direction: column; /* Organiza los divs en una columna */
+    align-items: center; /* Alinea horizontalmente al centro */
+    width: 300px;
+    height: 434.16px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    gap: 16px;
+    padding: 24px 0px 24px 0px;
+    border-radius: 8px 0px 0px 0px;
+}
+
+.Product-top {
+    background-color: chartreuse;
+    width: 300px;
+    height: 264.16px;
+}
+
+.Product-bottom {
+    background-color: blueviolet;
+    width: 300px;
+    height: 122px;
+    padding: 0px 16px 0px 16px;
+}
+
+.horizontal-line {
+    width: 300px;
+    height: 0.5px;
+    background-color: crimson;
+}
