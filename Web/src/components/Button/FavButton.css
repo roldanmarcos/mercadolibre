@@ -1,0 +1,17 @@
+.FavButton {
+    width: 48px;
+    height: 48px;
+    background-color: azure;
+    border: 2px solid black; /* Borde negro */
+    border-radius: 50%; /* Hace que sea un círculo */
+    background-color: transparent; /* Sin relleno */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.FavButton img {
+    width: 32px;
+    height: 32px;
+}
