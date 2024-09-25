@@ -4,17 +4,17 @@ import leftArrowIcon from '../../assets/leftArrowIcon.svg';
 import rightArrowIcon from '../../assets/rightArrowIcon.svg';
 
 const Pagination = ({ totalPages }) => {
-    const [currentPage, setCurrentPage] = useState(1); // Estado de la página actual
+    const [currentPage, setCurrentPage] = useState(1);
 
     const goToPreviousPage = () => {
         if (currentPage > 1) {
-            setCurrentPage(currentPage - 1); // Disminuye la página si no es la primera
+            setCurrentPage(currentPage - 1);
         }
     };
 
     const goToNextPage = () => {
         if (currentPage < totalPages) {
-            setCurrentPage(currentPage + 1); // Aumenta la página si no es la última
+            setCurrentPage(currentPage + 1);
         }
     };
 
