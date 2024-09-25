@@ -35,7 +35,6 @@
 }
 
 .price {
-    font-family: Inter;
     font-size: 18px;
     font-weight: 300;
     color: #000000;
@@ -46,7 +45,6 @@
 }
 
 .installments {
-    font-family: Inter;
     font-size: 14px;
     font-weight: 300;
     line-height: 18px;
