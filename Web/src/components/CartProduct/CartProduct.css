@@ -1,11 +1,8 @@
-
-
 .CartProduct {
     background-color: #FFFFFF;
     width: 651px;
     height: 147.75px;
     border-radius: 8px;
-
 }
 
 .Top {
@@ -17,7 +14,7 @@
     align-items: center;
 }
 
-.Top-price {
+.topPrice {
     font-weight: bold;
     font-size: 18px;
     font-weight: 500;
