@@ -12,6 +12,7 @@ import Product from './components/Product/Product';
 import Pagination from './components/Pagination/Pagination';
 import Avatar from './components/Avatar/Avatar';
 import AvatarImg from './assets/images/avatarImage.svg'
+import InputSelect from './components/InputSelect/InputSelect';
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
         <Product image={ProductImgB} name="Green and Black Glasses" owner="Por Emily Johnson" price="$ 65.16" installments="En 12 cuotas de $5.43"/>
         <Pagination totalPages={10}/>
         <Avatar image={AvatarImg} name="Nombre Apellido"/>
+        <InputSelect/>
     </div>
   );
 }
