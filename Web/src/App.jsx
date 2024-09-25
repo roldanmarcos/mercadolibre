@@ -13,6 +13,7 @@ import Pagination from './components/Pagination/Pagination';
 import Avatar from './components/Avatar/Avatar';
 import AvatarImg from './assets/images/avatarImage.svg'
 import InputSelect from './components/InputSelect/InputSelect';
+import InputPlaceholder from './components/InputPlaceholder/InputPlaceholder';
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
         <Pagination totalPages={10}/>
         <Avatar image={AvatarImg} name="Nombre Apellido"/>
         <InputSelect/>
+        <InputPlaceholder/> 
     </div>
   );
 }

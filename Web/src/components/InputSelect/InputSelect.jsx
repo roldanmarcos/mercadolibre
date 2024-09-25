@@ -8,8 +8,8 @@ const InputSelect = () => {
                 type="text" 
                 placeholder="Seleccionar"
             />
-             <button aria-label="Buscar">
-                <img src={chevronDown} alt="Seleccionarr" className="chevronDown" />
+             <button aria-label="Seleccionar">
+                <img src={chevronDown} alt="Seleccionar" className="chevronDown" />
             </button>
         </div>
     );
