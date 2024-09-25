@@ -1,10 +1,10 @@
 import './SimpleDataProduct.css';
 
-const SimpleDataProduct = ({ owner }) => {
+const SimpleDataProduct = ({ name, owner }) => {
     return (
         <div className="SimpleDataProduct">
-            <p>Nombre del Producto</p>
-            <p className="Owner">{owner}</p>
+            <p className="productName">{name}</p>
+            <p className="owner">{owner}</p>
         </div>
     );
 };

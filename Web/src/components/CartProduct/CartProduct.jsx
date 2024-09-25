@@ -2,13 +2,13 @@ import Amount from '../Amount/Amount';
 import DataProduct from '../DataProduct/DataProduct';
 import './CartProduct.css';
 
-const CartProduct = ({ price, priceProduct, image, owner }) => {
+const CartProduct = ({ name, price, priceProduct, image, owner }) => {
     return (
         <div className="CartProduct">
             <div className="Top">
-                <DataProduct image={image} owner={owner} />
+                <DataProduct name={name} image={image} owner={owner} />
                 <Amount />
-                <p className="Top-price">{priceProduct}</p>
+                <p className="topPrice">{priceProduct}</p>
             </div>
             <div className="Bottom">
                 <p className="left">Envío</p>
