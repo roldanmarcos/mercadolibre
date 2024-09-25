@@ -1,0 +1,19 @@
+.Header {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    background-color: #FFE600;
+    color: #000000;
+    padding: 0 20px;
+}
+
+.Header img {
+    margin-right: 40px; 
+}
+
+.vertical-line {
+    width: 0.5px;
+    height: 30px;
+    background-color: #00000066; 
+    margin: 0 10px;
+}
