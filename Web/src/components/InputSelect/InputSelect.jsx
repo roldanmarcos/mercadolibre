@@ -1,5 +1,5 @@
 import './InputSelect.css' 
-import chevronDown from '../../assets/chevronDown.svg'
+import chevronDown from '../../assets/icons/chevronDownIcon.svg'
 
 const InputSelect = () => {
     return (

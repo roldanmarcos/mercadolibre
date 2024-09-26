@@ -1,7 +1,7 @@
 // src/components/SearchBar/SearchBar.jsx
 import React, { useState } from 'react';
 import './SearchBar.css'; // Importa el CSS para estilos
-import searchIcon from '../../assets/search-icon.svg';
+import searchIcon from '../../assets/icons/search-icon.svg';
 
 const SearchBar = ({ onSearch }) => {
     const [query, setQuery] = useState('');

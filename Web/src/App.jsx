@@ -10,11 +10,11 @@ import ProductImg from './assets/images/productGlasses.svg'
 import ProductImgB from './assets/images/productGlassesBigger.svg'
 import Product from './components/Product/Product';
 import Pagination from './components/Pagination/Pagination';
-import FraganceIcon from '../public/fragranceIcon.svg';
 import Avatar from './components/Avatar/Avatar';
 import AvatarImg from './assets/images/avatarImage.svg'
 import InputSelect from './components/InputSelect/InputSelect';
 import InputPlaceholder from './components/InputPlaceholder/InputPlaceholder';
+import FraganceIcon from './assets/icons/fraganceIcon.svg';
 
 const App = () => {
   return (
