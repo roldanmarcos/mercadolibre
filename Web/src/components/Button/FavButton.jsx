@@ -1,6 +1,6 @@
 import './FavButton.css';
-import starIcon from '../../assets/starIcon.svg';
-import starIconFilled from '../../assets/starIconFilled.svg';
+import starIcon from '../../assets/icons/starIcon.svg';
+import starIconFilled from '../../assets/icons/starIconFilled.svg';
 import { useState } from 'react'
 
 const FavButton = () => {

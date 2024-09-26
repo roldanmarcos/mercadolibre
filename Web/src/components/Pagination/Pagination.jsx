@@ -1,7 +1,7 @@
 import './Pagination.css';
 import { useState } from 'react'; 
-import leftArrowIcon from '../../assets/leftArrowIcon.svg';
-import rightArrowIcon from '../../assets/rightArrowIcon.svg';
+import leftArrowIcon from '../../assets/icons/leftArrowIcon.svg';
+import rightArrowIcon from '../../assets/icons/rightArrowIcon.svg';
 
 const Pagination = ({ totalPages }) => {
     const [currentPage, setCurrentPage] = useState(1);

@@ -14,12 +14,13 @@ import Avatar from './components/Avatar/Avatar';
 import AvatarImg from './assets/images/avatarImage.svg'
 import InputSelect from './components/InputSelect/InputSelect';
 import InputPlaceholder from './components/InputPlaceholder/InputPlaceholder';
+import FraganceIcon from './assets/icons/fraganceIcon.svg';
 
 const App = () => {
   return (
     <div className="App">
         <Header />
-        <Category text="Forniture"/> 
+        <Category icon= {FraganceIcon} text="Fragances"/> 
         <Button text="Default"/>
         <Button text="Default" />
         <BasicButton text="Default" />
