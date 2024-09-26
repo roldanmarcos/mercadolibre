@@ -10,12 +10,13 @@ import ProductImg from '../public/productGlasses.svg'
 import ProductImgB from '../public/productGlassesBigger.svg'
 import Product from './components/Product/Product';
 import Pagination from './components/Pagination/Pagination';
+import FraganceIcon from '../public/fragranceIcon.svg';
 
 const App = () => {
   return (
     <div className="App">
         <Header />
-        <Category text="Forniture"/> 
+        <Category icon= {FraganceIcon} text="Fragances"/> 
         <Button text="Default"/>
         <Button text="Default" />
         <BasicButton text="Default" />
