@@ -30,7 +30,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     }
 
     fun createProduct(ctx: Context) {
-        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val user = user(ctx)
         val productBody = ctx.bodyValidator(ProductBody::class.java)
             .check({it.price > 0}, "Price must be over 0")
             .check({it.shipping.price > 0}, "Shipping price must be over 0")
@@ -70,7 +70,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     }
 
     fun updateProduct(ctx: Context) {
-        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("Unauthorized")
+        val user = user(ctx)
         val productBody = ctx.bodyValidator(ProductBody::class.java)
             .check({it.price > 0}, "Price must be over 0")
             .check({it.shipping.price > 0}, "Shipping price must be over 0")
@@ -112,7 +112,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     }
 
     fun likeProduct(ctx: Context) {
-        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val user = user(ctx)
         val productId = ctx.pathParam("id")
         try {
             val updateUserWithLikedProducts = mercadoLibreService.toggleLike(user.id, productId)
@@ -123,7 +123,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     }
 
     fun addProductQuestion(ctx: Context) {
-        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val user = user(ctx)
         val productId = ctx.pathParam("id")
         val questionBody = ctx.bodyValidator(QuestionBody::class.java)
             .check({it.text.isNotBlank()}, "Title cannot be blank")
@@ -150,7 +150,7 @@ class ProductController(private val mercadoLibreService : MercadoLibreService) {
     }
 
     fun addAnswerOfQuestion(ctx: Context) {
-        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val user = user(ctx)
         val productId = ctx.pathParam("id")
         val questionId = ctx.pathParam("questionId")
         val answerBody = ctx.bodyValidator(QuestionBody::class.java)

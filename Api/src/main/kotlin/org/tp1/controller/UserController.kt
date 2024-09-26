@@ -50,7 +50,7 @@ class UserController(
     }
 
     fun getUser(ctx: Context) {
-        val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+        val user = user(ctx)
         val userDTO = UserDTO(mercadoLibreService.getUser(user.email, user.password))
         ctx.json(userDTO)
     }
@@ -65,6 +65,11 @@ class UserController(
            throw NotFoundResponse("User not found")
        }
     }
+}
+
+fun user(ctx: Context): User {
+    val user = ctx.attribute<User>("user") ?: throw UnauthorizedResponse("User not authenticated")
+    return user
 }
 
 
