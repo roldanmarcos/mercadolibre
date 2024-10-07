@@ -19,7 +19,7 @@ const Header = () => {
                     <BasicButton text="Creá tu cuenta" />
                 </Link>
                 <Link to="/login">
-                <BasicButton text="Ingresá" />
+                    <BasicButton text="Ingresá" />
                 </Link>
             </div>
         </header>
