@@ -1,40 +1,20 @@
-import './App.css'
-import Header from './components/Header/Header';
-import Category from './components/Category/Category';
-import Button from './components/Button/Button';
-import BasicButton from './components/Button/BasicButton';
-import CartProduct from './components/CartProduct/CartProduct';
-import Amount from './components/Amount/Amount';
-import DataProduct from './components/DataProduct/DataProduct';
-import ProductImg from './assets/images/productGlasses.svg'
-import ProductImgB from './assets/images/productGlassesBigger.svg'
-import Product from './components/Product/Product';
-import Pagination from './components/Pagination/Pagination';
-import Avatar from './components/Avatar/Avatar';
-import AvatarImg from './assets/images/avatarImage.svg'
-import InputSelect from './components/InputSelect/InputSelect';
-import InputPlaceholder from './components/InputPlaceholder/InputPlaceholder';
-import FraganceIcon from './assets/icons/fraganceIcon.svg';
-import LoginForm from './components/LoginForm/LoginForm';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 
 const App = () => {
   return (
-    <div className="App">
-        {/* <Header />
-        <Category icon= {FraganceIcon} text="Fragances"/> 
-        <Button text="Default"/>
-        <Button text="Default" />
-        <BasicButton text="Default" />
-        <CartProduct name="Green and Black Glasses" price="$ 65.16" priceProduct="$ 65.16" image={ProductImg} owner="Por Emily Johnson"/>
-        <Product image={ProductImgB} name="Green and Black Glasses" owner="Por Emily Johnson" price="$ 65.16" installments="En 12 cuotas de $5.43"/>
-        <Pagination totalPages={10}/>
-        <Avatar image={AvatarImg} name="Nombre Apellido"/>
-        <InputSelect/>
-        <InputPlaceholder/> 
-        <LoginForm /> */}
-        <LoginPage />
-    </div>
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          {/* <Route path="/categories" element={<CategoriesPage />} /> */}
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Routes>
+      </BrowserRouter>
+    </>
   );
 }
 

@@ -2,6 +2,7 @@ import './Header.css';
 import logo from '../../assets/images/logo.svg';
 import SearchBar from '../SearchBar/SearchBar';
 import BasicButton from '../Button/BasicButton';
+import { Link } from 'react-router-dom';
 
 const Header = () => {
     const handleSearch = (query) => {
@@ -14,8 +15,12 @@ const Header = () => {
             <div className="button-group">
                 <BasicButton text="Categorías" />
                 <div className="vertical-line"></div>
-                <BasicButton text="Creá tu cuenta" />
+                <Link to="/register">
+                    <BasicButton text="Creá tu cuenta" />
+                </Link>
+                <Link to="/login">
                 <BasicButton text="Ingresá" />
+                </Link>
             </div>
         </header>
     );
