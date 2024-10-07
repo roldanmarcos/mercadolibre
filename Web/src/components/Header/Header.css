@@ -17,3 +17,9 @@
     background-color: #00000066; 
     margin: 0 10px;
 }
+
+.button-group {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}

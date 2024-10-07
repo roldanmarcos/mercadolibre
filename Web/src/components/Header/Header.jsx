@@ -11,10 +11,12 @@ const Header = () => {
         <header className="Header">
             <img src={logo} alt="Logo" />
             <SearchBar onSearch={handleSearch} />
-            <BasicButton text="Categorías" />
-            <div className="vertical-line"></div>
-            <BasicButton text="Creá tu cuenta" />
-            <BasicButton text="Ingresá" />
+            <div className="button-group">
+                <BasicButton text="Categorías" />
+                <div className="vertical-line"></div>
+                <BasicButton text="Creá tu cuenta" />
+                <BasicButton text="Ingresá" />
+            </div>
         </header>
     );
 };

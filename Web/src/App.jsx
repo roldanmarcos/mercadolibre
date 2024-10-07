@@ -15,11 +15,13 @@ import AvatarImg from './assets/images/avatarImage.svg'
 import InputSelect from './components/InputSelect/InputSelect';
 import InputPlaceholder from './components/InputPlaceholder/InputPlaceholder';
 import FraganceIcon from './assets/icons/fraganceIcon.svg';
+import LoginForm from './components/LoginForm/LoginForm';
+import LoginPage from './pages/LoginPage';
 
 const App = () => {
   return (
     <div className="App">
-        <Header />
+        {/* <Header />
         <Category icon= {FraganceIcon} text="Fragances"/> 
         <Button text="Default"/>
         <Button text="Default" />
@@ -30,6 +32,8 @@ const App = () => {
         <Avatar image={AvatarImg} name="Nombre Apellido"/>
         <InputSelect/>
         <InputPlaceholder/> 
+        <LoginForm /> */}
+        <LoginPage />
     </div>
   );
 }
