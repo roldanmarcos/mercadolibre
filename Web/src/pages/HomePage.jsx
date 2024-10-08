@@ -9,6 +9,9 @@ const HomePage = () => {
             <Link to="/users">
                 <Button text="productosDeUsuarioSinIniciarSesion" />
             </Link>
+            <Link to="/user">
+                <Button text="usuarioConInicioDeSesion" />
+            </Link>
         </PageTemplate>
     );
 };
