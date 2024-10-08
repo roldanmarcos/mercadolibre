@@ -6,7 +6,7 @@ const PageTemplate = ({ children }) => {
         <div className="PageTemplate">
             <Header />
             <div className="content">
-                {children} {}
+                {children}
             </div>
         </div>
     );

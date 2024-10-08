@@ -1,16 +1,20 @@
-import PurchaseSummary from '../components/PurchaseSummary/PurchaseSummary';
-import ShoppingCart from '../components/ShoppingCart/ShoppingCart';
-import CartEmpty from '../components/CartEmpty/CartEmpty';
+import { Link } from 'react-router-dom';
+import Button from '../components/Button/Button';
 import PageTemplate from './PageTemplate'
-import CartEmptyPage from './CartEmptyPage'
 import React from "react";
-import CartProductSummary from '../components/CartProductSummary/CartProductSummary';
-import CartProduct from '../components/CartProduct/CartProduct';
 
 const HomePage = () => {
     return (
         <PageTemplate>
-            <CartEmptyPage/> 
+            <Link to="/users">
+                <Button text="productosDeUsuarioSinIniciarSesion" />
+            </Link>
+            <Link to="/user">
+                <Button text="usuarioConInicioDeSesion" />
+            </Link>
+            <Link to="/editProduct">
+                <Button text="editProductPage" />
+            </Link>
         </PageTemplate>
     );
 };

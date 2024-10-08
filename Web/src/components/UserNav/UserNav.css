@@ -1,0 +1,15 @@
+.UserNav button {
+    background-color: transparent;
+    padding: 7px 16px;
+    border: none;
+    border-bottom: 1px solid black;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.UserNav button.selected {
+    color: #3483FA;
+    border-bottom: 1px solid #3483FA;
+}

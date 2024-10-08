@@ -7,6 +7,7 @@
     font-size: 14px;
     font-weight: 300;
     line-height: 18px;
+    transition: transform 0.1s ease, font-weight 0.2s ease; /* Suave transición */
 }
 
 .BasicButton:hover {

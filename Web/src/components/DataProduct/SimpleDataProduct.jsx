@@ -4,7 +4,7 @@ const SimpleDataProduct = ({ name, owner }) => {
     return (
         <div className="SimpleDataProduct">
             <p className="productName">{name}</p>
-            <p className="owner">{owner}</p>
+            <p className="owner">Por {owner}</p>
         </div>
     );
 };

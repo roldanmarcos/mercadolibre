@@ -1,0 +1,46 @@
+.EditForm{
+    width: 1000px;
+    height: 951.6px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 24px 16px 24px 16px;
+    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.EditForm h2 {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.EditForm .product-data{
+    width: 968px;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan en múltiples filas */
+    justify-content: space-between; /* Distribuye los elementos entre los extremos */
+    align-items: center; /* Alinea verticalmente los elementos al centro */
+    gap: 16px; /* Espacio entre elementos */
+}
+
+.EditForm .horizontal-line {
+    width: 968px;
+    height: 0.5px;
+    background-color: #00000066; 
+    margin: 0 10px;
+}
+
+.EditForm .imagenes-menu .add-image {
+    width: 968px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.EditForm .imagenes-menu .add-image button {
+    align-self: flex-end;
+}

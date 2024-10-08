@@ -10,7 +10,9 @@ const Header = () => {
     };
     return (
         <header className="Header">
-            <img src={logo} alt="Logo" />
+            <Link to="/">
+                <img src={logo} alt="Logo" />
+            </Link>
             <SearchBar onSearch={handleSearch} />
             <div className="button-group">
                 <BasicButton text="Categorías" />
@@ -19,7 +21,7 @@ const Header = () => {
                     <BasicButton text="Creá tu cuenta" />
                 </Link>
                 <Link to="/login">
-                <BasicButton text="Ingresá" />
+                    <BasicButton text="Ingresá" />
                 </Link>
             </div>
         </header>
