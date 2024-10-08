@@ -8,6 +8,7 @@ import productImage from '../../assets/images/productGlassesBigger.svg'
 import Pagination from '../../components/Pagination/Pagination'
 import BasicButton from '../../components/Button/BasicButton';
 import Button from '../../components/Button/Button';
+import UserNav from '../../components/UserNav/UserNav';
 
 const UserPageWithU = () => {
     return (
@@ -18,6 +19,9 @@ const UserPageWithU = () => {
                     <BasicButton text="+ Agregar producto" />
                     <Button text="Logout" />
                 </div>
+            </div>
+            <div className="menu">
+                <UserNav />
             </div>
             <div className="user-products">
                 <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
