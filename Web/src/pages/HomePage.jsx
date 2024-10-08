@@ -10,7 +10,7 @@ import CartProduct from '../components/CartProduct/CartProduct';
 const HomePage = () => {
     return (
         <PageTemplate>
-            <CartProductSummary/> 
+            <CartEmptyPage/> 
         </PageTemplate>
     );
 };
