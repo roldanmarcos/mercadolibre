@@ -5,9 +5,9 @@ import CartEmpty from '../components/CartEmpty/CartEmpty';
 const CartEmptyPage = () => {
     return (
         <PageTemplate>
-            <CartEmpty /> 
+             <CartEmpty /> 
         </PageTemplate>
     );
 };
 
-export default CartEmpty;
+export default CartEmptyPage;
