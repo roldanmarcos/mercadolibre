@@ -1,9 +1,14 @@
+import { Link } from 'react-router-dom';
+import Button from '../components/Button/Button';
 import PageTemplate from './PageTemplate'
 import React from "react";
 
 const HomePage = () => {
     return (
         <PageTemplate>
+            <Link to="/users">
+                <Button text="productosDeUsuarioSinIniciarSesion" />
+            </Link>
         </PageTemplate>
     );
 };

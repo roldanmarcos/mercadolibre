@@ -12,7 +12,7 @@ const Product = ({ image, name, owner, price, installments }) => {
             <div className="horizontal-line"></div>
             <div className="Product-bottom">
                 <SimpleDataProduct name={name} owner={owner}/>
-                <p className="price">{price}</p>
+                <p className="price">$ {price}</p>
                 <p className="installments">{installments}</p>
             </div>
         </div>
