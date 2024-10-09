@@ -16,13 +16,26 @@ const EditForm = () => {
             </div>
             <div className="horizontal-line"></div>
             <div className="imagenes-menu">
-                <div className='add-image'>
-                <InputWithName name="Imagenes"/>
-                <Button text="Agregar Imagen"/>
+                <div className="add-image">
+                    <InputWithName name="Imagenes"/>
+                    <Button text="Agregar Imagen"/>
+                </div>
+                <div className="images-to-save">
                 </div>
             </div>
             <div className="horizontal-line"></div>
+            <div className="characteristics">
+                <div className="create-charasteristic">
+                    <InputWithName name="Caracteristicas"/>
+                    <Button text="Agregar"/>
+                </div>
+                <div className="c-to-save">
+                </div>
+            </div>
             <div className="horizontal-line"></div>
+            <div className="save-button">
+                <Button text="Save"/>
+            </div>
         </div>
     );
 };

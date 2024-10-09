@@ -33,6 +33,14 @@
     margin: 0 10px;
 }
 
+.EditForm .imagenes-menu {
+    width: 968px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
 .EditForm .imagenes-menu .add-image {
     width: 968px;
     display: flex;
@@ -42,5 +50,41 @@
 }
 
 .EditForm .imagenes-menu .add-image button {
+    align-self: flex-end;
+}
+
+.EditForm .imagenes-menu .images-to-save {
+    width: 968px;
+    height: 98px;
+    background-color: aquamarine;
+}
+
+.EditForm .characteristics {
+    width: 968px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.EditForm .characteristics button {
+    align-self: flex-end;
+}
+
+.EditForm .characteristics .create-charasteristic {
+    width: 968px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.EditForm .characteristics .c-to-save {
+    width: 968px;
+    height: 98px;
+    background-color: aquamarine;
+}
+
+.EditForm .save-button {
     align-self: flex-end;
 }
