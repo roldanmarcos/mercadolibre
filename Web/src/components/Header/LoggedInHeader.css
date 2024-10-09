@@ -1,0 +1,40 @@
+.LoggedInHeader {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    background-color: #FFE600;
+    color: #000000;
+    padding: 0 20px;
+
+    justify-content: space-between;
+}
+
+.LoggedInHeader img {
+    margin-right: 40px; 
+}
+
+.vertical-line {
+    width: 0.5px;
+    height: 30px;
+    background-color: #00000066; 
+    margin: 0 10px;
+}
+
+.button-group {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.button-group button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    margin: 0%;
+}
+
+.cart-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 0;
+}

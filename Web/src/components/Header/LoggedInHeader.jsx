@@ -1,0 +1,30 @@
+import './LoggedInHeader.css';
+import logo from '../../assets/images/logo.svg';
+import SearchBar from '../SearchBar/SearchBar';
+import BasicButton from '../Button/BasicButton';
+import cartIcon from '../../assets/icons/cart-icon.svg';
+import { Link } from 'react-router-dom';
+
+const LoggedInHeader = () => {
+    const handleSearch = (query) => {
+        console.log("Buscar:", query); // Aquí puedes manejar la búsqueda
+    };
+    return (
+        <header className="Header">
+            <Link to="/">
+                <img src={logo} alt="Logo" />
+            </Link>
+            <SearchBar onSearch={handleSearch} />
+            <div className="button-group">
+                <BasicButton text="Categorías" />
+                <div className="vertical-line"></div>
+                <BasicButton text="[ userName ]" />
+                <button onClick={handleSearch} aria-label="Carrito">
+                    <img src={cartIcon} alt="Carrito" className="cart-icon" />
+                </button>
+            </div>
+        </header>
+    );
+};
+
+export default LoggedInHeader;
