@@ -15,9 +15,9 @@
 }
 
 .topPrice {
-    font-weight: 300;
+    font-weight: 500;
     font-size: 18px;
-    font-weight: 500; /*pq aca hay doble font-weight??*/
+    line-height: 18px;
 }
 
 .Bottom {
