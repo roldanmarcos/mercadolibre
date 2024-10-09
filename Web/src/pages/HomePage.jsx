@@ -6,6 +6,9 @@ import React from "react";
 const HomePage = () => {
     return (
         <PageTemplate>
+            <Link to="/loggedInHome">
+                <Button text="LoggedInTemplatePage" />
+            </Link>
             <Link to="/users">
                 <Button text="productosDeUsuarioSinIniciarSesion" />
             </Link>

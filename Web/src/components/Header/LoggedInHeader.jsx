@@ -10,7 +10,7 @@ const LoggedInHeader = () => {
         console.log("Buscar:", query); // Aquí puedes manejar la búsqueda
     };
     return (
-        <header className="Header">
+        <header className="LoggedInHeader">
             <Link to="/">
                 <img src={logo} alt="Logo" />
             </Link>
@@ -18,10 +18,14 @@ const LoggedInHeader = () => {
             <div className="button-group">
                 <BasicButton text="Categorías" />
                 <div className="vertical-line"></div>
-                <BasicButton text="[ userName ]" />
-                <button onClick={handleSearch} aria-label="Carrito">
-                    <img src={cartIcon} alt="Carrito" className="cart-icon" />
-                </button>
+                <Link to="/user">
+                    <BasicButton text="[ userName ]" />
+                </Link>
+                <div className="cart-button">
+                    <button onClick={handleSearch} aria-label="Carrito">
+                        <img src={cartIcon} alt="Carrito" className="cart-icon" />
+                    </button>
+                </div>
             </div>
         </header>
     );

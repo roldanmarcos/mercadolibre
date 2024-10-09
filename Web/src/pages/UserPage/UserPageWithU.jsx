@@ -1,4 +1,4 @@
-import PageTemplate from '../PageTemplate'
+import LoggedInPageTemplate from '../LoggedInPageTemplate'
 import React from "react";
 import './UserPageWithU.css'
 import Avatar from '../../components/Avatar/Avatar'
@@ -12,7 +12,7 @@ import UserNav from '../../components/UserNav/UserNav';
 
 const UserPageWithU = () => {
     return (
-        <PageTemplate>
+        <LoggedInPageTemplate>
             <div className="avatar-container">
                 <Avatar name="[User name]" image={image} />
                 <div className="button-group">
@@ -35,7 +35,7 @@ const UserPageWithU = () => {
                 <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
             </div>
             <Pagination totalPages="5"/>
-        </PageTemplate>
+        </LoggedInPageTemplate>
     );
 };
 

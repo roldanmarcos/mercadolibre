@@ -6,7 +6,6 @@ const PageTemplate = ({ children }) => {
     return (
         <div className="PageTemplate">
             <Header />
-            <LoggedInHeader />
             <div className="content">
                 {children}
             </div>
