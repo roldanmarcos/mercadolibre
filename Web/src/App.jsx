@@ -5,6 +5,7 @@ import RegisterPage from './pages/RegisterPage';
 import UserPageWithoutU from "./pages/UserPage/UserPageWithoutU";
 import UserPageWithU from "./pages/UserPage/UserPageWithU";
 import EditProductPage from "./pages/EditProductPage";
+import CategoriesPage from "./pages/CategoriesPage"
 
 const App = () => {
   return (
@@ -12,7 +13,7 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          {/* <Route path="/categories" element={<CategoriesPage />} /> */}
+          <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/users" element={<UserPageWithoutU/>} />
