@@ -15,6 +15,11 @@ const NewProductForm = () => {
                 <InputSelectWithName name="Categories" />
             </div>
             <div className="horizontal-line"></div>
+            <div className="bottom">
+                <div className="images">
+                    <InputWithName name="Imagenes" />
+                </div>
+            </div>
         </div>
     );
 };
