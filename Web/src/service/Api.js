@@ -61,10 +61,20 @@ const register = async (name, email, password, image) => {
     }
 };
 
+  const getCategories = async () => {
+    try {
+      const response = await axios.get(`${baseUrl}/categories`);
+      return response.data;
+    } catch (error) {
+      console.error("Error al obtener las categorias: ", error.response.data.message);
+      throw error;
+    }
+  }
 
 export default {
     login,
     register,
     getUser,
-    getAllProducts
+    getAllProducts,
+    getCategories
 };
