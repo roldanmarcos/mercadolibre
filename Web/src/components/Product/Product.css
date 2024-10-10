@@ -34,8 +34,9 @@
     align-items: flex-start; 
 }
 
-.horizontal-line {
+.Product .horizontal-line {
     width: 300px;
+    max-width: 300px;
     height: 0.5px;
     background-color: #00000040;
     border: 1px;
