@@ -1,11 +1,11 @@
 import InputPlaceholder from '../InputPlaceholder/InputPlaceholder';
 import './InputWithName.css';
 
-const InputWithName = ({name}) => {
+const InputWithName = ({name, type = 'text', value, onChange}) => {
     return (
         <div className="InputWithName">
             <span>{name}</span>
-            <InputPlaceholder />
+            <InputPlaceholder type={type} value={value} onChange={onChange}/>
         </div>
     );
 };

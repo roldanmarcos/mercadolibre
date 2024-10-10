@@ -1,10 +1,12 @@
 import './InputPlaceholder.css' 
 
-const InputPlaceholder = () => {
+const InputPlaceholder = ({type = 'text', value, onChange}) => {
     return (
         <input className="InputPlaceholder"
-            type="text" 
-            placeholder="Placeholder..." />
+            type={type}
+            value={value}
+            onChange={onChange}
+            placeholder="Placeholder..."  />
         
     );
 };
