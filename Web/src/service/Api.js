@@ -18,13 +18,13 @@ const login = async (email, password) => {
   }
 };
 
-const register = async (newUser) => {
+const register = async (name, email, password, image) => {
     try {
       const response = await axios.post(`${baseUrl}/register`, {
-        name: newUser.name,
-        email: newUser.email,
-        password: newUser.password,
-        image: newUser.image
+        name: name,
+        email: email,
+        password: password,
+        image: image
       });
   
       // Aquí se asume que el token viene en los headers de la respuesta
