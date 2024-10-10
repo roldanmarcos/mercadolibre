@@ -4,6 +4,7 @@ import Button from '../Button/Button';
 import InputWithName from '../InputWithName/InputWithName';
 import loginService from '../../service/Api';
 import './LoginForm.css';
+import { Link } from 'react-router-dom';
 
 const LoginForm = () => {
     const [email, setEmail] = useState('');
@@ -40,7 +41,9 @@ const LoginForm = () => {
                 onChange={(e) => setPassword(e.target.value)}
             />
             {error && <p className="error-message">{error}</p>}
-            <Button text="Login" onClick={handleLogin} />
+            <Link to="/">
+                <Button text="Login" onClick={handleLogin} />
+            </Link>
             <BasicButton text="Create new Account" />
         </div>
     );
