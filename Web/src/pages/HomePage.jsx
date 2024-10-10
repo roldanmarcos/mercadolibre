@@ -49,6 +49,13 @@ const HomePage = () => {
             <Link to="/cart">
                 <Button text="cartEmptyPage" />
             </Link>
+            <Link to="/cart2">
+                <Button text="cartWithProductsPage" />
+            </Link>
+            <Link to="/purchase">
+                <Button text="Purchase" />
+            </Link>
+
             <div className="products-list">
                 {loading ? (
                     <p>Cargando productos...</p>
@@ -77,6 +84,7 @@ const HomePage = () => {
                 totalPages={totalPages}
                 setCurrentPage={setCurrentPage}
             />
+            
         </PageTemplate>
 
 
