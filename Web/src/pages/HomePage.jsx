@@ -21,10 +21,6 @@ const HomePage = () => {
             <Link to="/cart">
                 <Button text="cartEmptyPage" />
             </Link>
-            <Link to="/categories"> 
-                <Button text="categorias"/>
-            </Link>
-            
         </PageTemplate>
     );
 };
