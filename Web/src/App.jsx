@@ -5,6 +5,7 @@ import RegisterPage from './pages/RegisterPage';
 import UserPageWithoutU from "./pages/UserPage/UserPageWithoutU";
 import UserPageWithU from "./pages/UserPage/UserPageWithU";
 import EditProductPage from "./pages/EditProductPage";
+import LoggedInPageTemplate from "./pages/LoggedInPageTemplate";
 import CartEmptyPage from './pages/CartEmptyPage';
 
 const App = () => {
@@ -13,6 +14,7 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/loggedInHome" element={<LoggedInPageTemplate />} />
           {/* <Route path="/categories" element={<CategoriesPage />} /> */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />

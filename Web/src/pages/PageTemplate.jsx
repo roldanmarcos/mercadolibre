@@ -1,4 +1,5 @@
 import Header from '../components/Header/Header'
+import LoggedInHeader from '../components/Header/LoggedInHeader';
 import './PageTemplate.css';
 
 const PageTemplate = ({ children }) => {
