@@ -22,6 +22,8 @@ import tabletsIcon from "../../assets/icons/tabletsIcon.svg";
 import topsIcon from "../../assets/icons/topsIcon.svg";
 import vehicleIcon from "../../assets/icons/vehicleIcon.svg";
 import bagsIcon from "../../assets/icons/bagsIcon.svg";
+import dressesIcon from "../../assets/icons/dressesIcon.svg";
+import jewelleryIcon from "../../assets/icons/jewelleryIcon.svg";
 
 const categoryIcons = {
     "Beauty": beautyIcon,
@@ -43,50 +45,58 @@ const categoryIcons = {
     "Tablets": tabletsIcon,
     "Tops": topsIcon,
     "Vehicle": vehicleIcon,
-    "Bags": bagsIcon
+    "Bags": bagsIcon,
+    "Dresses": dressesIcon,
+    "Jewellery": jewelleryIcon
+  };
+
+  const CategoriesCatalog = () => {
+    const [categories, setCategories] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    // Función para capitalizar la primera letra de un texto
+    const capitalize = (text) => {
+        return text
+        .split('-') // Divide el texto en partes, separando por guiones
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1)) // Capitaliza cada parte
+        .join(' '); // Une las partes con un espacio
 };
 
-const CategoriesCatalog = () => {
-    const [categories, setCategories] = useState([]);
-  
-    const getCategories = async () => {
-      try {
-        const response = await service.getCategories();
-        setCategories(response);
-      } catch (error) {
-        console.error("Error al obtener las categorías: ", error);
-      }
-    };
-  
     useEffect(() => {
-      getCategories();
+        const fetchCategories = async () => {
+            try {
+                const data = await service.getCategories();
+                setCategories(data);
+                setLoading(false);
+            } catch (err) {
+                setError(err.message);
+                setLoading(false);
+            }
+        };
+        fetchCategories();
     }, []);
-  
-    const formatCategoryName = (name) => {
-      return name
-        .split('-')
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-        .join(' ');
-    };
+
+    if (loading) return <div>Cargando categorías...</div>;
+    if (error) return <div>Error al cargar categorías: {error}</div>;
 
     return (
-        <div className = "categoriesCatalog">
-            <h2> Categories </h2>
-            <div className = "categories">
-                {categories.map((category) => {
-                    const formattedName = formatCategoryName(category);
-                    const icon = categoryIcons[formattedName];
-                    return (
-                        <Category
-                        text={formattedName}
-                        icon={icon}
-                        />
-                    );
-                })}
-            </div>
-        </div>
-    );
-
-}
+        <div className="categoriesCatalog">
+            <h2>Categorías</h2>
+            <div className="categories">
+            {categories.map((category) => {
+          const icon = categoryIcons[capitalize(category.name)] || fraganceIcon;
+          return (
+            <Category
+              key={category.id}
+              text={capitalize(category.name)}
+              icon={icon}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
 export default CategoriesCatalog;
