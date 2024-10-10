@@ -48,8 +48,23 @@ const register = async (newUser) => {
     }
   };
 
+  const getAllProducts = async (page) => {
+    try {
+        const response = await axios.get(`${baseUrl}/products?page=${page}`);
+        return {
+          products: response.data.products,
+          totalPages: response.data.amountOfPages 
+      };
+    } catch (error) {
+        console.error("Error al obtener los productos", error.response?.data?.message || error.message);
+        throw error;
+    }
+};
+
+
 export default {
     login,
     register,
-    getUser
+    getUser,
+    getAllProducts
 };
