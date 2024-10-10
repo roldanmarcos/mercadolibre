@@ -17,7 +17,7 @@
     text-align: left;
 }
 
-.top {
+.top, .centre {
     width: 968px;
     height: auto;
     display: flex;
@@ -34,7 +34,23 @@
     margin: 0 10px;
 }
 
-.bottom .images {
-    width: 806px;
-    height: 32px;
+.centre button, .bottom button, .NewProductForm button {
+    align-self: flex-end;
+}
+
+.NewProductForm p {
+    margin-top: 3.5%;
+    margin-bottom: 3.5%;
+    color: #666666;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.bottom {
+    width: 968px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
 }
