@@ -1,17 +1,8 @@
 import './Button.css'
-/*
-const Button = ({text}) => {
-    return (
-        <button className="btn btn-custom">{text}</button>
-    );
-}
 
-export default Button; 
-*/
-
-const Button = ({text}) => {
+const Button = ({text, onClick}) => {
     return (
-        <button className="button">{text}</button> 
+        <button className="button" onClick={onClick}>{text}</button> 
     );
 }
 

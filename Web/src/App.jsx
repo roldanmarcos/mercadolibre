@@ -8,6 +8,7 @@ import EditProductPage from "./pages/EditProductPage";
 import LoggedInPageTemplate from "./pages/LoggedInPageTemplate";
 import CartEmptyPage from './pages/CartEmptyPage';
 import NewProductPage from "./pages/NewProductPage";
+import CategoriesPage from "./pages/CategoriesPage"
 
 const App = () => {
   return (
@@ -16,7 +17,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/loggedInHome" element={<LoggedInPageTemplate />} />
-          {/* <Route path="/categories" element={<CategoriesPage />} /> */}
+          <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/users" element={<UserPageWithoutU/>} />

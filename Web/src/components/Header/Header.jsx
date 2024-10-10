@@ -15,7 +15,9 @@ const Header = () => {
             </Link>
             <SearchBar onSearch={handleSearch} />
             <div className="button-group">
-                <BasicButton text="Categorías" />
+                <Link to = "/categories">
+                     <BasicButton text="Categorías" />
+                </Link>
                 <div className="vertical-line"></div>
                 <Link to="/register">
                     <BasicButton text="Creá tu cuenta" />
