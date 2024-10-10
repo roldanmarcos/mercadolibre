@@ -1,8 +1,8 @@
-import './CartPurchaseSummartyWithoutButtonShop';
+import './CartPurchaseSummaryWithoutButtonShop.css';
 
 const CartPurchaseSummaryWithoutButtonShop = ({quantityProducts, quantityShipping, priceProduct, priceShipping}) => {
     return (
-        <div className="CartPurchaseSummartyWithoutButtonShop">
+        <div className="CartPurchaseSummaryWithoutButtonShop">
             <p className="cartPurchaseSummaryTitle">Resumen de compra</p>
             
             <div className="summaryRow">
