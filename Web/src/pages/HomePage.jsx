@@ -18,6 +18,9 @@ const HomePage = () => {
             <Link to="/editProduct">
                 <Button text="editProductPage" />
             </Link>
+            <Link to="/cart">
+                <Button text="cartEmptyPage" />
+            </Link>
         </PageTemplate>
     );
 };
