@@ -16,7 +16,6 @@ const App = () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/loggedInHome" element={<LoggedInPageTemplate />} />
-          {/* <Route path="/categories" element={<CategoriesPage />} /> */}
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
