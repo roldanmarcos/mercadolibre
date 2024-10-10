@@ -20,18 +20,19 @@
 }
 
 .InputSelect button {
+    height: 20px;
     position: absolute;
-    right: 10px; 
-    background: none;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
     border: none;
-    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    border-left: 1px solid rgba(0, 0, 0, 0.6);
+    padding-left: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    height: 20px;
-    border-left: 1px solid rgba(0, 0, 0, 0.6);
-    padding-left: 10px;
 }
 
 .chevronDown {
