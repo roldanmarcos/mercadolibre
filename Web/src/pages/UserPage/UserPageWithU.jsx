@@ -9,6 +9,7 @@ import Pagination from '../../components/Pagination/Pagination'
 import BasicButton from '../../components/Button/BasicButton';
 import Button from '../../components/Button/Button';
 import UserNav from '../../components/UserNav/UserNav';
+import { Link } from 'react-router-dom';
 
 const UserPageWithU = () => {
     return (
@@ -16,7 +17,9 @@ const UserPageWithU = () => {
             <div className="avatar-container">
                 <Avatar name="[User name]" image={image} />
                 <div className="button-group">
-                    <BasicButton text="+ Agregar producto" />
+                    <Link to="/newProduct">
+                        <BasicButton text="+ Agregar producto" />
+                    </Link>
                     <Button text="Logout" />
                 </div>
             </div>

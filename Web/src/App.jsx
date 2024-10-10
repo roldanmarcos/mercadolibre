@@ -7,6 +7,7 @@ import UserPageWithU from "./pages/UserPage/UserPageWithU";
 import EditProductPage from "./pages/EditProductPage";
 import LoggedInPageTemplate from "./pages/LoggedInPageTemplate";
 import CartEmptyPage from './pages/CartEmptyPage';
+import NewProductPage from "./pages/NewProductPage";
 
 const App = () => {
   return (
@@ -21,11 +22,12 @@ const App = () => {
           <Route path="/users" element={<UserPageWithoutU/>} />
           <Route path="/user" element={<UserPageWithU/>} />
           <Route path="/editProduct" element={<EditProductPage/>} />
-          <Route path="/cart" element={<CartEmptyPage/>} />          
+          <Route path="/cart" element={<CartEmptyPage/>} />   
+          <Route path="/newProduct" element={<NewProductPage/>} />         
         </Routes>
       </BrowserRouter>
     </>
   );
 }
 
-export default App
+export default App;

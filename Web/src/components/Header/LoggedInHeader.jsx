@@ -22,9 +22,11 @@ const LoggedInHeader = () => {
                     <BasicButton text="[ userName ]" />
                 </Link>
                 <div className="cart-button">
+                    <Link to="/cart">
                     <button onClick={handleSearch} aria-label="Carrito">
                         <img src={cartIcon} alt="Carrito" className="cart-icon" />
                     </button>
+                    </Link>
                 </div>
             </div>
         </header>

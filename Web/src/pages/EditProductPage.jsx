@@ -1,11 +1,11 @@
 import EditForm from '../components/EditForm/EditForm';
-import PageTemplate from './PageTemplate'
+import LoggedInPageTemplate from './LoggedInPageTemplate';
 
 const EditProductPage = () => {
     return (
-        <PageTemplate>
+        <LoggedInPageTemplate>
             <EditForm /> 
-        </PageTemplate>
+        </LoggedInPageTemplate>
     );
 };
 
