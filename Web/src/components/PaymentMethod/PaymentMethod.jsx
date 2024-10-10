@@ -6,12 +6,12 @@ const PaymentMethod = () => {
     return (
         <div className="paymentMethod">
             <p className="paymentMethodTitle">Elegí cómo pagar</p>
-                <InputWithName  name="Name"/>
+            <div className="inputsData"> 
                 <InputWithName name="Name" />
                 <InputWithName name="Card Number" />
                 <InputWithName name="CVV" />
                 <InputWithName name="Expiration date" />
-
+                </div>   
                 <div className="buttonShop">
                 <Button text="Comprar" />
                 </div>
