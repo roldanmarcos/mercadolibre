@@ -19,8 +19,15 @@ class MercadoLibre {
 
     init {
          app = Javalin.create {
-            config-> config.http.defaultContentType = "application/json"
-            config.router.apiBuilder{
+             config-> config.http.defaultContentType = "application/json"
+             config.bundledPlugins.enableCors { cors ->
+                 cors.addRule { it ->
+                     it.anyHost()
+                     it.allowCredentials = true;
+                     it.exposeHeader("Authorization");
+                 }
+             }
+             config.router.apiBuilder{
                 path("/login") {
                     post(userController::login, Role.ANYONE)
                 }
