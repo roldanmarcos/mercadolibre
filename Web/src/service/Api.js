@@ -71,10 +71,34 @@ const register = async (name, email, password, image) => {
     }
   }
 
+  const getProductsByCategory = async (id, page) => {
+    try {
+      const response = await axios.get(`${baseUrl}/categories/${id}`, {
+        params: { page: page }
+      });
+      return response.data;
+    } catch (error) {
+      console.error("Error al obtener los productos de la categoría: ", error.response?.data?.message || error.message);
+      throw error;
+    }
+  };
+
+  const getCategoryByID = async (id) => {
+    try {
+      const response = await axios.get(`${baseUrl}/categories/${id}`);
+      return response.data;
+    } catch (error) {
+      console.error("Error al obtener la categoría: ", error.response?.data?.message || error.message);
+      throw error;
+    }
+  };
+
 export default {
     login,
     register,
     getUser,
     getAllProducts,
-    getCategories
+    getCategories,
+    getProductsByCategory,
+    getCategoryByID
 };

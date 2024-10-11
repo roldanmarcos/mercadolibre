@@ -38,3 +38,8 @@
 .Category:hover .category-icon {
     filter: brightness(0) saturate(100%) invert(35%) sepia(60%) saturate(1000%) hue-rotate(180deg) brightness(90%) contrast(90%);
 }
+
+.Category:hover {
+    background-color: #fbfbfb;
+    box-shadow: 0px 0px 6px  #0000005f;
+}
