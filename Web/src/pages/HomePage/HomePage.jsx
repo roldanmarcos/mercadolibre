@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import Button from '../components/Button/Button';
+import Button from '../../components/Button/Button';
 import PageTemplate from './PageTemplate'
-import service from '../service/Api';
+import service from '../../service/Api';
 import React, {  useEffect, useState } from 'react';
-import Product from '../components/Product/Product';
+import Product from '../../components/Product/Product';
 import './HomePage.css';
-import Pagination from '../components/Pagination/Pagination';
+import Pagination from '../../components/Pagination/Pagination';
 
 const HomePage = () => {
 

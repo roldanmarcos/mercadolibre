@@ -1,5 +1,5 @@
 import PageTemplate from "./PageTemplate";
-import CategoriesForm from "../components/CategoriesCatalog/CategoriesCatalog"
+import CategoriesForm from "../../components/CategoriesCatalog/CategoriesCatalog"
 
 
 const CategoriesPage = () =>{

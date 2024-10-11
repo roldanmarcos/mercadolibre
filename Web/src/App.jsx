@@ -1,14 +1,14 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import HomePage from './pages/HomePage';
+import HomePage from './pages/HomePage/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import UserPageWithoutU from "./pages/UserPage/UserPageWithoutU";
 import UserPageWithU from "./pages/UserPage/UserPageWithU";
 import EditProductPage from "./pages/EditProductPage";
-import LoggedInPageTemplate from "./pages/LoggedInPageTemplate";
+import LoggedInPageTemplate from "./pages/TemplatePages/LoggedInPageTemplate";
 import CartEmptyPage from './pages/CartEmptyPage';
 import NewProductPage from "./pages/NewProductPage";
-import CategoriesPage from "./pages/CategoriesPage"
+import CategoriesPage from "./pages/CategoriesPages/CategoriesPage"
 import CartWithProductsPage from "./pages/CartWithProductsPage";
 import PurchasePage from "./pages/PurchasePage";
 

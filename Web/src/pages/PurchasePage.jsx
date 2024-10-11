@@ -1,4 +1,4 @@
-import LoggedInPageTemplate from './LoggedInPageTemplate';
+import LoggedInPageTemplate from './TemplatePages/LoggedInPageTemplate';
 import Purchase from '../components/Purchase/Purchase';
 
 const PurchasePage = () => {

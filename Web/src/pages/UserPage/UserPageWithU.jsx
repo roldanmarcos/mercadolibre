@@ -1,4 +1,4 @@
-import LoggedInPageTemplate from '../LoggedInPageTemplate'
+import LoggedInPageTemplate from '../TemplatePages/LoggedInPageTemplate'
 import React from "react";
 import './UserPageWithU.css'
 import Avatar from '../../components/Avatar/Avatar'

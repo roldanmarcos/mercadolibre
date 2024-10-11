@@ -1,4 +1,4 @@
-import LoggedInHeader from '../components/Header/LoggedInHeader';
+import LoggedInHeader from '../../components/Header/LoggedInHeader';
 import './LoggedInPageTemplate.css';
 
 const LoggedInPageTemplate = ({ children }) => {
