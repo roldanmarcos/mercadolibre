@@ -20,7 +20,9 @@ const UserPageWithU = () => {
                     <Link to="/newProduct">
                         <BasicButton text="+ Agregar producto" />
                     </Link>
-                    <Button text="Logout" />
+                    <Link to="/login">
+                        <Button text="Logout" />
+                    </Link>
                 </div>
             </div>
             <div className="menu">
