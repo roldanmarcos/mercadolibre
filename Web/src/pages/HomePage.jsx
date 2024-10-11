@@ -70,7 +70,7 @@ const HomePage = () => {
                                     image={product.images[0]}
                                     name={product.title}
                                     owner={product.owner.name} 
-                                    price={product.price}
+                                    price={product.price.toFixed(2)}
                                 />
                             ))}
                         </div>

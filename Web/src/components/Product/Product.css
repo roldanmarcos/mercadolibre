@@ -22,6 +22,10 @@
 .Product-top {
     width: 300px;
     height: 264.16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
 }
 
 .Product-bottom {
@@ -31,7 +35,8 @@
     display: flex;
     flex-direction: column; 
     justify-content: center; 
-    align-items: flex-start; 
+    align-items: flex-start;
+    gap: 16px;
 }
 
 .Product .horizontal-line {
