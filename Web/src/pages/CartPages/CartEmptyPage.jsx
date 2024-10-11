@@ -1,5 +1,5 @@
-import LoggedInPageTemplate from './LoggedInPageTemplate';
-import CartEmpty from '../components/CartEmpty/CartEmpty';
+import LoggedInPageTemplate from '../TemplatePages/LoggedInPageTemplate';
+import CartEmpty from '../../components/CartEmpty/CartEmpty';
 
 
 const CartEmptyPage = () => {

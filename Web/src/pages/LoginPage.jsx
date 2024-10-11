@@ -1,4 +1,4 @@
-import PageTemplate from './PageTemplate'
+import PageTemplate from './TemplatePages/PageTemplate';
 import LoginForm from '../components/LoginForm/LoginForm';
 
 const LoginPage = () => {

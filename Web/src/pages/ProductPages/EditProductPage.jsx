@@ -1,5 +1,5 @@
-import EditForm from '../components/EditForm/EditForm';
-import LoggedInPageTemplate from './TemplatePages/LoggedInPageTemplate';
+import EditForm from '../../components/EditForm/EditForm';
+import LoggedInPageTemplate from '../TemplatePages/LoggedInPageTemplate';
 
 const EditProductPage = () => {
     return (
