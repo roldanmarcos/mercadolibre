@@ -1,5 +1,5 @@
 import PageTemplate from "../TemplatePages/PageTemplate";
-import ProductByIdWithoutQ from "../ProductPages/ProductByIdWithQPage";
+import ProductByIdWithoutQ from "../ProductPages/ProductByIdWithoutQPage";
 
 const ProductByIdWithoutQPage = () => {
     return (
