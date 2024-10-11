@@ -1,11 +1,11 @@
 import CartWithProducts from '../components/CartWithProducts/CartWithProducts';
-import PageTemplate from './PageTemplate'
+import LoggedInPageTemplate from './LoggedInPageTemplate'
 
 const CartWithProductsPage = () => {
     return (
-        <PageTemplate>
+        <LoggedInPageTemplate>
             <CartWithProducts /> 
-        </PageTemplate>
+        </LoggedInPageTemplate>
     );
 };
 

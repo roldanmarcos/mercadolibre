@@ -1,11 +1,11 @@
-import PageTemplate from './PageTemplate';
+import LoggedInPageTemplate from './LoggedInPageTemplate';
 import Purchase from '../components/Purchase/Purchase';
 
 const PurchasePage = () => {
     return (
-        <PageTemplate>
+        <LoggedInPageTemplate>
             <Purchase />
-        </PageTemplate>
+        </LoggedInPageTemplate>
     );
 };
 

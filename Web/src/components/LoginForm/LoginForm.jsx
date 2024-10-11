@@ -44,7 +44,9 @@ const LoginForm = () => {
             <Link to="/">
                 <Button text="Login" onClick={handleLogin} />
             </Link>
-            <BasicButton text="Create new Account" />
+            <Link to="/register">
+                <BasicButton text="Create new Account" />
+            </Link>
         </div>
     );
 };
