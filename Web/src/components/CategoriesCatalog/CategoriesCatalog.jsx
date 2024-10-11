@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Category from "../Category/Category";
 import "./CategoriesCatalog.css";
 import fraganceIcon from "../../assets/icons/fraganceIcon.svg"
@@ -55,7 +55,6 @@ const categoryIcons = {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const navigate = useNavigate();
 
     const capitalize = (text) => {
         return text
@@ -78,10 +77,6 @@ const categoryIcons = {
         fetchCategories();
     }, []);
 
-    const handleCategoryClick = (id) => {
-      navigate(`/category/${id}`);
-  };
-
     if (loading) return <div>Cargando categorías...</div>;
     if (error) return <div>Error al cargar categorías: {error}</div>;
 
@@ -92,12 +87,12 @@ const categoryIcons = {
               {categories.map((category) => {
                   const icon = categoryIcons[capitalize(category.name)] || fraganceIcon;
                   return (
-                      <div key={category.id} onClick={() => handleCategoryClick(category.id)}>
-                          <Category
-                              text={capitalize(category.name)}
-                              icon={icon}
-                          />
-                      </div>
+                        <Link to={`/category/${category.id}`}>
+                            <Category
+                            text={capitalize(category.name)}
+                            icon={icon}
+                            />
+                        </Link>
                   );
               })}
           </div>
