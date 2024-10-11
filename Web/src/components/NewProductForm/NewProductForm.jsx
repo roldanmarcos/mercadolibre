@@ -5,8 +5,12 @@ import InputWithNameClave from "../InputWithName/InputWithNameClave";
 import InputValor from "../InputPlaceholder/InputValor";
 import Button from "../Button/Button"
 import "./NewProductForm.css";
+import { useEffect ,useState } from "react";
+import service from '../../service/Api'
+
 
 const NewProductForm = () => {
+
     return (
         <div className="NewProductForm">
             <h2>New Product</h2>

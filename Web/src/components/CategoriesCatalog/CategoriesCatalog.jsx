@@ -85,7 +85,7 @@ const categoryIcons = {
           <h2>Categorías</h2>
           <div className="categories">
               {categories.map((category) => {
-                  const icon = categoryIcons[capitalize(category.name)] || fraganceIcon;
+                  const icon = categoryIcons[capitalize(category.name)] || fraganceIcon; // pq ese || fragance?
                   return (
                         <Link to={`/category/${category.id}`}>
                             <Category

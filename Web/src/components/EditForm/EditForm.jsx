@@ -1,6 +1,7 @@
 import './EditForm.css';
 import InputWithName from '../InputWithName/InputWithName';
 import Button from '../Button/Button';
+import InputSelectWithName from '../InputWithName/InputSelectWithName';
 
 const EditForm = () => {
     return (
@@ -12,7 +13,7 @@ const EditForm = () => {
                 <InputWithName name="Price"/>
                 <InputWithName name="Stock"/>
                 <InputWithName name="Shipping"/>
-                <InputWithName name="Category"/>
+                <InputSelectWithName name="Category"/>
             </div>
             <div className="horizontal-line"></div>
             <div className="imagenes-menu">

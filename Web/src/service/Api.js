@@ -93,6 +93,10 @@ const register = async (name, email, password, image) => {
     }
   };
 
+  // const editProduct = async () => {
+
+  // }
+
 export default {
     login,
     register,
@@ -100,5 +104,6 @@ export default {
     getAllProducts,
     getCategories,
     getProductsByCategory,
-    getCategoryByID
+    getCategoryByID,
+    // editProduct
 };
