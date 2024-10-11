@@ -1,11 +1,11 @@
 import PageTemplate from "../TemplatePages/PageTemplate";
-// import ProductByIdWithoutQ from "../ProductPages/ProductByIdWithQPage";
+import ProductByIdWithoutQ from "../ProductPages/ProductByIdWithQPage";
 
 const ProductByIdWithoutQPage = () => {
     return (
         <div className="ProductByIdWithoutQPage">
             <PageTemplate>
-                {/* <ProductByIdWithoutQ /> */}
+                <ProductByIdWithoutQ />
             </PageTemplate>
         </div>
     );
