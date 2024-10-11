@@ -55,12 +55,11 @@ const categoryIcons = {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // Función para capitalizar la primera letra de un texto
     const capitalize = (text) => {
         return text
-        .split('-') // Divide el texto en partes, separando por guiones
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1)) // Capitaliza cada parte
-        .join(' '); // Une las partes con un espacio
+        .split('-')
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
 };
 
     useEffect(() => {
@@ -85,7 +84,7 @@ const categoryIcons = {
             <h2>Categorías</h2>
             <div className="categories">
             {categories.map((category) => {
-          const icon = categoryIcons[capitalize(category.name)] || fraganceIcon;
+          const icon = categoryIcons[capitalize(category.name)];
           return (
             <Category
               key={category.id}
