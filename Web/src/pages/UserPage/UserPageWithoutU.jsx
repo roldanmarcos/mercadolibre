@@ -1,4 +1,4 @@
-import PageTemplate from '../PageTemplate'
+import PageTemplate from "../TemplatePages/PageTemplate";
 import React from "react";
 import './UserPageWithoutU.css'
 import Avatar from '../../components/Avatar/Avatar'

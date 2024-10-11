@@ -1,4 +1,4 @@
-import PageTemplate from "./PageTemplate";
+import PageTemplate from "../TemplatePages/PageTemplate";
 import CategoriesForm from "../../components/CategoriesCatalog/CategoriesCatalog"
 
 

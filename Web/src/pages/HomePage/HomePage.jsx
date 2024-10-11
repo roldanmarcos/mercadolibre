@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Button from '../../components/Button/Button';
-import PageTemplate from './PageTemplate'
+import PageTemplate from '../TemplatePages/PageTemplate';
 import service from '../../service/Api';
 import React, {  useEffect, useState } from 'react';
 import Product from '../../components/Product/Product';
@@ -54,6 +54,9 @@ const HomePage = () => {
             </Link>
             <Link to="/purchase">
                 <Button text="Purchase" />
+            </Link>
+            <Link to="/product">
+                <Button text="productWithoutQuestion" />
             </Link>
 
             <div className="products-list">

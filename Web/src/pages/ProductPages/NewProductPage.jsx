@@ -1,5 +1,5 @@
-import NewProductForm from '../components/NewProductForm/NewProductForm';
-import LoggedInPageTemplate from './TemplatePages/LoggedInPageTemplate';
+import NewProductForm from '../../components/NewProductForm/NewProductForm';
+import LoggedInPageTemplate from '../TemplatePages/LoggedInPageTemplate';
 
 const NewProductPage = () => {
     return (
