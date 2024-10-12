@@ -1,5 +1,4 @@
 import './Pagination.css';
-import { useState } from 'react'; 
 import leftArrowIcon from '../../assets/icons/leftArrowIcon.svg';
 import rightArrowIcon from '../../assets/icons/rightArrowIcon.svg';
 

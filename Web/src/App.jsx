@@ -13,6 +13,7 @@ import CartWithProductsPage from "./pages/CartPages/CartWithProductsPage";
 import PurchasePage from "./pages/PurchasePage";
 import ProductByIdWithoutQPage from "./pages/ProductPages/ProductByIdWithoutQPage";
 import CategoryProductsPage from './pages/CategoryProductsPage';
+import SearchPage from "./pages/SearchPage";
 
 const App = () => {
   return (
@@ -34,6 +35,7 @@ const App = () => {
           <Route path="/purchase" element={<PurchasePage/>} />  
           <Route path="/product" element={<ProductByIdWithoutQPage/>} /> 
           <Route path="/category/:id" element={<CategoryProductsPage />} />
+          <Route path="/search" element={<SearchPage />} />
         </Routes>
       </BrowserRouter>
     </>

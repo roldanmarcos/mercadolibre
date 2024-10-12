@@ -27,6 +27,7 @@ import bagsIcon from "../assets/icons/bagsIcon.svg";
 import dressesIcon from "../assets/icons/dressesIcon.svg";
 import jewelleryIcon from "../assets/icons/jewelleryIcon.svg";
 import './CategoryProductsPage.css'
+import Pagination from "../components/Pagination/Pagination"
 
 const categoryIcons = {
     "c_1": beautyIcon,
@@ -83,13 +84,15 @@ const CategoryProductsPage = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1); // Estado para la página actual
+    const [totalPages, setTotalPages] = useState(0); // Estado para el total de páginas
 
     useEffect(() => {
         const fetchProducts = async () => {
             try {
-                const page = 1;
-                const productsData = await service.getProductsByCategory(id, page);
+                const productsData = await service.getProductsByCategory(id, currentPage);
                 setProducts(productsData.products);
+                setTotalPages(productsData.totalPages); // Establece el total de páginas
                 setLoading(false);
             } catch (err) {
                 setError(err.message);
@@ -98,18 +101,18 @@ const CategoryProductsPage = () => {
         };
 
         fetchProducts();
-    }, [id]);
+    }, [id, currentPage]); // Añade currentPage a las dependencias
 
     if (loading) return <div>Cargando productos...</div>;
     if (error) return <div>Error al cargar productos: {error}</div>;
 
-    const categoryIcon = categoryIcons[id] 
-    const categoryName = categoryNames[id] 
+    const categoryIcon = categoryIcons[id];
+    const categoryName = categoryNames[id];
 
     return (
         <PageTemplate>
             <div className="avatar-category">
-            <Avatar image={categoryIcon} name={categoryName} />
+                <Avatar image={categoryIcon} name={categoryName} />
             </div>
             <div className="products-grid">
                 {products.length > 0 ? (
@@ -118,7 +121,7 @@ const CategoryProductsPage = () => {
                             key={product.id}
                             image={product.images[0]}
                             name={product.title}
-                            owner={product.owner.name} 
+                            owner={product.owner.name}
                             price={product.price.toFixed(2)}
                         />
                     ))
@@ -126,8 +129,15 @@ const CategoryProductsPage = () => {
                     <p>No hay productos disponibles para esta categoría.</p>
                 )}
             </div>
+            {totalPages > 1 && (
+                <Pagination 
+                    currentPage={currentPage} 
+                    totalPages={totalPages} 
+                    setCurrentPage={setCurrentPage} 
+                />
+            )}
         </PageTemplate>
     );
 };
 
-export default CategoryProductsPage
+export default CategoryProductsPage;

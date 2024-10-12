@@ -12,10 +12,9 @@ const HomePage = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [currentPage, setCurrentPage] = useState(1); // Estado para la página actual
-    const [totalPages, setTotalPages] = useState(1);   // Estado para el total de páginas
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
-    // useEffect para cargar los productos al montar el componente
     useEffect(() => {
         const fetchProducts = async (page) => {
             try {
@@ -87,10 +86,7 @@ const HomePage = () => {
                 totalPages={totalPages}
                 setCurrentPage={setCurrentPage}
             />
-            
         </PageTemplate>
-
-
     );
 };
 

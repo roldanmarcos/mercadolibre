@@ -1,28 +1,29 @@
-// src/components/SearchBar/SearchBar.jsx
 import React, { useState } from 'react';
-import './SearchBar.css'; // Importa el CSS para estilos
+import './SearchBar.css';
 import searchIcon from '../../assets/icons/search-icon.svg';
+import { Link } from 'react-router-dom';
 
-const SearchBar = ({ onSearch }) => {
+const SearchBar = () => {
     const [query, setQuery] = useState('');
 
-    const handleSearch = () => {
-        onSearch(query); // Llama a la función de búsqueda con el texto ingresado
-        setQuery(''); // Limpia el campo de búsqueda
+    const handleSearch = (e) => {
+        e.preventDefault();
     };
 
     return (
-        <div className="SearchBar">
+        <form className="SearchBar" onSubmit={handleSearch}>
             <input 
                 type="text" 
                 value={query} 
                 onChange={(e) => setQuery(e.target.value)} 
                 placeholder="Buscar productos, marcas y más..."
             />
-            <button onClick={handleSearch} aria-label="Buscar">
-                <img src={searchIcon} alt="Buscar" className="search-icon" />
-            </button>
-        </div>
+            <Link to={`/search?query=${encodeURIComponent(query)}`}>
+                <button type="submit" aria-label="Buscar" disabled={!query.trim()}>
+                    <img src={searchIcon} alt="Buscar" className="search-icon" />
+                </button>
+            </Link>
+        </form>
     );
 };
 

@@ -42,7 +42,7 @@
 .Product .horizontal-line {
     width: 300px;
     max-width: 300px;
-    height: 0.5px;
+    height: 1px;
     background-color: #00000040;
     border: 1px;
 }
@@ -66,6 +66,9 @@
 }
 
 .Product-top img{
-    width: 284px;
-    height: 232.16px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
 }

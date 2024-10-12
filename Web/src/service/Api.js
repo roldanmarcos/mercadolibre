@@ -73,15 +73,21 @@ const register = async (name, email, password, image) => {
 
   const getProductsByCategory = async (id, page) => {
     try {
-      const response = await axios.get(`${baseUrl}/categories/${id}`, {
-        params: { page: page }
-      });
-      return response.data;
+        const response = await axios.get(`${baseUrl}/categories/${id}`, {
+            params: { page: page },
+        });
+
+        return {
+            products: response.data.products,
+            currentPage: response.data.currentPage,
+            totalPages: response.data.amountOfPages,
+        };
     } catch (error) {
-      console.error("Error al obtener los productos de la categoría: ", error.response?.data?.message || error.message);
-      throw error;
+        console.error("Error al obtener los productos de la categoría: ", error.response?.data?.message || error.message);
+        throw error;
     }
-  };
+};
+
 
   const getCategoryByID = async (id) => {
     try {
@@ -97,6 +103,25 @@ const register = async (name, email, password, image) => {
 
   // }
 
+  const search = async (text, page) => {
+    try {
+        const response = await axios.get(`${baseUrl}/search`, {
+            params: {
+                query: text,
+                page: page,
+            }
+        });
+        return {
+            products: response.data.products,
+            currentPage: response.data.currentPage,
+            amountOfPages: response.data.amountOfPages,
+        };
+    } catch (error) {
+        console.error("Error al obtener los resultados: ", error.response?.data?.message || error.message);
+        throw error;
+    }
+};
+
 export default {
     login,
     register,
@@ -105,5 +130,6 @@ export default {
     getCategories,
     getProductsByCategory,
     getCategoryByID,
+    search
     // editProduct
 };
