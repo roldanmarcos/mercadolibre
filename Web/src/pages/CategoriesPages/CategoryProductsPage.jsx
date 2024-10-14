@@ -141,4 +141,5 @@ const CategoryProductsPage = () => {
     );
 };
 
+// export default { CategoryProductsPage, categoryNames };
 export default CategoryProductsPage;

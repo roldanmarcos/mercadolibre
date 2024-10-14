@@ -1,9 +1,9 @@
 import ProductById from './ProductById';
-import './ProductById.css';
+import './ProductByIdWithoutQ.css';
 
 const ProductByIdWithoutQ = () => {
     return (
-        <div className="ProductById">
+        <div className="ProductByIdWithoutQ">
             <ProductById />
         </div>
     );

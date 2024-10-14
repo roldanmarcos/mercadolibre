@@ -1,15 +1,29 @@
 .ProductById {
-    width: 1,000px;
-    /* height: 2,286.2px; */
+    width: 1000px;
+    height: 2286px;
     max-width: 1400px;
     gap: 16px;
-    padding: 10px 0px 0px 0px;
-
-    display: flex; 
-    justify-content: space-between; 
+    padding: 10px 0px;
+    display: flex;
+    flex-direction: column;
     align-items: flex-start; 
 }
 
-.ProductById button {
+.ProductById .categorie{
+    width: 1000px;
+    height: 26px;
+    padding: 4px 0px;
+    gap: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.ProductById .categorie img {
+    width: 8px;
+    height: 10px;
+    transform: translateY(1.5px);
+}
+
+.ProductById .categorie button {
     color: #3483FA;
 }
