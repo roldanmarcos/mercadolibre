@@ -39,7 +39,7 @@ const CartWithProducts = () => {
                         name={item.product.title} 
                         owner={item.product.owner.name}  
                         priceProduct={item.product.price}
-                        price={item.product.shipping.price}  
+                        price={item.product.shipping}  
                         image={item.product.images[0]}  
                     />
                 ))}
