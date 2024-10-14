@@ -29,9 +29,8 @@ const App = () => {
           <Route path="/user" element={<UserPageWithU/>} />
           <Route path="/editProduct" element={<EditProductPage/>} />
           <Route path="/cart" element={<CartEmptyPage/>} />   
-          <Route path="/newProduct" element={<NewProductPage/>} />         
-          <Route path="/cart" element={<CartEmptyPage/>} />        
-          <Route path="/cart2" element={<CartWithProductsPage/>} />   
+          <Route path="/newProduct" element={<NewProductPage/>} />              
+          <Route path="/cart" element={<CartWithProductsPage/>} />   
           <Route path="/purchase" element={<PurchasePage/>} />  
           <Route path="/product" element={<ProductByIdWithoutQPage/>} /> 
           <Route path="/category/:id" element={<CategoryProductsPage />} />

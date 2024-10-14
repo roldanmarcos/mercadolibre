@@ -153,9 +153,9 @@ const register = async (name, email, password, image) => {
       throw error; 
 
     }
-
-
   }
+
+  
 export default {
     login,
     register,
