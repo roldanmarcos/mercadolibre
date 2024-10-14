@@ -39,7 +39,6 @@ const InputSelect = () => {
       <div className="input-container">
         <button className="dropdown-button" onClick={toggleDropdown}>
             <img src={chevronDown} alt="Seleccionar" className="chevronDown" /> 
-
         </button>
         <input
           className="input-with-dropdown"
