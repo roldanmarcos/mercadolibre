@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import PageTemplate from './TemplatePages/PageTemplate';
-import service from '../service/Api';
-import Product from '../components/Product/Product';
-import Pagination from '../components/Pagination/Pagination';
+import PageTemplate from '../TemplatePages/PageTemplate';
+import service from '../../service/Api';
+import Product from '../../components/Product/Product';
+import Pagination from '../../components/Pagination/Pagination';
 import './SearchPage.css';
 
 const SearchPage = () => {

@@ -1,0 +1,10 @@
+.ProductByIdWithoutQ {
+    width: 1,000px;
+    /* height: 2,286.2px;
+    max-width: 1400px;
+    gap: 16px;
+    padding: 10px 0px 0px 0px; */
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; 
+}
