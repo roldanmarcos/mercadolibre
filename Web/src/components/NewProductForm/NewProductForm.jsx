@@ -21,9 +21,11 @@ const NewProductForm = () => {
     const [error, setError] = useState('')
     const [name, setName] = useState('')
     const [value, setValue] = useState('')
+    const [img, setImg] = useState(''); // Añadido para manejar el input de imagen
+
     
     
-    const borrar = (index) => {
+    const deleteCharacteristics = (index) => {
         setCharacteristics(characteristics.filter((_, i) => i !== index));        
     }
 
@@ -33,8 +35,22 @@ const NewProductForm = () => {
         setName('')
         setValue('')
     }
+    
+    const handleImages = async () => {
+        setImages([...images, img]);
+        console.log(img)
+        setImg('');  
+    }
+
+    const deleteImage = (index) => {
+        setImages(images.filter((_, i) => i !== index))
+    }
 
     const handleCreateProduct = async () => {
+        if (!title || !description || price <= 0 || !stock || !categorie.id) {
+            setError('Por favor completa todos los campos requeridos.');
+            return;
+        }
         try {
             console.log(title,description,price)
             const {product, token} = service.createNewProduct(title,description,price,stock,shipping,categorie,images,characteristics)
@@ -75,13 +91,25 @@ const NewProductForm = () => {
             </div>
             <div className="horizontal-line"></div>
             <div className="centre">
-                {/* <InputWithNameBigger 
-                    name="Imagene
-                    value={images}
-                    onChange={(e) => setImages(e.target.value)} />
-                <Button text="Agregar imagen" /> */}
+                <InputWithNameBigger 
+                    name="Imagenes"
+                    value={img}
+                    onChange={(e) => setImg(e.target.value)} />
+                <Button text= "Agregar imagen" onClick={handleImages}/>
+                <div className="images">
+                    
+                {
+                images.length > 0 ? (
+                    images.map((img, index)=>(
+                        <div className="imageList" key= {index}> 
+                            <span className="image"> {img} </span>
+                            <BasicButton text="borrar" onClick={() => deleteImage(index)}> </BasicButton>
+                        </div>
+                    ))
+                ): ( <p>No agegaste ninguna imagen</p>)}
+
+                </div>
             </div>
-            <p>No agegaste ninguna imagen</p>
             <div className="horizontal-line"></div>
             <div className="bottom">
                 <InputWithNameClave 
@@ -99,7 +127,7 @@ const NewProductForm = () => {
                     characteristics.map((item,index)=>(
                         <div className="listaCaracteristicas" key= {index}> 
                             <span className="caracteristica"> {item.name}:{item.value} </span>
-                            <BasicButton text="borrar" onClick={() => borrar(index)}> </BasicButton>
+                            <BasicButton text="borrar" onClick={() => deleteCharacteristics(index)}> </BasicButton>
                         </div>
                     ))
                 ): ( <p>No agregaste ninguna caracteristica</p>)}
