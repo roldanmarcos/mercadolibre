@@ -12,8 +12,8 @@ import CategoriesPage from "./pages/CategoriesPages/CategoriesPage"
 import CartWithProductsPage from "./pages/CartPages/CartWithProductsPage";
 import PurchasePage from "./pages/PurchasePage";
 import ProductByIdWithoutQPage from "./pages/ProductPages/ProductByIdWithoutQPage";
-import CategoryProductsPage from './pages/CategoryProductsPage';
-import SearchPage from "./pages/SearchPage";
+import CategoryProductsPage from "./pages/CategoriesPages/CategoryProductsPage";
+import SearchPage from "./pages/SearchPages/SearchPage";
 
 const App = () => {
   return (

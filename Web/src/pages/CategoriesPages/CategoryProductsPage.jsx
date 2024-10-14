@@ -1,33 +1,34 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import service from "../service/Api";
-import Product from "../components/Product/Product";
-import PageTemplate from "./TemplatePages/PageTemplate";
-import Avatar from "../components/Avatar/Avatar";
-import fraganceIcon from "../assets/icons/fraganceIcon.svg";
-import beautyIcon from "../assets/icons/beautyIcon.svg";
-import furnitureIcon from "../assets/icons/furnitureIcon.svg";
-import groceriesIcon from "../assets/icons/groceriesIcon.svg";
-import homeDecorationIcon from "../assets/icons/homeDecorationIcon.svg";
-import kitchenAccessoriesIcon from "../assets/icons/kitchenAccessoriesIcon.svg";
-import laptopsIcon from "../assets/icons/laptopsIcon.svg";
-import shirtsIcon from "../assets/icons/shirtsIcon.svg";
-import shoesIcon from "../assets/icons/shoesIcon.svg";
-import watchesIcon from "../assets/icons/watchesIcon.svg";
-import mobileAccessoriesIcon from "../assets/icons/mobileAccessoriesIcon.svg";
-import motorcycleIcon from "../assets/icons/motorcycleIcon.svg";
-import skinCareIcon from "../assets/icons/skinCareIcon.svg";
-import smartphonesIcon from "../assets/icons/smartphonesIcon.svg";
-import sportsAccessoriesIcon from "../assets/icons/sportsAccessoriesIcon.svg";
-import sunglassesIcon from "../assets/icons/sunglassesIcon.svg";
-import tabletsIcon from "../assets/icons/tabletsIcon.svg";
-import topsIcon from "../assets/icons/topsIcon.svg";
-import vehicleIcon from "../assets/icons/vehicleIcon.svg";
-import bagsIcon from "../assets/icons/bagsIcon.svg";
-import dressesIcon from "../assets/icons/dressesIcon.svg";
-import jewelleryIcon from "../assets/icons/jewelleryIcon.svg";
+import service from "../../service/Api";
+import Product from "../../components/Product/Product";
+import PageTemplate from "../TemplatePages/PageTemplate";
+import Avatar from "../../components/Avatar/Avatar";
+import fraganceIcon from "../../assets/icons/fraganceIcon.svg";
+import beautyIcon from "../../assets/icons/beautyIcon.svg";
+import furnitureIcon from "../../assets/icons/furnitureIcon.svg";
+import groceriesIcon from "../../assets/icons/groceriesIcon.svg";
+import homeDecorationIcon from "../../assets/icons/homeDecorationIcon.svg";
+import kitchenAccessoriesIcon from "../../assets/icons/kitchenAccessoriesIcon.svg";
+import laptopsIcon from "../../assets/icons/laptopsIcon.svg";
+import shirtsIcon from "../../assets/icons/shirtsIcon.svg";
+import shoesIcon from "../../assets/icons/shoesIcon.svg";
+import watchesIcon from "../../assets/icons/watchesIcon.svg";
+import mobileAccessoriesIcon from "../../assets/icons/mobileAccessoriesIcon.svg";
+import motorcycleIcon from "../../assets/icons/motorcycleIcon.svg";
+import skinCareIcon from "../../assets/icons/skinCareIcon.svg";
+import smartphonesIcon from "../../assets/icons/smartphonesIcon.svg";
+import sportsAccessoriesIcon from "../../assets/icons/sportsAccessoriesIcon.svg";
+import sunglassesIcon from "../../assets/icons/sunglassesIcon.svg";
+import tabletsIcon from "../../assets/icons/tabletsIcon.svg";
+import topsIcon from "../../assets/icons/topsIcon.svg";
+import vehicleIcon from "../../assets/icons/vehicleIcon.svg";
+import bagsIcon from "../../assets/icons/bagsIcon.svg";
+import dressesIcon from "../../assets/icons/dressesIcon.svg";
+import jewelleryIcon from "../../assets/icons/jewelleryIcon.svg";
+import Pagination from "../../components/Pagination/Pagination"
 import './CategoryProductsPage.css'
-import Pagination from "../components/Pagination/Pagination"
+
 
 const categoryIcons = {
     "c_1": beautyIcon,
