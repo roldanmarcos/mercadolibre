@@ -43,7 +43,7 @@ const InputSelect = () => {
         <input
           className="input-with-dropdown"
           id="category"
-          value={selectedOption.name}
+          value={selectedOption.name || ''}
           readOnly
           onChange={handleInputChange}
           placeholder="Seleccionar"

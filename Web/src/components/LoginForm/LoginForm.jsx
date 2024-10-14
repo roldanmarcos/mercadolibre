@@ -16,10 +16,8 @@ const LoginForm = () => {
         setError('');
 
         try {
-            const { token, user } = await loginService.login(email, password);
+            const user = await loginService.login(email, password);
             console.log('Usuario logueado:', user);
-            console.log('Token:', token);
-            localStorage.setItem('token', token);
         } catch (err) {
             console.error('Error en el login:', err.message);
             setError('Credenciales inválidas, intenta nuevamente.');

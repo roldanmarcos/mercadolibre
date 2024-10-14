@@ -6,7 +6,6 @@ import UserPageWithoutU from "./pages/UserPage/UserPageWithoutU";
 import UserPageWithU from "./pages/UserPage/UserPageWithU";
 import EditProductPage from "./pages/ProductPages/EditProductPage";
 import LoggedInPageTemplate from "./pages/TemplatePages/LoggedInPageTemplate";
-import CartEmptyPage from "./pages/CartPages/CartEmptyPage";
 import NewProductPage from "./pages/ProductPages/NewProductPage";
 import CategoriesPage from "./pages/CategoriesPages/CategoriesPage"
 import CartWithProductsPage from "./pages/CartPages/CartWithProductsPage";
@@ -25,15 +24,13 @@ const App = () => {
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/users" element={<UserPageWithoutU />} />
-          <Route path="/user" element={<UserPageWithU />} />
-          <Route path="/editProduct" element={<EditProductPage />} />
-          <Route path="/cart" element={<CartEmptyPage />} />   
-          <Route path="/newProduct" element={<NewProductPage />} />         
-          <Route path="/cart" element={<CartEmptyPage />} />        
-          <Route path="/cart2" element={<CartWithProductsPage />} />   
-          <Route path="/purchase" element={<PurchasePage />} />  
-          <Route path="/product" element={<ProductByIdWithoutQPage />} /> 
+          <Route path="/users" element={<UserPageWithoutU/>} />
+          <Route path="/user" element={<UserPageWithU/>} />
+          <Route path="/editProduct" element={<EditProductPage/>} />  
+          <Route path="/newProduct" element={<NewProductPage/>} />              
+          <Route path="/cart" element={<CartWithProductsPage/>} />   
+          <Route path="/purchase" element={<PurchasePage/>} />  
+          <Route path="/product" element={<ProductByIdWithoutQPage/>} /> 
           <Route path="/category/:id" element={<CategoryProductsPage />} />
           <Route path="/search" element={<SearchPage />} />
         </Routes>

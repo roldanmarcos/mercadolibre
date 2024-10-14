@@ -54,3 +54,17 @@
     align-items: center;
     gap: 24px;
 }
+
+.NewProductForm .Caracteristicas{
+    margin-top: 3.5%;
+    margin-bottom: 3.5%;
+    color: #666666;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    
+}
+
+.NewProductForm .listaCaracteristicas button, .NewProductForm .images button{
+    color:  #3483FA;
+}

@@ -74,9 +74,6 @@ const HomePage = () => {
                 <Button text="editProductPage" />
             </Link>
             <Link to="/cart">
-                <Button text="cartEmptyPage" />
-            </Link>
-            <Link to="/cart2">
                 <Button text="cartWithProductsPage" />
             </Link>
             <Link to="/purchase">
