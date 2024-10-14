@@ -81,7 +81,7 @@ const NewProductForm = () => {
                     onChange={(e) => setImages(e.target.value)} />
                 <Button text="Agregar imagen" /> */}
             </div>
-            <p>No agegaste ninguna imagen</p>
+            <p>No agregaste ninguna imagen</p>
             <div className="horizontal-line"></div>
             <div className="bottom">
                 <InputWithNameClave 
