@@ -65,6 +65,6 @@
     
 }
 
-.NewProductForm .listaCaracteristicas button{
+.NewProductForm .listaCaracteristicas button, .NewProductForm .images button{
     color:  #3483FA;
 }
