@@ -122,6 +122,20 @@ const register = async (name, email, password, image) => {
     }
 };
 
+  const getCart = async () => { 
+    try { 
+      const response = await axios.get(`${baseUrl}/cart`, {
+        headers: {'Authorization': localStorage.getItem('token')
+      }}); 
+      return response.data;
+    } catch (error) {
+      console.error("Error al obtener el carrito: ", error.response?.data?.message || error.message);
+      throw error; 
+
+    }
+
+
+  }
 export default {
     login,
     register,
@@ -130,6 +144,7 @@ export default {
     getCategories,
     getProductsByCategory,
     getCategoryByID,
-    search
+    search,
+    getCart
     // editProduct
 };
