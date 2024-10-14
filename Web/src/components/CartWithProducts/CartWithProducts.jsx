@@ -66,7 +66,7 @@ const CartWithProducts = () => {
                             price={item.product.shipping}
                             image={item.product.images[0]}
                             stock={item.product.stock}
-                            quantity={item.amount} // Aquí pasamos la cantidad inicial
+                            quantity={item.amount} 
                             onAmountChange={(newAmount) => updateAmount(index, newAmount)}
                         />
                         {index < cart.items.length - 1 && <hr className="cart-divider" />}
