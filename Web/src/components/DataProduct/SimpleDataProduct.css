@@ -15,6 +15,9 @@
     margin: 0; 
     text-align: left;
     color: #000000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .owner {

@@ -26,6 +26,7 @@
     flex-direction: column;
     align-items: center; 
     justify-content: center; 
+    margin-bottom: 1px;
 }
 
 .Product-bottom {
@@ -40,11 +41,12 @@
 }
 
 .Product .horizontal-line {
+    padding-top: 1px;
     width: 300px;
     max-width: 300px;
     height: 1px;
+    max-height: 1px;
     background-color: #00000040;
-    border: 1px;
 }
 
 .price {
