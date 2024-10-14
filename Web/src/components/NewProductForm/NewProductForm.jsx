@@ -102,7 +102,7 @@ const NewProductForm = () => {
                     images.map((img, index)=>(
                         <div className="imageList" key= {index}> 
                             <span className="image"> {img} </span>
-                            <BasicButton text="borrar" onClick={() => deleteImage(index)}> </BasicButton>
+                            <BasicButton text="Delete" onClick={() => deleteImage(index)}> </BasicButton>
                         </div>
                     ))
                 ): ( <p className="imageText"> No agregaste ninguna imagen</p>)}
@@ -126,13 +126,15 @@ const NewProductForm = () => {
                     characteristics.map((item,index)=>(
                         <div className="listaCaracteristicas" key= {index}> 
                             <span className="caracteristica"> {item.name}:{item.value} </span>
-                            <BasicButton text="borrar" onClick={() => deleteCharacteristics(index)}> </BasicButton>
+                            <BasicButton text="Delete" onClick={() => deleteCharacteristics(index)}> </BasicButton>
                         </div>
                     ))
                 ): ( <p>No agregaste ninguna caracteristica</p>)}
             </div>
             <div className="horizontal-line"></div>
+            <div className="save-button">
             <Button text="Create"  onClick={handleCreateProduct}/>
+            </div>
         </div>
     );
 };

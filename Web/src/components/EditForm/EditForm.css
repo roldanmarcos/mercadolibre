@@ -20,10 +20,10 @@
     width: 968px;
     height: auto;
     display: flex;
-    flex-wrap: wrap; /* Permite que los elementos se envuelvan en múltiples filas */
-    justify-content: space-between; /* Distribuye los elementos entre los extremos */
-    align-items: center; /* Alinea verticalmente los elementos al centro */
-    gap: 16px; /* Espacio entre elementos */
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
 }
 
 .EditForm .horizontal-line {

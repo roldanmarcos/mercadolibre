@@ -1,6 +1,5 @@
 .NewProductForm {
     width: 1000px;
-    height: 839.6px;
     padding: 24px 16px 24px 16px;
     gap: 24px;
     border-radius: 8px;
@@ -51,18 +50,16 @@
 
 .NewProductForm .centre button {
     align-self: flex-end;
-
 }
-
 
 .NewProductForm .images {
     width: 100%;
     display: flex;
-    justify-content: center; 
-    align-items: center; 
-    height: 50px; 
-    padding-top: 80px;
-    padding-bottom: 80px;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
 }
 
 .NewProductForm .imageText {
@@ -75,19 +72,16 @@
 }
 
 .NewProductForm .bottom {
-    width: 968px;
-    height: auto;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 24px;
+    gap: 16px;
+    width: 100%; 
 }
-
 
 .NewProductForm .bottom button {
     align-self: flex-end;
-
 }
-
 
 .NewProductForm .Caracteristicas{
     margin-top: 3.5%;
@@ -96,8 +90,36 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 18px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 10px;
 }
 
 .NewProductForm .listaCaracteristicas button, .NewProductForm .images button {
     color:  #3483FA;
+}
+
+.NewProductForm .save-button {
+    align-self: flex-end;
+}
+
+.NewProductForm .imageList, .listaCaracteristicas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 8px;
+}
+
+.NewProductForm .Caracteristicas p{
+    margin: 0; 
+    text-align: center; 
+    color: #000000E5;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
 }
