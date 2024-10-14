@@ -12,6 +12,15 @@
     height: 81.75px;
 }
 
+.Image img {
+
+    width: 100px;
+    height: 81.75px;
+    
+}
+
+
+
 .Info {   
     display: flex;
     flex-direction: column; 
