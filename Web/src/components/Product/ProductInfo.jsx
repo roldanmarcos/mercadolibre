@@ -1,11 +1,13 @@
 import './ProductInfo.css'
 import Button from '../Button/Button';
 import ChevronDownIcon from '../../assets/icons/chevronDownIcon.svg';
+import FavButton from '../Button/FavButton';
 
 const ProductInfo = () => {
     return (
         <div className="ProductInfo">
             <div className="info">
+                <FavButton />
                 <p className="title">Green and Black Glasses</p>
                 <p className="owner">Por Emily Johnson</p>
                 <div className="payment-info">
