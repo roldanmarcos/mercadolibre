@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
+import React, {  useEffect, useState } from 'react';
 import Button from '../../components/Button/Button';
 import PageTemplate from '../TemplatePages/PageTemplate';
 import service from '../../service/Api';
-import React, {  useEffect, useState } from 'react';
 import Product from '../../components/Product/Product';
-import './HomePage.css';
 import Pagination from '../../components/Pagination/Pagination';
+import './HomePage.css';
 
 const HomePage = () => {
 
@@ -33,31 +33,6 @@ const HomePage = () => {
 
     return (
         <PageTemplate>
-            <Link to="/loggedInHome">
-                <Button text="LoggedInTemplatePage" />
-            </Link>
-            <Link to="/users">
-                <Button text="productosDeUsuarioSinIniciarSesion" />
-            </Link>
-            <Link to="/user">
-                <Button text="usuarioConInicioDeSesion" />
-            </Link>
-            <Link to="/editProduct">
-                <Button text="editProductPage" />
-            </Link>
-            <Link to="/cart">
-                <Button text="cartEmptyPage" />
-            </Link>
-            <Link to="/cart2">
-                <Button text="cartWithProductsPage" />
-            </Link>
-            <Link to="/purchase">
-                <Button text="Purchase" />
-            </Link>
-            <Link to="/product">
-                <Button text="productWithoutQuestion" />
-            </Link>
-
             <div className="products-list">
                 {loading ? (
                     <p>Cargando productos...</p>
@@ -86,6 +61,30 @@ const HomePage = () => {
                 totalPages={totalPages}
                 setCurrentPage={setCurrentPage}
             />
+            <Link to="/loggedInHome">
+                <Button text="LoggedInTemplatePage" />
+            </Link>
+            <Link to="/users">
+                <Button text="productosDeUsuarioSinIniciarSesion" />
+            </Link>
+            <Link to="/user">
+                <Button text="usuarioConInicioDeSesion" />
+            </Link>
+            <Link to="/editProduct">
+                <Button text="editProductPage" />
+            </Link>
+            <Link to="/cart">
+                <Button text="cartEmptyPage" />
+            </Link>
+            <Link to="/cart2">
+                <Button text="cartWithProductsPage" />
+            </Link>
+            <Link to="/purchase">
+                <Button text="purchase" />
+            </Link>
+            <Link to="/product">
+                <Button text="productWithoutQuestion" />
+            </Link>
         </PageTemplate>
     );
 };
