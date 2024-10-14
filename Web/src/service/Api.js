@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const baseUrl = 'http://localhost:7070';
 
-// Función para realizar el login
+
 const login = async (email, password) => {
   try {
     const response = await axios.post(`${baseUrl}/login`, {
@@ -10,7 +10,7 @@ const login = async (email, password) => {
       password: password
     });
     localStorage.setItem('token',response.headers['authorization'])
-    return { user: response.data }; // Retorna el token y los datos del usuario
+    return { user: response.data }; 
   } catch (error) {
     console.error("Error al iniciar sesión: ", error);
     throw error;
@@ -26,9 +26,9 @@ const register = async (name, email, password, image) => {
         image: image
       });
   
-      // Aquí se asume que el token viene en los headers de la respuesta
+      
       const token = response.headers['Authorization'];
-      return { token, user: response.data }; // Retorna el token y los datos del usuario
+      return { token, user: response.data }; 
     } catch (error) {
       console.error("Error al registrar usuario: ", error.response.data.message);
       throw error;

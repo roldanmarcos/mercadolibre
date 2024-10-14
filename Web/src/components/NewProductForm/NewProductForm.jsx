@@ -102,7 +102,7 @@ const NewProductForm = () => {
                             <BasicButton text="borrar" onClick={() => borrar(index)}> </BasicButton>
                         </div>
                     ))
-                ): ( <p>No agegaste ninguna caracteristica</p>)}
+                ): ( <p>No agregaste ninguna caracteristica</p>)}
             </div>
             <div className="horizontal-line"></div>
             <Button text="Create"  onClick={handleCreateProduct}/>
