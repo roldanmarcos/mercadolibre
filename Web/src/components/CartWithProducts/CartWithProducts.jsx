@@ -3,6 +3,7 @@ import CartPurchaseSummary from '../CartPurchaseSummary/CartPurchaseSummary';
 import { useEffect, useState } from 'react';
 import service from '../../service/Api';
 import CartProduct from '../CartProduct/CartProduct';
+import CartEmptyPage from "../CartEmpty/CartEmpty";
 
 const CartWithProducts = () => {
 
