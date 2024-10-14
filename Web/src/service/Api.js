@@ -9,9 +9,8 @@ const login = async (email, password) => {
       email: email,
       password: password
     });
-    // Aquí se asume que el token viene en los headers de la respuesta
-    const token = response.headers['Authorization'];
-    return { token, user: response.data }; // Retorna el token y los datos del usuario
+    localStorage.setItem('token',response.headers['authorization'])
+    return { user: response.data }; // Retorna el token y los datos del usuario
   } catch (error) {
     console.error("Error al iniciar sesión: ", error);
     throw error;
@@ -97,6 +96,28 @@ const register = async (name, email, password, image) => {
 
   // }
 
+  const createNewProduct = async (title, description, price, stock, shipping, categories, imagenes, caracteristicas) => {
+    try {
+      const response = await axios.post(`${baseUrl}/products`, {
+        title: title, 
+        description: description,
+        price: price,
+        stock: stock,
+        sipping: shipping,
+        categories: categories,
+        images: imagenes,
+        characteristics: caracteristicas
+      },
+      {
+        headers: {'Authorization': localStorage.getItem('token')}
+      })
+      return {product: response.data}
+    } catch (error) {
+      console.error("Error al crear el producto ", error.response?.data?.message || error.message);
+      throw error;
+    }
+  } 
+
 export default {
     login,
     register,
@@ -105,5 +126,5 @@ export default {
     getCategories,
     getProductsByCategory,
     getCategoryByID,
-    // editProduct
+    createNewProduct
 };

@@ -4,7 +4,7 @@ const InputPlaceholder = ({type = 'text', value, onChange}) => {
     return (
         <input className="InputPlaceholder"
             type={type}
-            value={value}
+            value={value || ''}
             onChange={onChange}
             placeholder="Placeholder..."  />
         

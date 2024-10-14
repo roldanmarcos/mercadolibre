@@ -1,8 +1,8 @@
 import './BasicButton.css'
 
-const BasicButton = ({text}) => {
+const BasicButton = ({text, onClick}) => {
     return (
-        <button className="BasicButton">{text}</button>
+        <button className="BasicButton" onClick={onClick}>{text}</button> 
     );
 }
 
