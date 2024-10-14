@@ -6,7 +6,6 @@ import UserPageWithoutU from "./pages/UserPage/UserPageWithoutU";
 import UserPageWithU from "./pages/UserPage/UserPageWithU";
 import EditProductPage from "./pages/ProductPages/EditProductPage";
 import LoggedInPageTemplate from "./pages/TemplatePages/LoggedInPageTemplate";
-import CartEmptyPage from "./pages/CartPages/CartEmptyPage";
 import NewProductPage from "./pages/ProductPages/NewProductPage";
 import CategoriesPage from "./pages/CategoriesPages/CategoriesPage"
 import CartWithProductsPage from "./pages/CartPages/CartWithProductsPage";
