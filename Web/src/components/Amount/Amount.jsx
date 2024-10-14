@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './Amount.css';
 
-const Amount = () => {
-    const [amount, setAmount] = useState(0);
-
+const Amount = ({ amount, setAmount, max }) => {
     const increaseAmount = () => {
-        setAmount(amount + 1);
+        if (amount < max) {
+            setAmount(amount + 1);
+        }
     };
 
     const decreaseAmount = () => {
-        if (amount > 0) {
+        if (amount > 1) {
             setAmount(amount - 1);
         }
     };
