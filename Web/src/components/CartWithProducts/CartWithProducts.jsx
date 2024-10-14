@@ -28,19 +28,19 @@ const CartWithProducts = () => {
     if (cart.items.length === 0) {
         return <CartEmptyPage />;
     }
-    
+     
     return (
         <div className="CartWithProducts">
             <div className="CartProductSummary">
                 <p className="productsTitle"> Productos </p>
                 {cart.items.map((item, index) => (
                     <CartProduct
-                        key={index}  // Asegura que cada elemento tenga una clave única
+                        key={index}  
                         name={item.product.title} 
-                        owner={item.product.owner.name}  // Asume que owner tiene un campo name
+                        owner={item.product.owner.name}  
                         priceProduct={item.product.price}
-                        price={item.product.shipping.price}  // Si shipping tiene una propiedad price
-                        image={item.product.images[0]}  // Muestra la primera imagen del producto
+                        price={item.product.shipping.price}  
+                        image={item.product.images[0]}  
                     />
                 ))}
             </div>
