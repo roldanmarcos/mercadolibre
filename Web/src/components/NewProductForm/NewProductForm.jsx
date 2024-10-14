@@ -106,7 +106,7 @@ const NewProductForm = () => {
                             <BasicButton text="borrar" onClick={() => deleteImage(index)}> </BasicButton>
                         </div>
                     ))
-                ): ( <p>No agegaste ninguna imagen</p>)}
+                ): ( <p>No agregaste ninguna imagen</p>)}
 
                 </div>
             </div>
