@@ -29,7 +29,11 @@ const CartWithProducts = () => {
     if (cart.items.length === 0) {
         return <CartEmptyPage />;
     }
-     
+
+    const quantityProducts  = cart.items.length;
+    const totalProducts = cart.items.reduce((acc, item) => acc + parseFloat(item.product.price), 0); 
+    const totalShipping = cart.items.reduce((acc, item) => acc + parseFloat(item.product.shipping), 0); 
+    
     return (
         <div className="CartWithProducts">
             <div className="CartProductSummary">
@@ -45,7 +49,12 @@ const CartWithProducts = () => {
                     />
                 ))}
             </div>
-            <CartPurchaseSummary/>
+            <CartPurchaseSummary 
+            quantityProducts    = {quantityProducts}
+            quantityShipping    = {quantityProducts}
+            priceProduct        ={totalProducts}
+            priceShipping       ={totalShipping}
+                                    />
         </div>
     );
 };
