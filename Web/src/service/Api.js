@@ -155,6 +155,14 @@ const register = async (name, email, password, image) => {
     }
   }
 
+  const getProductByID = async (id) => {
+    const response = await fetch(`${baseUrl}/products/${id}`);
+    if (!response.ok) {
+        throw new Error("Error fetching product");
+    }
+    const product = await response.json();
+    return product;
+}
   
 export default {
     login,
@@ -167,5 +175,6 @@ export default {
     search,
     getCart,
     // editProduct
-    createNewProduct
+    createNewProduct,
+    getProductByID
 };
