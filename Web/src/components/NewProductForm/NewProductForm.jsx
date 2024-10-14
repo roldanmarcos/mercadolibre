@@ -96,8 +96,7 @@ const NewProductForm = () => {
                     value={img}
                     onChange={(e) => setImg(e.target.value)} />
                 <Button text= "Agregar imagen" onClick={handleImages}/>
-                <div className="images">
-                    
+                <div className="images">                
                 {
                 images.length > 0 ? (
                     images.map((img, index)=>(
@@ -106,7 +105,7 @@ const NewProductForm = () => {
                             <BasicButton text="borrar" onClick={() => deleteImage(index)}> </BasicButton>
                         </div>
                     ))
-                ): ( <p>No agregaste ninguna imagen</p>)}
+                ): ( <p className="imageText"> No agregaste ninguna imagen</p>)}
 
                 </div>
             </div>

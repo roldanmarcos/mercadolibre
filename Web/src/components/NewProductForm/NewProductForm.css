@@ -34,13 +34,40 @@
     margin: 0 10px;
 }
 
-.NewProductForm .centre button, .NewProductForm .bottom button, .NewProductForm button {
-    align-self: flex-end;
+.NewProductForm .centre {
+    width: 968px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;   
 }
 
-.NewProductForm p {
-    margin-top: 3.5%;
-    margin-bottom: 3.5%;
+.NewProductForm .centre input {
+    flex: 1;  
+    height: 40px; 
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.NewProductForm .centre button {
+    align-self: flex-end;
+
+}
+
+
+.NewProductForm .images {
+    width: 100%;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    height: 50px; 
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.NewProductForm .imageText {
+    margin: 0; 
+    text-align: center; 
     color: #666666;
     font-size: 14px;
     font-weight: 400;
@@ -55,6 +82,13 @@
     gap: 24px;
 }
 
+
+.NewProductForm .bottom button {
+    align-self: flex-end;
+
+}
+
+
 .NewProductForm .Caracteristicas{
     margin-top: 3.5%;
     margin-bottom: 3.5%;
@@ -62,9 +96,8 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 18px;
-    
 }
 
-.NewProductForm .listaCaracteristicas button, .NewProductForm .images button{
+.NewProductForm .listaCaracteristicas button, .NewProductForm .images button {
     color:  #3483FA;
 }
