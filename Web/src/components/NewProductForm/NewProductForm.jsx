@@ -14,8 +14,8 @@ const NewProductForm = () => {
     const [description, setDescription] = useState('')
     const [price, setPrice] = useState(0.0)
     const [stock, setStock] = useState(0)
-    const [shipping, setShipping] = useState({price:''})
-    const [categorie, setCategorie] = useState('')
+    const [shipping, setShipping] = useState(0)
+    const [categoryId, setCategoryId] = useState('')
     const [images, setImages] = useState([])
     const [characteristics, setCharacteristics] = useState([])
     const [error, setError] = useState('')
@@ -45,11 +45,26 @@ const NewProductForm = () => {
         setImages(images.filter((_, i) => i !== index))
     }
 
-    const handleCreateProduct  = async () => {
 
+    const newProduct = () => {
+        return (
+            {
+                title: title,
+                description: description,
+                price: price,
+                images: images,
+                stock: stock,
+                shipping: shipping,
+                characteristics: characteristics,
+                categoryId: categoryId
+            }
+        )
+    }
+
+    const handleCreateProduct  = async () => {
+        console.log(shipping)
         try {
-            const product = await service.createNewProduct(title,description,price,stock,shipping, categorie,images,characteristics)
-            console.log("Producto creado:", product);
+            const product = await service.createNewProduct(newProduct())
         } catch (err) {
             console.error('Error al crear el producto:', err.message);
             setError('intenta nuevamente.');
@@ -77,12 +92,12 @@ const NewProductForm = () => {
                     onChange={(e) => setStock(e.target.value)}/>
                 <InputWithName 
                     name="Shipping"
-                    value={shipping.price}
-                    onChange={(e) => setShipping({...shipping, price: e.target.value})}/>
+                    value={shipping}
+                    onChange={(e) => setShipping(Number(e.target.value))}/>
                 <InputSelectWithName 
-                    name="Categorie" 
-                    value={categorie}
-                    onChange={(id) => setCategorie(id)}/>
+                    name="Category" 
+                    value={categoryId}
+                    onChange={(id) => setCategoryId(id)}/>
             </div>
             <div className="horizontal-line"></div>
             <div className="centre">

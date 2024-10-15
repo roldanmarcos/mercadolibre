@@ -4,18 +4,37 @@ import './UserPageWithU.css'
 import Avatar from '../../components/Avatar/Avatar'
 import image from '../../assets/images/avatarImage.svg'
 import Product from '../../components/Product/Product'
-import productImage from '../../assets/images/productGlassesBigger.svg'
 import Pagination from '../../components/Pagination/Pagination'
 import BasicButton from '../../components/Button/BasicButton';
 import Button from '../../components/Button/Button';
 import UserNav from '../../components/UserNav/UserNav';
 import { Link } from 'react-router-dom';
+import { useState , useEffect} from 'react';
+import service from '../../service/Api'
 
 const UserPageWithU = () => {
+    const [products, setProducts] = useState([]);
+    const [userName, setUserName] = useState('')
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                const user = await service.getUser();
+                setUserName(user.name);
+                setProducts(user.products);
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+        fetchUser();
+    }, []); 
+
+
     return (
         <LoggedInPageTemplate>
             <div className="avatar-container">
-                <Avatar name="[User name]" image={image} />
+                <Avatar name={userName || 'Usuario'} image={image} />
                 <div className="button-group">
                     <Link to="/newProduct">
                         <BasicButton text="+ Agregar producto" />
@@ -28,18 +47,6 @@ const UserPageWithU = () => {
             <div className="menu">
                 <UserNav />
             </div>
-            <div className="user-products">
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-            </div>
-            <Pagination totalPages="5"/>
         </LoggedInPageTemplate>
     );
 };

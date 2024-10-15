@@ -13,20 +13,20 @@ import PurchasePage from "./pages/PurchasePage";
 import ProductByIdWithoutQPage from "./pages/ProductPages/ProductByIdWithoutQPage";
 import CategoryProductsPage from "./pages/CategoriesPages/CategoryProductsPage";
 import SearchPage from "./pages/SearchPages/SearchPage";
+import PageTemplate from "./pages/TemplatePages/PageTemplate";
 
 const App = () => {
   return (
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/loggedInHome" element={<LoggedInPageTemplate />} />
+          <Route path="/" element={<HomePage/>} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/users" element={<UserPageWithoutU/>} />
           <Route path="/user" element={<UserPageWithU/>} />
-          <Route path="/editProduct" element={<EditProductPage/>} />  
+          <Route path="/editProduct/:id" element={<EditProductPage/>} />  
           <Route path="/newProduct" element={<NewProductPage/>} />              
           <Route path="/cart" element={<CartWithProductsPage/>} />   
           <Route path="/purchase" element={<PurchasePage/>} />  

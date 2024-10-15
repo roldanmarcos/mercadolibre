@@ -2,8 +2,28 @@ import './EditForm.css';
 import InputWithName from '../InputWithName/InputWithName';
 import Button from '../Button/Button';
 import InputSelectWithName from '../InputWithName/InputSelectWithName';
+import { useEffect, useState } from 'react';
+import service from '../../service/Api'
+
+// tendria que chequear que el owner del producto sea el q inicio sesion?
 
 const EditForm = () => {
+    const { id } = useParams();
+    const [product, setProduct] = useState({id:'',title:'', description: '', price: 0.0, images:[], stock:0, shipping: {price:''},  })
+
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const data = await service.getProductByID(id);
+                setProduct(data.id, d)
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+        fetchCategories();
+    }, []);
+  
+    
     return (
         <div className="EditForm">
             <h2>Editar</h2>

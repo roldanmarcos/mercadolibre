@@ -35,10 +35,10 @@ const register = async (name, email, password, image) => {
     }
   };
 
-  const getUser = async (token) => {
+  const getUser = async () => {
     try {
       const response = await axios.get(`${baseUrl}/user`, {
-        headers: { Authorization: token }
+        headers: {'Authorization': localStorage.getItem('token')}
       });
       return response.data; // Retorna la información del usuario
     } catch (error) {
@@ -98,9 +98,18 @@ const register = async (name, email, password, image) => {
     }
   };
 
-  // const editProduct = async () => {
-
-  // }
+  const editProduct = async (product,id) => {
+      try{
+        const response = await axios.put(`${baseUrl}/products/${id}`,{product},
+        {
+          headers: {'Authorization': localStorage.getItem('token')}
+        })
+        return response.data;
+      } catch (error) {
+        console.error("Error al editar el producto")
+        throw error;
+      }
+  }
 
   const search = async (text, page) => {
     try {
@@ -120,24 +129,16 @@ const register = async (name, email, password, image) => {
         throw error;
     }
 };
-  const createNewProduct = async (title, description, price, stock, shipping, categories, imagenes, caracteristicas) => {
+  const createNewProduct = async (product) => {
     try {
-      const response = await axios.post(`${baseUrl}/products`, {
-        title: title, 
-        description: description,
-        price: price,
-        stock: stock,
-        shipping: shipping,
-        categories: categories,
-        images: imagenes,
-        characteristics: caracteristicas
-      },
+      console.log(shipping)
+      const response = await axios.post(`${baseUrl}/products`, {product},
       {
         headers: {'Authorization': localStorage.getItem('token')}
       })
       return {product: response.data}
     } catch (error) {
-      console.error("Error al crear el producto ", error.response?.data?.message || error.message);
+      console.error(error.response);
       throw error;
     }
   } 
@@ -156,12 +157,14 @@ const register = async (name, email, password, image) => {
   }
 
   const getProductByID = async (id) => {
-    const response = await fetch(`${baseUrl}/products/${id}`);
-    if (!response.ok) {
-        throw new Error("Error fetching product");
+    try {
+    const response = await get(`${baseUrl}/products/${id}`);
+    return response.data
+    } catch (error) {
+      console.error("Error al traer el producto")
+      throw error;
     }
-    const product = await response.json();
-    return product;
+    
 }
   
 export default {
@@ -174,7 +177,7 @@ export default {
     getCategoryByID,
     search,
     getCart,
-    // editProduct
+    editProduct,
     createNewProduct,
     getProductByID
 };
