@@ -1,0 +1,14 @@
+.ProductByIdWithoutQ {
+    width: 1000px;
+    /* height: 2228px;  */
+    max-width: 1400px;
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+}
+
+/* .ProductByIdWithoutQ .ProductQuestionWithoutQ {
+    margin: 0;
+    padding: 0;
+} */

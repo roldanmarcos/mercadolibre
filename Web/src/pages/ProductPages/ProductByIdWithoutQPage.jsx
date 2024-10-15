@@ -1,12 +1,10 @@
 import PageTemplate from "../TemplatePages/PageTemplate";
-import ProductById from "../../components/Product/ProductById"
-import ProductQuestionsWithoutQ from "../../components/Product/ProductQuestionsWithoutQ"
+import ProductByIdWithoutQ from "../../components/Product/ProductByIdWithoutQ"
 
 const ProductByIdWithoutQPage = () => {
     return (
         <PageTemplate>
-            <ProductById />
-            <ProductQuestionsWithoutQ />
+            <ProductByIdWithoutQ />
         </PageTemplate>
     );
 };
