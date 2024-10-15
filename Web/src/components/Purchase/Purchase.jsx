@@ -5,6 +5,10 @@ import purchaseService from "../../service/Api"
 import './Purchase.css';
 
 const Purchase = () => {
+    const location = useLocation();
+    const { quantityProducts, quantityShipping, priceProduct, priceShipping } = location.state || {};
+
+
     const [loading, setLoading] = useState(false);  // Estado para mostrar si la compra está cargando
     const [error, setError] = useState(null);  // Estado para manejar errores
     const [success, setSuccess] = useState(false);  // Estado para manejar éxito de la compra
@@ -29,10 +33,10 @@ const Purchase = () => {
         <div className="Purchase">
             <PaymentMethod onPurchase={handlePurchase} /> 
             <CartPurchaseSummaryWithoutButtonShop 
-                quantityProducts={2} 
-                quantityShipping={1} 
-                priceProduct={2000} 
-                priceShipping={500} 
+                quantityProducts={quantityProducts} 
+                quantityShipping={quantityShipping} 
+                priceProduct={priceProduct} 
+                priceShipping={priceShipping} 
             />
 
             {error && <div className="error-message">{error}</div>} {/* Mostramos un mensaje de error si existe */}
