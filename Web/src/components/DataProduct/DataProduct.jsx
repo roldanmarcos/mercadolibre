@@ -1,6 +1,6 @@
 import './DataProduct.css';
 
-const DataProduct = ({ name, image, owner }) => {
+const DataProduct = ({ name, image, owner, onDelete }) => {
     return (
         <div className="DataProduct">
             <div className="Image">
@@ -9,7 +9,7 @@ const DataProduct = ({ name, image, owner }) => {
             <div className="Info">
                 <p className="productName">{name}</p>
                 <p className="owner">Por {owner}</p>
-                <button>Eliminar</button>
+                <button onClick={onDelete}>Eliminar</button> {/* Vincula el botón a la función onDelete */}
             </div>
         </div>
     );

@@ -9,12 +9,18 @@ const CartWithProducts = () => {
     const [cart, setCart] = useState({ user: null, items: [] });
     const [error, setError] = useState(null);
     const [totalProducts, setTotalProducts] = useState(0);
+
     useEffect(() => {
         const fetchCart = async () => {
+            console.log("Fetching cart...");
             try {
                 const cartResponse = await service.getCart();
-                console.log(cartResponse);
-
+                console.log("Cart fetched:", cartResponse);
+    
+                if (cartResponse.items.length === 0) {
+                    console.log("El carrito está vacío.");
+                }
+    
                 const updatedItems = await Promise.all(cartResponse.items.map(async (item) => {
                     const productResponse = await service.getProductByID(item.product.id);
                     return {
@@ -22,36 +28,90 @@ const CartWithProducts = () => {
                         product: {
                             ...item.product,
                             stock: productResponse.stock,
-                            quantity: item.amount || 1
-                        }
+                            quantity: item.amount || 1,
+                        },
                     };
                 }));
-
+    
                 setCart({ ...cartResponse, items: updatedItems });
             } catch (err) {
+                console.error("Error fetching cart:", err.message);
                 setError(err.message);
             }
         };
         fetchCart();
     }, []);
 
+    const handleDelete = async (productId) => {
+        try {
+            console.log(`Intentando eliminar el producto con ID: ${productId}`);
+            const updatedCartResponse = await service.deleteProductFromCart(productId);
+            console.log('Respuesta del servidor:', updatedCartResponse);
+    
+            if (updatedCartResponse && updatedCartResponse.items) {
+                setCart(updatedCartResponse);
+                console.log("Carrito actualizado:", updatedCartResponse);
+
+                console.log("Estado del carrito después de la eliminación:", updatedCartResponse);
+            } else {
+                console.error("La respuesta del servidor no tiene la estructura esperada.");
+            }
+        } catch (error) {
+            console.error("Error al eliminar el producto:", error);
+        }
+    };
+    
     useEffect(() => {
-        const total = cart.items.reduce((acc, item) => acc + (parseFloat(item.product.price) * item.product.quantity), 0);
+        console.log("Calculando total con items:", cart.items);
+        const total = cart.items.reduce((acc, item) => {
+            const price = parseFloat(item.product.price) || 0;
+            const quantity = parseFloat(item.product.quantity) || 0;
+    
+            console.log(`Producto: ${item.product.title}, Precio: ${price}, Cantidad: ${quantity}`);
+            return acc + (price * quantity);
+        }, 0);
+        
+        console.log(`Total calculado: ${total}`);
         setTotalProducts(total);
     }, [cart.items]);
+
+    const totalShipping = cart.items.length > 0 
+        ? cart.items.reduce((acc, item) => acc + parseFloat(item.product.shipping), 0) 
+        : 0;
+
+        const updateAmount = (index, newAmount) => {
+            console.log(`Updating amount for index ${index} to ${newAmount}`);
+
+            if (newAmount < 1) return; 
+        
+            setCart((prevCart) => {
+                const updatedItems = [...prevCart.items];
+        
+                if (updatedItems[index].product.quantity !== newAmount) {
+                    updatedItems[index].product.quantity = newAmount;
+                    console.log("Cart before update:", prevCart);
+                    console.log("Updated items:", updatedItems);
+        
+                    return {
+                        ...prevCart,
+                        items: updatedItems,
+                    };
+                }
+        
+                return prevCart;
+            });
+        };
+
+    console.log("Current cart state:", cart);
+    const quantityProducts = cart.items.reduce((acc, item) => acc + item.product.quantity, 0);
+
+    if (error) {
+        return <div>Error: {error}</div>;
+    }
 
     if (cart.items.length === 0) {
         return <CartEmptyPage />;
     }
-
-    const quantityProducts = cart.items.length;
-    const totalShipping = cart.items.reduce((acc, item) => acc + parseFloat(item.product.shipping), 0);
-
-    const updateAmount = (index, newAmount) => {
-        const updatedItems = [...cart.items];
-        updatedItems[index].product.quantity = newAmount;
-        setCart({ ...cart, items: updatedItems });
-    };
 
     return (
         <div className="CartWithProducts">
@@ -66,8 +126,9 @@ const CartWithProducts = () => {
                             price={item.product.shipping}
                             image={item.product.images[0]}
                             stock={item.product.stock}
-                            quantity={item.amount} // Aquí pasamos la cantidad inicial
+                            quantity={item.product.quantity}
                             onAmountChange={(newAmount) => updateAmount(index, newAmount)}
+                            onDelete={() => handleDelete(item.product.id)}
                         />
                         {index < cart.items.length - 1 && <hr className="cart-divider" />}
                     </div>
@@ -75,7 +136,7 @@ const CartWithProducts = () => {
             </div>
             <CartPurchaseSummary
                 quantityProducts={quantityProducts}
-                quantityShipping={quantityProducts}
+                quantityShipping={cart.items.length}
                 priceProduct={totalProducts}
                 priceShipping={totalShipping}
             />

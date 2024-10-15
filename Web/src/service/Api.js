@@ -163,7 +163,23 @@ const register = async (name, email, password, image) => {
     const product = await response.json();
     return product;
 }
-  
+
+const deleteProductFromCart = async (productId) => {
+  const token = localStorage.getItem('token');
+
+  try {
+      const response = await axios.delete(`${baseUrl}/cart/${productId}`, {
+          headers: {
+              'Authorization': token, // Asegúrate de que el token tenga el prefijo "Bearer" si es necesario
+          },
+      });
+      return response.data; // Debería devolver el carrito actualizado
+  } catch (error) {
+      console.error("Error al eliminar el producto:", error.response?.data?.message || error.message);
+      throw error;
+  }
+};
+
 export default {
     login,
     register,
@@ -176,5 +192,6 @@ export default {
     getCart,
     // editProduct
     createNewProduct,
-    getProductByID
+    getProductByID,
+    deleteProductFromCart
 };
