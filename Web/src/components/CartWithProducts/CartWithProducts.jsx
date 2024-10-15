@@ -17,7 +17,6 @@ const CartWithProducts = () => {
                 const cartResponse = await service.getCart();
                 console.log("Cart fetched:", cartResponse);
     
-                // Revisa si cartResponse.items tiene datos
                 if (cartResponse.items.length === 0) {
                     console.log("El carrito está vacío.");
                 }
@@ -52,7 +51,7 @@ const CartWithProducts = () => {
             if (updatedCartResponse && updatedCartResponse.items) {
                 setCart(updatedCartResponse);
                 console.log("Carrito actualizado:", updatedCartResponse);
-                // Log del carrito después de actualizar
+
                 console.log("Estado del carrito después de la eliminación:", updatedCartResponse);
             } else {
                 console.error("La respuesta del servidor no tiene la estructura esperada.");
@@ -88,7 +87,6 @@ const CartWithProducts = () => {
             setCart((prevCart) => {
                 const updatedItems = [...prevCart.items];
         
-                // Solo actualiza si la nueva cantidad es diferente
                 if (updatedItems[index].product.quantity !== newAmount) {
                     updatedItems[index].product.quantity = newAmount;
                     console.log("Cart before update:", prevCart);
