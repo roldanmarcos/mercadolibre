@@ -163,6 +163,20 @@ const register = async (name, email, password, image) => {
     const product = await response.json();
     return product;
 }
+
+const purchaseCart = async () => { 
+  try { 
+    const response = await axios.post( `${baseUrl}/purchase`, {
+        headers: { Authorization: localStorage.getItem('token') }, 
+      });
+      return response.data; 
+  } catch (error) {
+    console.error("Error al realizar la compra: ", error.response?.data?.message || error.message);
+    throw error;
+
+  }
+
+}
   
 export default {
     login,
