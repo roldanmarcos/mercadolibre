@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import BasicButton from '../Button/BasicButton';
 import ChevronRightIcon from '../../assets/icons/chevronRightIcon.svg';
 import ProductHorizontal from '../Product/ProductHorizontal'
+import ProductCharacteristics from '../Product/ProductCharacteristics'
+import ProductDescription from '../Product/ProductDescription'
+import RelatedProducts from '../Product/RelatedProducts'
 // import service from '../../service/Api';
 // import categoryNames from '../../pages/CategoriesPages/CategoryProductsPage'
 import './ProductById.css';
@@ -37,6 +40,9 @@ const ProductById = () => {
                 </Link>
             </div>
             <ProductHorizontal />
+            <ProductCharacteristics />
+            <ProductDescription />
+            <RelatedProducts />
         </div>
     );
 };
