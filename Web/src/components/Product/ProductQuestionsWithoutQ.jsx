@@ -12,6 +12,12 @@ const ProductQuestionsWithoutQ = () => {
                     <Imput />
                     <Button text="Preguntar"></Button>
                 </div>
+                <div className='qs'>
+                    <p className='lq'>Ultimas preguntas</p>
+                    <div className='qs-box'>
+                        <p className='nq'>Este producto no tiene preguntas</p>
+                    </div>
+                </div>
             </div>
         </div>
     );

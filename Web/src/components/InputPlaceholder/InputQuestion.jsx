@@ -6,7 +6,7 @@ const InputQuestion = ({type = 'text', value, onChange}) => {
             type={type}
             value={value}
             onChange={onChange}
-            placeholder="Haz tu pregunta aquí..."  />
+            placeholder="Haz tu pregunta aquí..." />
         
     );
 };

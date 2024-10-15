@@ -6,6 +6,7 @@
     border-radius: 8px;
     background-color: #FFFFFF;
     margin: 0;
+    display: table-column;
 }
 
 .ProductQuestionsWithoutQ h {
@@ -26,8 +27,38 @@
     margin-bottom: 10px;
 }
 
-.ProductQuestionsWithoutQ .your-q {
+.ProductQuestionsWithoutQ .q-box .your-q {
     width: 936px;
     height: 148px;
     gap: 10px;
+}
+
+.ProductQuestionsWithoutQ .q-box button {
+    margin-top: 10px;
+    /* margin-right: 16px; */
+    margin-left: 856px;
+}
+
+.ProductQuestionsWithoutQ .q-box .qs .lq {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19.36px;
+    text-align: left;
+    color: #000000E5;
+}
+
+.ProductQuestionsWithoutQ .q-box .qs .qs-box {
+    width: 936px;
+    height: 67px;
+    padding: 24px 16px 24px 16px;
+    gap: 12px;
+}
+
+.ProductQuestionsWithoutQ .q-box .qs .qs-box .nq {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19.36px;
+    text-align: center;
+    color: #666666;
 }

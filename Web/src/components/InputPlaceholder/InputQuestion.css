@@ -8,8 +8,18 @@
     margin-left: 16px;
     margin-top: 16px;
     border: none;
+    line-height: 1.5; 
+    resize: none;         
+    /* font-size: 16px;        */
+    /* box-sizing: border-box; */
+    overflow: auto;       
 }
-    
+
+.InputQuestion::placeholder {
+    text-align: left;
+    vertical-align: top;
+}
+
 .InputQuestion:focus {
     outline: none;
 }

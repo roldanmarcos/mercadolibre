@@ -82,6 +82,9 @@ const HomePage = () => {
             <Link to="/product">
                 <Button text="productWithoutQuestion" />
             </Link>
+            <Link to="/product2">
+                <Button text="productWithQuestion" />
+            </Link>
         </PageTemplate>
     );
 };
