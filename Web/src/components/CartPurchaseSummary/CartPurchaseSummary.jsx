@@ -2,6 +2,9 @@ import Button from '../Button/Button';
 import './CartPurchaseSummary.css';
 
 const CartPurchaseSummary = ({quantityProducts, quantityShipping, priceProduct, priceShipping}) => {
+
+
+    
     return (
         <div className="CartPurchaseSummary">
             <p className="cartPurchaseSummaryTitle">Resumen de compra</p>

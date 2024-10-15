@@ -164,9 +164,14 @@ const register = async (name, email, password, image) => {
     return product;
 }
 
-const purchaseCart = async () => { 
+const purchaseCart = async (cardNumber, expirationDate, cvv, name) => { 
   try { 
     const response = await axios.post( `${baseUrl}/purchase`, {
+      cardNumber: cardNumber,
+      expirationDate: expirationDate,
+      cvv: cvv,
+      name: name,
+    }, {
         headers: { Authorization: localStorage.getItem('token') }, 
       });
       return response.data; 
@@ -190,5 +195,6 @@ export default {
     getCart,
     // editProduct
     createNewProduct,
-    getProductByID
+    getProductByID,
+    purchaseCart
 };
