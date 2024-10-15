@@ -127,7 +127,7 @@ const register = async (name, email, password, image) => {
         description: description,
         price: price,
         stock: stock,
-        sipping: shipping,
+        shipping: shipping,
         categories: categories,
         images: imagenes,
         characteristics: caracteristicas
