@@ -1,7 +1,11 @@
 import Button from '../Button/Button';
 import './CartPurchaseSummary.css';
+import { Link } from 'react-router-dom';
 
 const CartPurchaseSummary = ({quantityProducts, quantityShipping, priceProduct, priceShipping}) => {
+
+
+    
     return (
         <div className="CartPurchaseSummary">
             <p className="cartPurchaseSummaryTitle">Resumen de compra</p>
@@ -22,7 +26,18 @@ const CartPurchaseSummary = ({quantityProducts, quantityShipping, priceProduct, 
             </div>
 
             <div className="buttonShop">
-                <Button text="Comprar" />
+                {/* Pasar datos con state */}
+                <Link
+                    to={{
+                        pathname: "/purchase",
+                    }}
+                    state={{ quantityProducts: quantityProducts,
+                            quantityShipping: quantityShipping,
+                            priceProduct: priceProduct,
+                            priceShipping: priceShipping }}
+                >
+                <Button text="Comprar"/>
+                </Link>
             </div>
         </div>
     );

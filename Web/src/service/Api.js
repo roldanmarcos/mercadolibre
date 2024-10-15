@@ -180,6 +180,25 @@ const deleteProductFromCart = async (productId) => {
   }
 };
 
+const purchaseCart = async (cardNumber, expirationDate, cvv, name) => { 
+  try { 
+    const response = await axios.post( `${baseUrl}/purchase`, {
+      cardNumber: cardNumber,
+      expirationDate: expirationDate,
+      cvv: cvv,
+      name: name,
+    }, {
+        headers: { Authorization: localStorage.getItem('token') }, 
+      });
+      return response.data; 
+  } catch (error) {
+    console.error("Error al realizar la compra: ", error.response?.data?.message || error.message);
+    throw error;
+
+  }
+
+}
+  
 export default {
     login,
     register,
@@ -193,5 +212,6 @@ export default {
     // editProduct
     createNewProduct,
     getProductByID,
-    deleteProductFromCart
+    deleteProductFromCart,
+    purchaseCart
 };

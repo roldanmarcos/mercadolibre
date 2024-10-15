@@ -1,13 +1,13 @@
-import './InputQuestion.css' 
+import './InputQuestion.css';
 
-const InputQuestion = ({type = 'text', value, onChange}) => {
+const InputQuestion = ({ value, onChange }) => {
     return (
-        <input className="InputQuestion"
-            type={type}
+        <textarea
+            className="InputQuestion"
             value={value}
             onChange={onChange}
-            placeholder="Haz tu pregunta aquí..." />
-        
+            placeholder="Placeholder..."
+        />
     );
 };
 
