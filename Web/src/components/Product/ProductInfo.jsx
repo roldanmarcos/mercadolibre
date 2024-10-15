@@ -16,8 +16,8 @@ const ProductInfo = () => {
                 </div>
                 <p className="shipping">Envio: $ 65,16</p>
                 <div className="product-stock">
-                    <p1>Stock disponible</p1>
-                    <p2>+4 disponibles</p2>
+                    <p className="s-disp">Stock disponible</p>
+                    <p className="cant-disp">+4 disponibles</p>
                 </div>
                 <div className="product-quantity">
                     <p>Cantidad:</p>

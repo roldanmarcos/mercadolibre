@@ -1,15 +1,14 @@
 .ProductById {
     width: 1000px;
-    height: 2286px;
+    /* height: 2286px; */
     max-width: 1400px;
     gap: 16px;
-    /* padding: 10px 0px; */
     display: flex;
     flex-direction: column;
     align-items: flex-start; 
 }
 
-.ProductById .categorie{
+.ProductById .categorie {
     width: 1000px;
     height: 26px;
     padding: 4px 0px;
