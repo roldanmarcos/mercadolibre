@@ -15,7 +15,7 @@ const NewProductForm = () => {
     const [price, setPrice] = useState(0.0)
     const [stock, setStock] = useState(0)
     const [shipping, setShipping] = useState({price:''})
-    const [categorie, setCategorie] = useState({id:'',name:''})
+    const [categorie, setCategorie] = useState('')
     const [images, setImages] = useState([])
     const [characteristics, setCharacteristics] = useState([])
     const [error, setError] = useState('')
@@ -38,7 +38,6 @@ const NewProductForm = () => {
     
     const handleImages = async () => {
         setImages([...images, img]);
-        console.log(img)
         setImg('');  
     }
 
@@ -46,18 +45,14 @@ const NewProductForm = () => {
         setImages(images.filter((_, i) => i !== index))
     }
 
-    const handleCreateProduct = async () => {
-        if (!title || !description || price <= 0 || !stock || !categorie.id) {
-            setError('Por favor completa todos los campos requeridos.');
-            return;
-        }
+    const handleCreateProduct  = async () => {
+
         try {
-            console.log(title,description,price)
-            const {product, token} = service.createNewProduct(title,description,price,stock,shipping,categorie,images,characteristics)
-            console.log(product)
+            const product = await service.createNewProduct(title,description,price,stock,shipping, categorie,images,characteristics)
+            console.log("Producto creado:", product);
         } catch (err) {
-            console.error('Error en el login:', err.message);
-            setError('Credenciales inválidas, intenta nuevamente.');
+            console.error('Error al crear el producto:', err.message);
+            setError('intenta nuevamente.');
         }
     }
     return (
@@ -85,9 +80,9 @@ const NewProductForm = () => {
                     value={shipping.price}
                     onChange={(e) => setShipping({...shipping, price: e.target.value})}/>
                 <InputSelectWithName 
-                    name="Categories" 
+                    name="Categorie" 
                     value={categorie}
-                    onChange={(e) => setCategorie(e.target.value)}/>
+                    onChange={(id) => setCategorie(id)}/>
             </div>
             <div className="horizontal-line"></div>
             <div className="centre">
