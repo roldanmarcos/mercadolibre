@@ -3,6 +3,7 @@ import CartPurchaseSummaryWithoutButtonShop from '../CartPurchaseSummaryWithoutB
 import PaymentMethod from '../PaymentMethod/PaymentMethod';
 import purchaseService from "../../service/Api"
 import './Purchase.css';
+import { useLocation } from 'react-router-dom'; 
 
 const Purchase = () => {
     const location = useLocation();
