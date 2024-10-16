@@ -1,6 +1,8 @@
 import axios from 'axios';
 
+
 const baseUrl = 'http://localhost:7070';
+
 
 
 const login = async (email, password) => {
@@ -130,12 +132,13 @@ const register = async (name, email, password, image) => {
     }
 };
   const createNewProduct = async (product) => {
+    console.log(product)
     try {
-      console.log(shipping)
-      const response = await axios.post(`${baseUrl}/products`, {product},
+      const response = await axios.post(`${baseUrl}/products`, product,
       {
         headers: {'Authorization': localStorage.getItem('token')}
       })
+      navigate('/')
       return {product: response.data}
     } catch (error) {
       console.error(error.response);
