@@ -14,7 +14,6 @@ const ProductById = () => {
     const [categoryId, setCategoryId] = useState('');
     const [categoryName, setCategoryName] = useState('');
     const [error, setError] = useState(null);
-    // const [productName, setProductName] = use
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -30,6 +29,13 @@ const ProductById = () => {
         fetchProducts();
     }, []);
 
+    const capitalize = (text) => {
+        return text
+        .split('-')
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    };
+
     return (
         <div className="ProductById">
             <div className="category">
@@ -38,12 +44,8 @@ const ProductById = () => {
                 </Link>
                 <img src={ChevronRightIcon} alt="to" />
                 <Link to={`/category/${categoryId}`}>
-                    <BasicButton text={categoryName} />
+                    <BasicButton text={capitalize(categoryName)} />
                 </Link>
-                {/* <Link to={`/product/${id}`}> */}
-                {/* <Link to="/product">
-                    <BasicButton text="category_name" /> 
-                </Link> */}
             </div>
             <ProductHorizontal />
             <ProductCharacteristics />

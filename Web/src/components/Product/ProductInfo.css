@@ -108,12 +108,9 @@
     gap: 4px;
     display: flex;
     align-items: center;
-    /* justify-content: flex-end; */
     flex-direction: row;
     position: relative;
-    /* width: auto;
-    height: 20px;
-    border: none; */
+   
 }
 
 .ProductInfo .info .product-quantity p {
@@ -122,31 +119,6 @@
     color: #000000;
     line-height: 18px;
     margin: 0;
-}
-
-.ProductInfo .info .product-quantity span {
-    font-size: 14px;
-    font-weight: 500;
-    color: #000000;
-    line-height: 18px;
-    text-align: left;
-} 
-
-.ProductInfo .info .product-quantity .dropdown-button {
-    width: auto;
-    height: 18px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    /* display: flex;
-    align-items: center;
-    justify-content: center; */
-}
-
-.ProductInfo .info .product-quantity .dropdown-button img {
-    width: 12px;
-    height: 7.41px;
-    margin: 8px -46px 8px 0px;
 }
 
 .ProductInfo .buttons button {

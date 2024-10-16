@@ -1,35 +1,102 @@
 import './ProductInfo.css'
 import Button from '../Button/Button';
-import ChevronDownIcon from '../../assets/icons/chevronDownIcon.svg';
 import FavButton from '../Button/FavButton';
+import service from '../../service/Api';
+import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import InputSelectUnits from '../InputSelect/InputSelectUnits';
 
 const ProductInfo = () => {
+    const {id} = useParams();
+    const [productName, setProductName]         = useState('');
+    const [productOwner, setProductOwner]       = useState('');
+    const [productPrice, setProductPrice]       = useState('');
+    const [productShipping, setProductShipping] = useState('');
+    const [productStock, setProductStock]       = useState('');
+    const [productQuantity, setProductQuantity] = useState('');
+    
+    const [userId, setUserId] = useState('');
+    const [error, setError] = useState(null);
+
+    const [productId, setProductId]             = useState('');
+    const [amount, setAmount]     = useState('');
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const productData = await service.getProductByID(id);
+                setProductName(productData.title);
+                setProductOwner(productData.owner);
+                setProductPrice(productData.price);
+                setProductShipping(productData.shipping.price);
+                setProductStock(productData.stock);
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+
+        const fetchUser = async () => {
+            try {
+                const user = await service.getUser(); 
+                setUserId(user.id); 
+            } catch (err) {
+                return ;
+            }
+        };
+
+        const fetchCart = async () => {
+            try {
+                const cartBody = await service.getCart();
+                setProductId(cartBody.productId);
+                setAmount(cartBody.amount);
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+        fetchProducts();
+        fetchUser();
+        fetchCart();
+
+    }, []);
+    const handleAdd  = async () => {
+        try {
+            await service.addProductToCart();
+            navigate('/cart')
+        } catch (error) {
+            toast.error('No se pudo añadir al carrito' + (error.message || "Error desconocido"));
+        }
+    };
+    
+
+    const priceDivided = productPrice ? (productPrice / 12).toFixed(2) : '0.00';
+
+
+
     return (
         <div className="ProductInfo">
             <div className="info">
                 <FavButton />
-                <p className="title">Green and Black Glasses</p>
-                <p className="owner">Por Emily Johnson</p>
+                <p className="title">{productName}</p>
+                <p className="owner">Por {productOwner.name}</p>
                 <div className="payment-info">
-                    <p className="price">$ 65,16</p>
-                    <p className="installments">En 12 cuotas de $5,43</p>
+                    <p className="price">$ {productPrice ? productPrice.toFixed(2) : '0.00'}</p>
+                    <p className="installments">En 12 cuotas de $ {priceDivided}</p>
                 </div>
-                <p className="shipping">Envio: $ 65,16</p>
+                <p className="shipping"> Envío: ${productShipping ? productShipping.toFixed(2) : '0.00'} </p>
                 <div className="product-stock">
                     <p className="s-disp">Stock disponible</p>
-                    <p className="cant-disp">+4 disponibles</p>
+                    <p className="cant-disp">+{productStock} disponibles</p>
                 </div>
                 <div className="product-quantity">
                     <p>Cantidad:</p>
-                    <span>1 unidad</span>
-                    <button className="dropdown-button">
-                        <img src={ChevronDownIcon} alt="Seleccionar" /> 
-                    </button>
+                    <InputSelectUnits quantity={productStock} onChange={(productStock) => setProductQuantity(productStock)} />
                 </div>
             </div>
             <div className="buttons">
-                <Button text="Agregar al carrito"/>
-                <Button text="Editar"/>
+                <Button text="Agregar al carrito" onClick={handleAdd}/>
+                { userId == productOwner.id ? (<Button text="Editar" />) : null }
             </div>
         </div>
     );
