@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Button from '../Button/Button';
 
 const CartPurchaseSummary = ({ quantityProducts, quantityShipping, priceProduct, priceShipping }) => {
-    // Si el valor es undefined, se asignará 0 como valor por defecto
     const validPriceProduct = priceProduct ?? 0;
     const validPriceShipping = priceShipping ?? 0;
 

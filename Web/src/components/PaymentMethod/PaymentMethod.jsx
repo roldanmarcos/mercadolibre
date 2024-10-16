@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Button from '../Button/Button';
 import InputWithName from '../InputWithName/InputWithName';
 import './PaymentMethod.css';
+import service from '../../service/Api'
 
 const PaymentMethod = () => { 
 
@@ -9,6 +10,17 @@ const PaymentMethod = () => {
     const [expirationDate, setDate]     = useState('');
     const [cvv, setCvv]                 = useState ('');
     const [name, setName]               = useState('');
+    const [error, setError]             = useState(null);  
+
+    const handleOnClick = async () => {
+        try {
+            await service.purchaseCart(cardNumber, expirationDate, cvv, name);
+            alert('Compra realizada con éxito');
+        } catch (error) {
+            setError(error.message || "Error al realizar la compra");
+            console.error("Error en la compra: ", error);
+        }
+    };
 
     return (
         <div className="paymentMethod">
@@ -31,7 +43,7 @@ const PaymentMethod = () => {
                 />
              </div>   
             <div className="buttonShop">
-                <Button text="Comprar" /> 
+                <Button text="Comprar" onClick={handleOnClick} /> 
             </div>
         </div>
     );
