@@ -1,28 +1,29 @@
-import Button from '../Button/Button';
 import './CartPurchaseSummary.css';
 import { Link } from 'react-router-dom';
+import Button from '../Button/Button';
 
-const CartPurchaseSummary = ({quantityProducts, quantityShipping, priceProduct, priceShipping}) => {
+const CartPurchaseSummary = ({ quantityProducts, quantityShipping, priceProduct, priceShipping }) => {
+    // Si el valor es undefined, se asignará 0 como valor por defecto
+    const validPriceProduct = priceProduct ?? 0;
+    const validPriceShipping = priceShipping ?? 0;
 
-
-    
     return (
         <div className="CartPurchaseSummary">
             <p className="cartPurchaseSummaryTitle">Resumen de compra</p>
             
             <div className="summaryRow">
                 <p className="productosTitle">Productos ({quantityProducts})</p>
-                <p className="price"> $ {priceProduct.toFixed(2)}</p>
+                <p className="price"> $ {validPriceProduct.toFixed(2)}</p>
             </div>
             
             <div className="summaryRow">
                 <p className="enviosTitle">Envíos ({quantityShipping}) </p>
-                <p className="price"> $ {priceShipping.toFixed(2)} </p>
+                <p className="price"> $ {validPriceShipping.toFixed(2)} </p>
             </div>
             
             <div className="totalRow">
                 <p className="totalTitle">Total</p>
-                <p className="totalPrice"> $ {(priceProduct + priceShipping).toFixed(2)} </p> 
+                <p className="totalPrice"> $ {(validPriceProduct + validPriceShipping).toFixed(2)} </p> 
             </div>
 
             <div className="buttonShop">
@@ -30,12 +31,14 @@ const CartPurchaseSummary = ({quantityProducts, quantityShipping, priceProduct, 
                     to={{
                         pathname: "/purchase",
                     }}
-                    state={{ quantityProducts: quantityProducts,
-                            quantityShipping: quantityShipping,
-                            priceProduct: priceProduct,
-                            priceShipping: priceShipping }}
+                    state={{ 
+                        quantityProducts: quantityProducts,
+                        quantityShipping: quantityShipping,
+                        priceProduct: validPriceProduct,
+                        priceShipping: validPriceShipping 
+                    }}
                 >
-                <Button text="Comprar"/>
+                    <Button text="Comprar" />
                 </Link>
             </div>
         </div>
