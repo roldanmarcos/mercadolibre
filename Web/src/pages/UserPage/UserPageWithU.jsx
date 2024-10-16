@@ -10,7 +10,6 @@ import { useState , useEffect} from 'react';
 import service from '../../service/Api'
 
 const UserPageWithU = ({setLoggedIn}) => {
-    const [products, setProducts] = useState([]);
     const [userName, setUserName] = useState('')
 
     useEffect(() => {
@@ -18,7 +17,6 @@ const UserPageWithU = ({setLoggedIn}) => {
             try {
                 const user = await service.getUser();
                 setUserName(user.name);
-                setProducts(user.products);
             } catch (err) {
                 setError(err.message);
             }
