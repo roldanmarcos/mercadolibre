@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import service from "../../service/Api";
 import Product from "../../components/Product/Product";
-import PageTemplate from "../TemplatePages/PageTemplate";
 import Avatar from "../../components/Avatar/Avatar";
 import fraganceIcon from "../../assets/icons/fraganceIcon.svg";
 import beautyIcon from "../../assets/icons/beautyIcon.svg";
@@ -111,7 +110,7 @@ const CategoryProductsPage = () => {
     const categoryName = categoryNames[id];
 
     return (
-        <PageTemplate>
+        <>
             <div className="avatar-category">
                 <Avatar image={categoryIcon} name={categoryName} />
             </div>
@@ -137,7 +136,7 @@ const CategoryProductsPage = () => {
                     setCurrentPage={setCurrentPage} 
                 />
             )}
-        </PageTemplate>
+        </>
     );
 };
 

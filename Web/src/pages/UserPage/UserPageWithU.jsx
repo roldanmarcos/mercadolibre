@@ -1,10 +1,7 @@
-import LoggedInPageTemplate from '../TemplatePages/LoggedInPageTemplate'
 import React from "react";
 import './UserPageWithU.css'
 import Avatar from '../../components/Avatar/Avatar'
 import image from '../../assets/images/avatarImage.svg'
-import Product from '../../components/Product/Product'
-import Pagination from '../../components/Pagination/Pagination'
 import BasicButton from '../../components/Button/BasicButton';
 import Button from '../../components/Button/Button';
 import UserNav from '../../components/UserNav/UserNav';
@@ -32,7 +29,7 @@ const UserPageWithU = () => {
 
 
     return (
-        <LoggedInPageTemplate>
+        <>
             <div className="avatar-container">
                 <Avatar name={userName || 'Usuario'} image={image} />
                 <div className="button-group">
@@ -47,7 +44,7 @@ const UserPageWithU = () => {
             <div className="menu">
                 <UserNav />
             </div>
-        </LoggedInPageTemplate>
+        </>
     );
 };
 
