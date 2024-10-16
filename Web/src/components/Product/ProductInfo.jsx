@@ -19,6 +19,9 @@ const ProductInfo = () => {
     const [userId, setUserId] = useState('');
     const [error, setError] = useState(null);
 
+    const [productId, setProductId]             = useState('');
+    const [amount, setAmount]     = useState('');
+
     useEffect(() => {
         const fetchProducts = async () => {
             try {
@@ -33,6 +36,7 @@ const ProductInfo = () => {
             }
         };
 
+
         const fetchUser = async () => {
             try {
                 const user = await service.getUser(); 
@@ -42,10 +46,31 @@ const ProductInfo = () => {
             }
         };
 
+        const fetchCart = async () => {
+            try {
+                const cartBody = await service.getCart();
+                setProductId(cartBody.productId)
+                setAmount(cartBody.amount)
+            } catch (err) {
+                setError(err.message);
+            }
+
+        }
+
         fetchProducts();
         fetchUser();
+        fetchCart();
 
     }, []);
+    const handleAdd  = async () => {
+        try {
+            await service.addProductToCart();
+            navigate('/cart')
+        } catch (error) {
+            toast.error('No se pudo añadir al carrito' + (error.message || "Error desconocido"));
+        }
+    };
+    
 
     const priceDivided = productPrice ? (productPrice / 12).toFixed(2) : '0.00';
 
@@ -72,7 +97,7 @@ const ProductInfo = () => {
                 </div>
             </div>
             <div className="buttons">
-                <Button text="Agregar al carrito"/>
+                <Button text="Agregar al carrito" onClick={handleAdd}/>
                 { userId == productOwner.id ? (<Button text="Editar" />) : null }
             </div>
         </div>

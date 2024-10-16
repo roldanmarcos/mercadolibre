@@ -190,6 +190,25 @@ const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
 
   }
 }
+
+const addProductToCart = async (productId, amount) => {
+  try {
+    const response = await axios.put(`${baseUrl}/cart`, 
+      {
+        productId: productId,
+        amount: amount,
+      }, 
+      {
+        headers: { Authorization: localStorage.getItem('token') },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error al agregar al carrito", error.response?.data?.message || error.message);
+    throw error;
+  }
+};
+
   
 export default {
     login,
@@ -204,5 +223,6 @@ export default {
     createNewProduct,
     getProductByID,
     deleteProductFromCart,
-    purchaseCart
+    purchaseCart,
+    addProductToCart
 };
