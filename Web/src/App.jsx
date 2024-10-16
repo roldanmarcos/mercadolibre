@@ -40,8 +40,8 @@ const App = () => {
             <Route path="/category/:id" element={<CategoryProductsPage />} />
             <Route path="/search" element={<SearchPage />} />
           </Route>
-          <ToastContainer /> 
         </Routes>
+        <ToastContainer /> 
     </BrowserRouter>
   );
 }
