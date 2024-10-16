@@ -158,16 +158,15 @@ const register = async (name, email, password, image) => {
     }
   }
 
-  const getProductByID = async (id) => {
-    try {
+const getProductByID = async (id) => {
+  try {
     const response = await axios.get(`${baseUrl}/products/${id}`);
-    return response.data
-    } catch (error) {
-      console.error("Error al traer el producto")
-      throw error;
-    }
-    
-}
+    return response.data;
+  } catch (error) {
+    console.error("Error al traer el producto");
+    throw error;
+  };
+};
 
 const deleteProductFromCart = async (productId) => {
   const token = localStorage.getItem('token');
@@ -201,7 +200,6 @@ const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
     throw error;
 
   }
-
 }
   
 export default {
