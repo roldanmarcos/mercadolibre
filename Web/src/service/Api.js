@@ -190,6 +190,17 @@ const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
 
   }
 }
+
+const likeProduct = async (id) => {
+  try {
+    const response = await axios.put(`${baseUrl}/products/${id}/like`, {
+      headers: { Authorization: localStorage.getItem('token') }, 
+    });
+    return response.data;
+  } catch (error) {
+      throw error;
+  }
+}
   
 export default {
     login,
@@ -204,5 +215,6 @@ export default {
     createNewProduct,
     getProductByID,
     deleteProductFromCart,
-    purchaseCart
+    purchaseCart,
+    likeProduct
 };

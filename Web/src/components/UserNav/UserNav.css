@@ -9,6 +9,10 @@
     line-height: 18px;
 }
 
+.UserNav .button-group {
+    gap:0px;
+}
+
 .UserNav button.selected {
     color: #3483FA;
     border-bottom: 1px solid #3483FA;
