@@ -5,9 +5,10 @@ import SearchBar from '../SearchBar/SearchBar'; // Ajusta según tu estructura
 import BasicButton from '../Button/BasicButton'
 import logo from '../../assets/images/logo.svg';
 import cartIcon from '../../assets/icons/cart-icon.svg';
+import './Header.css';
 
-const Header = () => {
-    const [userName, setUserName] = useState(null); // Mantenemos el estado del usuario
+const Header = ({ isLoggedIn }) => {
+    const [userName, setUserName] = useState(''); // Mantenemos el estado del usuario
     const [error, setError] = useState(null); // Manejamos errores si es necesario
 
     const handleSearch = (query) => {
@@ -44,9 +45,9 @@ const Header = () => {
                 </Link>
                 <div className="vertical-line"></div>
 
-                {userName ? (
+                {isLoggedIn ? (
                     // Si el usuario está logueado, mostramos el nombre y el carrito
-                    <div>
+                    <div className="user-cart-container">
                         <Link to="/user">
                             <BasicButton text={userName} />
                         </Link>
@@ -60,14 +61,14 @@ const Header = () => {
                     </div>
                 ) : (
                     // Si no está logueado, mostramos los botones de "Crear cuenta" e "Ingresá"
-                    <>
+                    <div className ="">
                         <Link to="/register">
                             <BasicButton text="Creá tu cuenta" />
                         </Link>
                         <Link to="/login">
                             <BasicButton text="Ingresá" />
                         </Link>
-                    </>
+                    </div>
                 )}
             </div>
             {error && <p className="error">Error: {error}</p>}

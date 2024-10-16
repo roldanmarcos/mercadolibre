@@ -6,7 +6,7 @@ import loginService from '../../service/Api';
 import './LoginForm.css';
 import { Link } from 'react-router-dom';
 
-const LoginForm = () => {
+const LoginForm = ({setLoggedIn}) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -17,6 +17,7 @@ const LoginForm = () => {
 
         try {
             const user = await loginService.login(email, password);
+            setLoggedIn(true);
             console.log('Usuario logueado:', user);
         } catch (err) {
             console.error('Error en el login:', err.message);
