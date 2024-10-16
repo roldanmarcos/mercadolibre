@@ -7,7 +7,7 @@ import logo from '../../assets/images/logo.svg';
 import cartIcon from '../../assets/icons/cart-icon.svg';
 import './Header.css';
 
-const Header = ({ isLoggedIn }) => {
+const Header = ({ isLoggedIn, setLoggedIn }) => {
     const [userName, setUserName] = useState(''); // Mantenemos el estado del usuario
     const [error, setError] = useState(null); // Manejamos errores si es necesario
 
@@ -21,6 +21,7 @@ const Header = ({ isLoggedIn }) => {
                 // Intentamos obtener al usuario
                 const user = await service.getUser(); 
                 setUserName(user.name); // Si está logueado, guardamos el nombre del usuario
+                setLoggedIn(true)
                 console.log(user.name)
             } catch (err) {
                 // Si hay un error (como 401), simplemente dejamos el userName en null
