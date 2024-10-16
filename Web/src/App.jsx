@@ -14,34 +14,35 @@ import CategoryProductsPage from "./pages/CategoriesPages/CategoryProductsPage";
 import SearchPage from "./pages/SearchPages/SearchPage";
 import PageTemplate from "./pages/TemplatePages/PageTemplate";
 import CategoriesForm from "../src/components/CategoriesCatalog/CategoriesCatalog";
-import { useState, useEffect} from "react";
-
+import { useState, useEffect } from "react";
+import { ToastContainer } from 'react-toastify'; // Importar ToastContainer
 
 const App = () => {
-  const [isLoggedIn, setLoggedIn] = useState(false)
+  const [isLoggedIn, setLoggedIn] = useState(false);
 
-  useEffect(() => {}, [isLoggedIn])
+  useEffect(() => {}, [isLoggedIn]);
 
   return (
     <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<PageTemplate isLoggedIn={isLoggedIn}/>}>
-            <Route index element={<HomePage />} />
-            <Route path="/categories" element={<CategoriesForm />} />
-            <Route path="/login" element={<LoginForm setLoggedIn={setLoggedIn}/>} />
-            <Route path="/register" element={<RegisterForm />} />
-            <Route path="/users" element={<UserPageWithoutU />} />
-            <Route path="/user" element={<UserPageWithU setLoggedIn={setLoggedIn}/>} />
-            <Route path="/editProduct/:id" element={<EditForm />} />
-            <Route path="/newProduct" element={<NewProductForm />} />
-            <Route path="/cart" element={<CartWithProducts />} />
-            <Route path="/purchase" element={<Purchase />} />
-            <Route path="/product/:id" element={<ProductByIdWithoutQ/>} /> 
-            <Route path="/product2" element={<ProductByIdWithQ/>} />
-            <Route path="/category/:id" element={<CategoryProductsPage />} />
-            <Route path="/search" element={<SearchPage />} />
-          </Route>
-        </Routes>
+      <Routes>
+        <Route path="/" element={<PageTemplate isLoggedIn={isLoggedIn} />}>
+          <Route index element={<HomePage />} />
+          <Route path="/categories" element={<CategoriesForm />} />
+          <Route path="/login" element={<LoginForm setLoggedIn={setLoggedIn} />} />
+          <Route path="/register" element={<RegisterForm />} />
+          <Route path="/users" element={<UserPageWithoutU />} />
+          <Route path="/user" element={<UserPageWithU setLoggedIn={setLoggedIn} />} />
+          <Route path="/editProduct/:id" element={<EditForm />} />
+          <Route path="/newProduct" element={<NewProductForm />} />
+          <Route path="/cart" element={<CartWithProducts />} />
+          <Route path="/purchase" element={<Purchase />} />
+          <Route path="/product" element={<ProductByIdWithoutQ />} /> 
+          <Route path="/product2" element={<ProductByIdWithQ />} />
+          <Route path="/category/:id" element={<CategoryProductsPage />} />
+          <Route path="/search" element={<SearchPage />} />
+        </Route>
+      </Routes>
+      <ToastContainer /> {/* Agregar ToastContainer aquí */}
     </BrowserRouter>
   );
 }
