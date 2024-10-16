@@ -20,7 +20,7 @@ const ProductInfo = () => {
             try {
                 const productData = await service.getProductByID(id);
                 setProductName(productData.title);
-                setProductOwner(productData.owner.name);
+                setProductOwner(productData.owner);
                 setProductPrice(productData.price);
                 setProductShipping(productData.shipping);
             } catch (err) {
@@ -49,12 +49,12 @@ const ProductInfo = () => {
             <div className="info">
                 <FavButton />
                 <p className="title">{productName}</p>
-                <p className="owner">Por {productOwner}</p>
+                <p className="owner">Por {productOwner.name}</p>
                 <div className="payment-info">
                     <p className="price">$ {productPrice ? productPrice.toFixed(2) : '0.00'}</p>
                     <p className="installments">En 12 cuotas de $ {priceDivided}</p>
                 </div>
-                <p className="shipping">Envio: $ 65.40{/* {productShipping ? productShipping.toFixed(2) : '0.00'}*/}</p> 
+                <p className="shipping"> Envío: $ 00.0 </p>
                 <div className="product-stock">
                     <p className="s-disp">Stock disponible</p>
                     <p className="cant-disp">+4 disponibles</p>
