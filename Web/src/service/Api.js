@@ -89,17 +89,6 @@ const register = async (name, email, password, image) => {
     }
 };
 
-
-  const getCategoryByID = async (id) => {
-    try {
-      const response = await axios.get(`${baseUrl}/categories/${id}`);
-      return response.data;
-    } catch (error) {
-      console.error("Error al obtener la categoría: ", error.response?.data?.message || error.message);
-      throw error;
-    }
-  };
-
   const editProduct = async (product,id) => {
       try{
         const response = await axios.put(`${baseUrl}/products/${id}`,{product},
@@ -209,7 +198,6 @@ export default {
     getAllProducts,
     getCategories,
     getProductsByCategory,
-    getCategoryByID,
     search,
     getCart,
     editProduct,
