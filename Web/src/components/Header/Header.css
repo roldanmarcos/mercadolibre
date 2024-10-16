@@ -11,53 +11,27 @@
     margin-right: 40px; 
 }
 
-.vertical-line {
+.Header.vertical-line {
     width: 0.5px;
     height: 30px;
     background-color: #00000066; 
     margin: 0 10px;
 }
 
-.button-group {
+.Header.button-group {
     display: flex;
     align-items: center;
     margin-left: auto;
 }
 
-.LoggedInHeader {
-    display: flex;
-    align-items: center;
-    height: 64px;
-    background-color: #FFE600;
-    color: #000000;
-    padding: 0 20px;
-}
-
-.LoggedInHeader img {
-    margin-right: 40px; 
-}
-
-.LoggedInHeader .vertical-line {
-    width: 0.5px;
-    height: 30px;
-    background-color: #00000066; 
-    margin: 0 10px;
-}
-
-.LoggedInHeader .button-group {
-    display: flex;
-    align-items: center;
-    margin-left: auto;
-}
-
-.cart-button button {
+.Header .cart-button button {
     margin-left: 0;
     border: none;
     background: transparent;
     cursor: pointer;
 }
 
-.cart-button .cart-icon {
+.Header .cart-button .cart-icon {
     width: 15.01px;
     height: 15px;
     display: block;
