@@ -91,7 +91,7 @@ const register = async (name, email, password, image) => {
 
   const editProduct = async (product,id) => {
       try{
-        const response = await axios.put(`${baseUrl}/products/${id}`,{product},
+        const response = await axios.put(`${baseUrl}/products/${id}`,product,
         {
           headers: {'Authorization': localStorage.getItem('token')}
         })
