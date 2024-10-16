@@ -2,19 +2,59 @@ import './ProductInfo.css'
 import Button from '../Button/Button';
 import ChevronDownIcon from '../../assets/icons/chevronDownIcon.svg';
 import FavButton from '../Button/FavButton';
+import service from '../../service/Api';
+import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
 const ProductInfo = () => {
+    const {id} = useParams();
+    const [productName, setProductName] = useState('');
+    const [productOwner, setProductOwner] = useState('');
+    const [productPrice, setProductPrice] = useState('');
+    const [productShipping, setProductShipping] = useState('');
+    const [userId, setUserId] = useState('');
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const productData = await service.getProductByID(id);
+                setProductName(productData.title);
+                setProductOwner(productData.owner);
+                setProductPrice(productData.price);
+                setProductShipping(productData.shipping);
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+        const fetchUser = async () => {
+            try {
+                const user = await service.getUser(); 
+                setUserId(user.id); 
+            } catch (err) {
+                return ;
+            }
+        };
+
+        fetchProducts();
+        fetchUser();
+
+    }, []);
+
+    const priceDivided = productPrice ? (productPrice / 12).toFixed(2) : '0.00';
+
     return (
         <div className="ProductInfo">
             <div className="info">
                 <FavButton />
-                <p className="title">Green and Black Glasses</p>
-                <p className="owner">Por Emily Johnson</p>
+                <p className="title">{productName}</p>
+                <p className="owner">Por {productOwner.name}</p>
                 <div className="payment-info">
-                    <p className="price">$ 65,16</p>
-                    <p className="installments">En 12 cuotas de $5,43</p>
+                    <p className="price">$ {productPrice ? productPrice.toFixed(2) : '0.00'}</p>
+                    <p className="installments">En 12 cuotas de $ {priceDivided}</p>
                 </div>
-                <p className="shipping">Envio: $ 65,16</p>
+                <p className="shipping"> Envío: $ 00.0 </p>
                 <div className="product-stock">
                     <p className="s-disp">Stock disponible</p>
                     <p className="cant-disp">+4 disponibles</p>
@@ -29,7 +69,7 @@ const ProductInfo = () => {
             </div>
             <div className="buttons">
                 <Button text="Agregar al carrito"/>
-                <Button text="Editar"/>
+                { userId == productOwner.id ? (<Button text="Editar" />) : null }
             </div>
         </div>
     );

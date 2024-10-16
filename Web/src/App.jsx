@@ -36,8 +36,8 @@ const App = () => {
             <Route path="/newProduct" element={<NewProductForm />} />
             <Route path="/cart" element={<CartWithProducts />} />
             <Route path="/purchase" element={<Purchase />} />
-            <Route path="/product/:id" element={<ProductByIdWithoutQ/>} /> 
-            <Route path="/category/:id" element={<CategoryProductsPage />} />
+            <Route path="/product/:id" element={<ProductByIdWithoutQ isLoggedIn={isLoggedIn}/>} /> 
+            <Route path="/category/:id" element={<CategoryProductsPage/>} />
             <Route path="/search" element={<SearchPage />} />
           </Route>
         </Routes>

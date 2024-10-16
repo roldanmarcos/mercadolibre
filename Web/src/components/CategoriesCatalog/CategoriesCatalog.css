@@ -5,23 +5,22 @@
     gap: 16px;
 }
 
-.categoriesCatalog h2 {
+.categoriesCatalog .categoriesCatalog h2 {
     font-size: 36px;
     font-weight: 400;
     line-height: 40px;
     text-align: left;
     color: hsba(0, 0%, 0%, 1);
-
 }
 
-.categories {
+.categoriesCatalog .categories {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-gap: 16px;
     padding-top: 16px;
 }
 
-.categories a {
+.categoriesCatalog .categories a {
     text-decoration: none; 
     color: inherit;
-  }
+}
