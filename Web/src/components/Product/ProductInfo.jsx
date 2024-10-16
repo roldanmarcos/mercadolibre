@@ -1,6 +1,5 @@
 import './ProductInfo.css'
 import Button from '../Button/Button';
-import ChevronDownIcon from '../../assets/icons/chevronDownIcon.svg';
 import FavButton from '../Button/FavButton';
 import service from '../../service/Api';
 import { useParams } from 'react-router-dom';
@@ -49,13 +48,12 @@ const ProductInfo = () => {
         const fetchCart = async () => {
             try {
                 const cartBody = await service.getCart();
-                setProductId(cartBody.productId)
-                setAmount(cartBody.amount)
+                setProductId(cartBody.productId);
+                setAmount(cartBody.amount);
             } catch (err) {
                 setError(err.message);
             }
-
-        }
+        };
 
         fetchProducts();
         fetchUser();

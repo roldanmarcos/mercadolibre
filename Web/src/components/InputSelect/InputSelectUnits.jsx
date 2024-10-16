@@ -4,19 +4,18 @@ import { useState } from 'react';
 
 const InputSelectUnits = ({ quantity, onChange }) => {
     const [showOptions, setShowOptions] = useState(false);
-    const [selectedQuantity, setSelectedQuantity] = useState(quantity || 1); // Valor predeterminado
+    const [selectedQuantity, setSelectedQuantity] = useState(quantity || 1);
 
-    // Rango de cantidades disponibles
-    const quantities = Array.from({ length: 10 }, (_, i) => i + 1); // Del 1 al 10
+    const quantities = Array.from({ length: quantity }, (_, i) => i + 1);
 
     const handleOptionClick = (quantity) => {
         setSelectedQuantity(quantity);
-        onChange(quantity); // Notifica el cambio de cantidad
-        setShowOptions(false); // Oculta las opciones al seleccionar
+        onChange(quantity);
+        setShowOptions(false); 
     };
 
     const toggleDropdown = () => {
-        setShowOptions(!showOptions); // Alterna entre mostrar y ocultar las opciones
+        setShowOptions(!showOptions); 
     };
 
     return (
