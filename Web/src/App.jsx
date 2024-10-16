@@ -30,7 +30,7 @@ const App = () => {
             <Route path="/categories" element={<CategoriesForm />} />
             <Route path="/login" element={<LoginForm setLoggedIn={setLoggedIn}/>} />
             <Route path="/register" element={<RegisterForm />} />
-            <Route path="/users" element={<UserPageWithoutU />} />
+            <Route path="/user/:id" element={<UserPageWithoutU />} />
             <Route path="/user" element={<UserPageWithU setLoggedIn={setLoggedIn}/>} />
             <Route path="/editProduct/:id" element={<EditForm />} />
             <Route path="/newProduct" element={<NewProductForm />} />

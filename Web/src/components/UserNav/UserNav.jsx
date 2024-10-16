@@ -3,7 +3,6 @@ import './UserNav.css';
 import { useEffect, useState } from 'react';
 import service from '../../service/Api'
 import Product from '../Product/Product';
-import ProductDisplay from '../ProductDisplay';
 
 const UserNav = () => {
     // Usamos un solo estado para manejar los datos del usuario
@@ -61,7 +60,7 @@ const UserNav = () => {
         return (
             productList.length > 0 ? (
                 productList.map(product => (
-                    <ProductDisplay product={product}/>
+                    <Product product={product}/>
                 ))
             ) : (
                 <p>No hay productos disponibles.</p>
