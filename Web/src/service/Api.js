@@ -175,10 +175,10 @@ const deleteProductFromCart = async (productId) => {
   try {
       const response = await axios.delete(`${baseUrl}/cart/${productId}`, {
           headers: {
-              'Authorization': token, // Asegúrate de que el token tenga el prefijo "Bearer" si es necesario
+              'Authorization': token, 
           },
       });
-      return response.data; // Debería devolver el carrito actualizado
+      return response.data; 
   } catch (error) {
       console.error("Error al eliminar el producto:", error.response?.data?.message || error.message);
       throw error;
