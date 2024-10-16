@@ -44,7 +44,7 @@ const UserPageWithU = ({setLoggedIn}) => {
                     <Link to="/newProduct">
                         <BasicButton text="+ Agregar producto" />
                     </Link>
-                        <Button text="Logout" onClick={clean}/>
+                        <Button text="LogOut" onClick={clean}/>
                 </div>
             </div>
             <div className="menu">

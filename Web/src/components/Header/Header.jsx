@@ -21,6 +21,7 @@ const Header = ({ isLoggedIn }) => {
                 // Intentamos obtener al usuario
                 const user = await service.getUser(); 
                 setUserName(user.name); // Si está logueado, guardamos el nombre del usuario
+                console.log(user.name)
             } catch (err) {
                 // Si hay un error (como 401), simplemente dejamos el userName en null
                 if (err.response && err.response.status !== 401) {
@@ -31,7 +32,7 @@ const Header = ({ isLoggedIn }) => {
         };
 
         fetchUser();
-    }, []);
+    }, [isLoggedIn]);
 
     return (
         <header className="Header">
