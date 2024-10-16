@@ -5,6 +5,10 @@ import service from '../../service/Api';
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import InputSelectUnits from '../InputSelect/InputSelectUnits';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+
+
 
 const ProductInfo = () => {
     const {id} = useParams();
@@ -60,9 +64,12 @@ const ProductInfo = () => {
         fetchCart();
 
     }, []);
+
+    const navigate = useNavigate(); 
     const handleAdd  = async () => {
         try {
-            await service.addProductToCart();
+            await service.addProductToCart(id, amount);
+            toast.success('Producto añadido al carrito');
             navigate('/cart')
         } catch (error) {
             toast.error('No se pudo añadir al carrito' + (error.message || "Error desconocido"));
