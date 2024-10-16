@@ -15,13 +15,17 @@ const Header = () => {
     };
 
     useEffect(() => {
-        // Intentamos obtener al usuario al cargar el componente
         const fetchUser = async () => {
             try {
-                const user = await service.getUser(); // Lógica para verificar si hay un usuario logueado
-                setUserName(user.name); // Si el usuario está logueado, guardamos su nombre
+                // Intentamos obtener al usuario
+                const user = await service.getUser(); 
+                setUserName(user.name); // Si está logueado, guardamos el nombre del usuario
             } catch (err) {
-                setError(err.message); // Si no hay usuario o falla la llamada, capturamos el error
+                // Si hay un error (como 401), simplemente dejamos el userName en null
+                if (err.response && err.response.status !== 401) {
+                    // Mostramos el error solo si no es de autenticación
+                    setError(err.message);
+                }
             }
         };
 
@@ -42,7 +46,7 @@ const Header = () => {
 
                 {userName ? (
                     // Si el usuario está logueado, mostramos el nombre y el carrito
-                    <>
+                    <div>
                         <Link to="/user">
                             <BasicButton text={userName} />
                         </Link>
@@ -53,7 +57,7 @@ const Header = () => {
                                 </button>
                             </Link>
                         </div>
-                    </>
+                    </div>
                 ) : (
                     // Si no está logueado, mostramos los botones de "Crear cuenta" e "Ingresá"
                     <>
