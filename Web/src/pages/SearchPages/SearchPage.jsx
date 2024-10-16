@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import PageTemplate from '../TemplatePages/PageTemplate';
 import service from '../../service/Api';
 import Product from '../../components/Product/Product';
 import Pagination from '../../components/Pagination/Pagination';
@@ -59,7 +58,7 @@ const SearchPage = () => {
     );
 
     return (
-        <PageTemplate>
+        <>
             <div className="search-title">
                 <h2>Search: {searchQuery}</h2>
             </div>
@@ -85,7 +84,7 @@ const SearchPage = () => {
                     setCurrentPage={setCurrentPage} 
                 />
             )}
-        </PageTemplate>
+        </>
     );
 };
 

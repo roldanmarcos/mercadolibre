@@ -9,7 +9,7 @@ import Pagination from '../../components/Pagination/Pagination'
 
 const UserPageWithoutU = () => {
     return (
-        <PageTemplate>
+        <>
             <div className="avatar">
                 <Avatar name="[User name]" image={image}/>
             </div>
@@ -25,7 +25,7 @@ const UserPageWithoutU = () => {
                 <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
             </div>
             <Pagination totalPages="5"/>
-        </PageTemplate>
+        </>
     );
 };
 

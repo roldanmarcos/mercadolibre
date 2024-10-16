@@ -1,43 +1,41 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import HomePage from './pages/HomePage/HomePage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
+import LoginForm from '../components/LoginForm/LoginForm';
+import RegisterForm from '../components/RegisterForm/RegisterForm';
 import UserPageWithoutU from "./pages/UserPage/UserPageWithoutU";
 import UserPageWithU from "./pages/UserPage/UserPageWithU";
-import EditProductPage from "./pages/ProductPages/EditProductPage";
-import LoggedInPageTemplate from "./pages/TemplatePages/LoggedInPageTemplate";
-import NewProductPage from "./pages/ProductPages/NewProductPage";
-import CategoriesPage from "./pages/CategoriesPages/CategoriesPage"
-import CartWithProductsPage from "./pages/CartPages/CartWithProductsPage";
-import PurchasePage from "./pages/PurchasePage";
-import ProductByIdWithoutQPage from "./pages/ProductPages/ProductByIdWithoutQPage";
-import ProductByIdWithQPage from "./pages/ProductPages/ProductByIdWithQPage";
+import EditForm from '../../components/EditForm/EditForm';
+import NewProductForm from '../../components/NewProductForm/NewProductForm';
+import CartWithProducts from '../../components/CartWithProducts/CartWithProducts';
+import Purchase from '../components/Purchase/Purchase';
+import ProductByIdWithoutQ from "../../components/Product/ProductByIdWithoutQ"
+import ProductByIdWithQ from "../../components/Product/ProductByIdWithQ"
 import CategoryProductsPage from "./pages/CategoriesPages/CategoryProductsPage";
 import SearchPage from "./pages/SearchPages/SearchPage";
 import PageTemplate from "./pages/TemplatePages/PageTemplate";
 
 const App = () => {
   return (
-    <>
+    <PageTemplate >
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<HomePage/>} />
-          <Route path="/categories" element={<CategoriesPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/users" element={<UserPageWithoutU/>} />
-          <Route path="/user" element={<UserPageWithU/>} />
-          <Route path="/editProduct/:id" element={<EditProductPage/>} />  
-          <Route path="/newProduct" element={<NewProductPage/>} />              
-          <Route path="/cart" element={<CartWithProductsPage/>} />   
-          <Route path="/purchase" element={<PurchasePage/>} />  
-          <Route path="/product" element={<ProductByIdWithoutQPage/>} /> 
-          <Route path="/product2" element={<ProductByIdWithQPage/>} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/categories" element={<CategoriesForm />} />
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="/register" element={<RegisterForm />} />
+          <Route path="/users" element={<UserPageWithoutU />} />
+          <Route path="/user" element={<UserPageWithU />} />
+          <Route path="/editProduct/:id" element={<EditForm />} />  
+          <Route path="/newProduct" element={<NewProductForm />} />              
+          <Route path="/cart" element={<CartWithProducts />} />   
+          <Route path="/purchase" element={<Purchase />} />  
+          <Route path="/product" element={<ProductByIdWithoutQ/>} /> 
+          <Route path="/product2" element={<ProductByIdWithQ/>} />
           <Route path="/category/:id" element={<CategoryProductsPage />} />
           <Route path="/search" element={<SearchPage />} />
         </Routes>
       </BrowserRouter>
-    </>
+    </PageTemplate >
   );
 }
 

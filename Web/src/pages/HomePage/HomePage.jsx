@@ -32,7 +32,7 @@ const HomePage = () => {
     },[currentPage]);
 
     return (
-        <PageTemplate>
+        <>
             <div className="products-list">
                 {loading ? (
                     <p>Cargando productos...</p>
@@ -85,7 +85,7 @@ const HomePage = () => {
             <Link to="/product2">
                 <Button text="productWithQuestion" />
             </Link>
-        </PageTemplate>
+        </>
     );
 };
 
