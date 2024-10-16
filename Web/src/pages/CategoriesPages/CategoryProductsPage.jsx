@@ -27,7 +27,7 @@ import dressesIcon from "../../assets/icons/dressesIcon.svg";
 import jewelleryIcon from "../../assets/icons/jewelleryIcon.svg";
 import Pagination from "../../components/Pagination/Pagination"
 import './CategoryProductsPage.css'
-import ProductDisplay from "../../components/ProductDisplay";
+
 
 const categoryIcons = {
     "c_1": beautyIcon,
@@ -117,7 +117,7 @@ const CategoryProductsPage = () => {
             <div className="products-grid">
                 {products.length > 0 ? (
                     products.map(product => (
-                        <ProductDisplay product={product} />
+                        <Product product={product} />
                     ))
                 ) : (
                     <p>No hay productos disponibles para esta categoría.</p>

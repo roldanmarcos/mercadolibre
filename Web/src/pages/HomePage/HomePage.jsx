@@ -6,7 +6,7 @@ import service from '../../service/Api';
 import Product from '../../components/Product/Product';
 import Pagination from '../../components/Pagination/Pagination';
 import './HomePage.css';
-import ProductDisplay from '../../components/ProductDisplay';
+
 
 const HomePage = () => {
 
@@ -42,8 +42,8 @@ const HomePage = () => {
                 ) : (
                     products.length > 0 ? (
                         <div className="products-grid">
-                            {products.map(product => (
-                                <ProductDisplay product={product} />
+                            {products.map(p => (
+                                <Product product={p} />
                             ))}
                         </div>
                     ) : (

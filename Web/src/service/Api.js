@@ -190,7 +190,19 @@ const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
 
   }
 }
-  
+
+const getUserById = async (id) => {
+  try{
+    const response = await axios.get(`${baseUrl}/user/${id}`, {
+      headers: { Authorization: localStorage.getItem('token')}
+  }); 
+  return response.data;
+  } catch (error) {
+    console.error("Error al buscar el usuario: ", error.response?.data?.message || error.message);
+    throw error;
+  }
+}
+
 export default {
     login,
     register,
@@ -204,5 +216,6 @@ export default {
     createNewProduct,
     getProductByID,
     deleteProductFromCart,
-    purchaseCart
+    purchaseCart,
+    getUserById
 };

@@ -1,30 +1,50 @@
 import PageTemplate from "../TemplatePages/PageTemplate";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import './UserPageWithoutU.css'
 import Avatar from '../../components/Avatar/Avatar'
 import image from '../../assets/images/avatarImage.svg'
 import Product from '../../components/Product/Product'
 import productImage from '../../assets/images/productGlassesBigger.svg'
 import Pagination from '../../components/Pagination/Pagination'
+import { useParams } from "react-router-dom";
+import service from '../../service/Api'
+
 
 const UserPageWithoutU = () => {
+    const {id} = useParams() 
+    const [products, setProducts] = useState([]);
+    const [userName, setUserName] = useState('');
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                const user = await service.getUserById(id);
+                setProducts(user.products)
+                setUserName(user.name)
+            } catch (err) {
+                console.error("Error fetching user:", err);
+                setError(err.message);
+            }
+        };
+
+        fetchUser();
+    }, []);
+
     return (
         <>
             <div className="avatar">
-                <Avatar name="[User name]" image={image}/>
+                <Avatar name={userName} image={image}/>
             </div>
             <div className="user-products">
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
-                <Product name="Green and Black Glasses" owner="Emily Johnson" price="65.16" installments="En 12 cuotas de $5.43" image={productImage}/>
+                {products.length > 0 ? (
+                products.map(product => (
+                    <Product product={product}/>
+                ))
+            ) : (
+                <p>No hay productos disponibles.</p>
+            )}
             </div>
-            <Pagination totalPages="5"/>
         </>
     );
 };
