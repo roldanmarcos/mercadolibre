@@ -24,6 +24,7 @@ const NewProductForm = () => {
     const [value, setValue] = useState('')
     const [img, setImg] = useState(''); // Añadido para manejar el input de imagen
 
+    const navigate = useNavigate()
 
     const deleteCharacteristics = (index) => {
         setCharacteristics(characteristics.filter((_, i) => i !== index));        
@@ -45,7 +46,7 @@ const NewProductForm = () => {
         setImages(images.filter((_, i) => i !== index))
     }
 
-      const navigate = useNavigate()
+   
 
 
 
