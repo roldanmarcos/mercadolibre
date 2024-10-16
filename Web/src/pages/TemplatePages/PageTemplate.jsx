@@ -1,12 +1,13 @@
 import Header from '../../components/Header/Header'
 import './PageTemplate.css';
+import { Outlet } from 'react-router-dom'
 
-const PageTemplate = ({ children }) => {
+const PageTemplate = ({ isLoggedIn }) => {
     return (
         <div className="PageTemplate">
-            <Header />
+            <Header isLoggedIn={isLoggedIn}/>
             <div className="content">
-                {children}
+                <Outlet />
             </div>
         </div>
     );

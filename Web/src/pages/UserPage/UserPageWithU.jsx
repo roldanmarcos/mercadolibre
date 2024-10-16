@@ -5,11 +5,11 @@ import image from '../../assets/images/avatarImage.svg'
 import BasicButton from '../../components/Button/BasicButton';
 import Button from '../../components/Button/Button';
 import UserNav from '../../components/UserNav/UserNav';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState , useEffect} from 'react';
 import service from '../../service/Api'
 
-const UserPageWithU = () => {
+const UserPageWithU = ({setLoggedIn}) => {
     const [products, setProducts] = useState([]);
     const [userName, setUserName] = useState('')
 
@@ -27,6 +27,14 @@ const UserPageWithU = () => {
         fetchUser();
     }, []); 
 
+    const navigate = useNavigate();
+
+    const clean = () => {
+        localStorage.clear();
+        setUserName('');
+        setLoggedIn(false);
+        navigate('/login');
+    }
 
     return (
         <>
@@ -36,9 +44,7 @@ const UserPageWithU = () => {
                     <Link to="/newProduct">
                         <BasicButton text="+ Agregar producto" />
                     </Link>
-                    <Link to="/login">
-                        <Button text="Logout" />
-                    </Link>
+                        <Button text="Logout" onClick={clean}/>
                 </div>
             </div>
             <div className="menu">
