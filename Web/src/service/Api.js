@@ -138,7 +138,6 @@ const register = async (name, email, password, image) => {
       {
         headers: {'Authorization': localStorage.getItem('token')}
       })
-      navigate('/')
       return {product: response.data}
     } catch (error) {
       console.error(error.response);
