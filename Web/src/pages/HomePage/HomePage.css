@@ -9,13 +9,3 @@
         padding: 16px 0px 0px 0px;
         gap: 16px;
 }
-
-.products-grid a {
-        text-decoration: none; /* Eliminar el subrayado */
-        color: inherit; /* Mantener el color original */
-    }
-    
-    .products-grid a:hover {
-        text-decoration: none; /* Eliminar subrayado al pasar el mouse */
-        color: inherit; /* Mantener el color original */
-    }

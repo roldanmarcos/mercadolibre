@@ -13,7 +13,7 @@ const UserNav = () => {
         purchaseHistory: [],
         products: []
     });
-    const [selectedButton, setSelectedButton] = useState(null);
+    const [selectedButton, setSelectedButton] = useState('Liked');
     const [error, setError] = useState('');
 
     const handleButtonClick = (buttonName) => setSelectedButton(buttonName);

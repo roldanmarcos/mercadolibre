@@ -9,6 +9,8 @@ import { useEffect ,useState } from "react";
 import service from '../../service/Api'
 import BasicButton from "../Button/BasicButton";
 import { useNavigate } from "react-router-dom";
+import { toast } from 'react-toastify';
+
 
 const NewProductForm = () => {
     const [title, setTitle] = useState('')
@@ -64,10 +66,13 @@ const NewProductForm = () => {
         try {
             const product = await service.createNewProduct(newProduct)
             console.log(product)
+            toast.success('Producto creado con éxito');
             navigate('/')
+            // const id = product.id
+            // navigate('/product/id')
         } catch (err) {
             console.error('Error al crear el producto:', err.message);
-            setError('intenta nuevamente.');
+            toast.error('Error al crear el producto: ' + (error.message || "Error desconocido"));
         }
     }
     return (
