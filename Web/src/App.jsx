@@ -8,8 +8,8 @@ import EditForm from '../src/components/EditForm/EditForm';
 import NewProductForm from '../src/components/NewProductForm/NewProductForm';
 import CartWithProducts from '../src/components/CartWithProducts/CartWithProducts';
 import Purchase from '../src/components/Purchase/Purchase';
-import ProductByIdWithoutQ from "../src/components/Product/ProductByIdWithoutQ"
-import ProductByIdWithQ from "../src/components/Product/ProductByIdWithQ"
+import ProductByIdWithoutQ from "../src/components/ProductById/ProductByIdWithoutQ"
+import ProductByIdWithQ from "../src/components/ProductById/ProductByIdWithQ"
 import CategoryProductsPage from "./pages/CategoriesPages/CategoryProductsPage";
 import SearchPage from "./pages/SearchPages/SearchPage";
 import PageTemplate from "./pages/TemplatePages/PageTemplate";
@@ -36,7 +36,7 @@ const App = () => {
             <Route path="/newProduct" element={<NewProductForm />} />
             <Route path="/cart" element={<CartWithProducts />} />
             <Route path="/purchase" element={<Purchase />} />
-            <Route path="/product" element={<ProductByIdWithoutQ/>} /> 
+            <Route path="/product/:id" element={<ProductByIdWithoutQ/>} /> 
             <Route path="/product2" element={<ProductByIdWithQ/>} />
             <Route path="/category/:id" element={<CategoryProductsPage />} />
             <Route path="/search" element={<SearchPage />} />

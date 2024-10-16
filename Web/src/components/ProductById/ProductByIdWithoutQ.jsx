@@ -1,6 +1,6 @@
 import "./ProductByIdWQ.css"
 import ProductById from "./ProductById";
-import ProductQuestionsWithoutQ from "./ProductQuestionsWithoutQ";
+import ProductQuestionsWithoutQ from "../ProductQuestions/ProductQuestionsWithoutQ";
 
 const ProductByIdWithoutQ = () => {
     return (

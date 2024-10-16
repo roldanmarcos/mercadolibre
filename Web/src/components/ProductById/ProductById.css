@@ -8,7 +8,7 @@
     align-items: flex-start; 
 }
 
-.ProductById .categorie {
+.ProductById .category {
     width: 1000px;
     height: 26px;
     padding: 4px 0px;
@@ -17,12 +17,12 @@
     align-items: center;
 }
 
-.ProductById .categorie img {
+.ProductById .category img {
     width: 8px;
     height: 10px;
     transform: translateY(1.5px);
 }
 
-.ProductById .categorie button {
+.ProductById .category button {
     color: #3483FA;
 }

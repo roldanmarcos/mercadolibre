@@ -42,13 +42,17 @@ const HomePage = () => {
                     products.length > 0 ? (
                         <div className="products-grid">
                             {products.map(product => (
-                                <Product
-                                    key={product.id}
-                                    image={product.images[0]}
-                                    name={product.title}
-                                    owner={product.owner.name} 
-                                    price={product.price.toFixed(2)}
-                                />
+                                //<Link to={`/products/${product.id}`} >
+                                <Link key={product.id} to={`/product/${product.id}`}>
+                                    <Product
+                                        // key={product.id}
+                                        image={product.images[0]}
+                                        name={product.title}
+                                        owner={product.owner.name} 
+                                        price={product.price.toFixed(2)}
+                                    />
+                                </Link>
+                                //</Link>
                             ))}
                         </div>
                     ) : (
@@ -79,7 +83,7 @@ const HomePage = () => {
             <Link to="/purchase">
                 <Button text="purchase" />
             </Link>
-            <Link to="/product">
+            <Link to="/product/:id">
                 <Button text="productWithoutQuestion" />
             </Link>
             <Link to="/product2">
