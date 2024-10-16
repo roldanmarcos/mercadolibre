@@ -8,13 +8,14 @@ import "./NewProductForm.css";
 import { useEffect ,useState } from "react";
 import service from '../../service/Api'
 import BasicButton from "../Button/BasicButton";
+import { useNavigate } from "react-router-dom";
 
 const NewProductForm = () => {
     const [title, setTitle] = useState('')
     const [description, setDescription] = useState('')
     const [price, setPrice] = useState(0.0)
     const [stock, setStock] = useState(0)
-    const [shipping, setShipping] = useState(0)
+    const [shipping, setShipping] = useState({price: 0})
     const [categoryId, setCategoryId] = useState('')
     const [images, setImages] = useState([])
     const [characteristics, setCharacteristics] = useState([])
@@ -23,8 +24,7 @@ const NewProductForm = () => {
     const [value, setValue] = useState('')
     const [img, setImg] = useState(''); // Añadido para manejar el input de imagen
 
-    
-    
+
     const deleteCharacteristics = (index) => {
         setCharacteristics(characteristics.filter((_, i) => i !== index));        
     }
@@ -45,26 +45,25 @@ const NewProductForm = () => {
         setImages(images.filter((_, i) => i !== index))
     }
 
+      const navigate = useNavigate()
 
-    const newProduct = () => {
-        return (
-            {
-                title: title,
-                description: description,
-                price: price,
-                images: images,
-                stock: stock,
-                shipping: shipping,
-                characteristics: characteristics,
-                categoryId: categoryId
-            }
-        )
-    }
+
 
     const handleCreateProduct  = async () => {
-        console.log(shipping)
+        const newProduct = {
+            title: title,
+            description: description,
+            price: price,
+            images: images,
+            stock: stock,
+            shipping: shipping,
+            characteristics: characteristics,
+            categoryId: categoryId
+        }
         try {
-            const product = await service.createNewProduct(newProduct())
+            const product = await service.createNewProduct(newProduct)
+            console.log(product)
+            navigate('/')
         } catch (err) {
             console.error('Error al crear el producto:', err.message);
             setError('intenta nuevamente.');
@@ -92,8 +91,8 @@ const NewProductForm = () => {
                     onChange={(e) => setStock(e.target.value)}/>
                 <InputWithName 
                     name="Shipping"
-                    value={shipping}
-                    onChange={(e) => setShipping(Number(e.target.value))}/>
+                    value={shipping.price}
+                    onChange={(e) => setShipping({...shipping, price: e.target.value})}/>
                 <InputSelectWithName 
                     name="Category" 
                     value={categoryId}
