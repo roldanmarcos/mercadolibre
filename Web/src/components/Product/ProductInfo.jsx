@@ -8,10 +8,11 @@ import { useEffect, useState } from 'react';
 
 const ProductInfo = () => {
     const {id} = useParams();
-    const [productName, setProductName] = useState('');
-    const [productOwner, setProductOwner] = useState('');
-    const [productPrice, setProductPrice] = useState('');
+    const [productName, setProductName]         = useState('');
+    const [productOwner, setProductOwner]       = useState('');
+    const [productPrice, setProductPrice]       = useState('');
     const [productShipping, setProductShipping] = useState('');
+    const [productStock, setProductStock]       = useState('');
     const [userId, setUserId] = useState('');
     const [error, setError] = useState(null);
 
@@ -22,7 +23,8 @@ const ProductInfo = () => {
                 setProductName(productData.title);
                 setProductOwner(productData.owner);
                 setProductPrice(productData.price);
-                setProductShipping(productData.shipping);
+                setProductShipping(productData.shipping.price);
+                setProductStock(productData.stock);
             } catch (err) {
                 setError(err.message);
             }
@@ -44,6 +46,8 @@ const ProductInfo = () => {
 
     const priceDivided = productPrice ? (productPrice / 12).toFixed(2) : '0.00';
 
+
+
     return (
         <div className="ProductInfo">
             <div className="info">
@@ -54,10 +58,10 @@ const ProductInfo = () => {
                     <p className="price">$ {productPrice ? productPrice.toFixed(2) : '0.00'}</p>
                     <p className="installments">En 12 cuotas de $ {priceDivided}</p>
                 </div>
-                <p className="shipping"> Envío: $ 00.0 </p>
+                <p className="shipping"> Envío: ${productShipping ? productShipping.toFixed(2) : '0.00'} </p>
                 <div className="product-stock">
                     <p className="s-disp">Stock disponible</p>
-                    <p className="cant-disp">+4 disponibles</p>
+                    <p className="cant-disp">+{productStock} disponibles</p>
                 </div>
                 <div className="product-quantity">
                     <p>Cantidad:</p>
