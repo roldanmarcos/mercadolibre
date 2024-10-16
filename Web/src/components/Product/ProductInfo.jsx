@@ -5,6 +5,7 @@ import FavButton from '../Button/FavButton';
 import service from '../../service/Api';
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import InputSelectUnits from '../InputSelect/InputSelectUnits';
 
 const ProductInfo = () => {
     const {id} = useParams();
@@ -13,6 +14,8 @@ const ProductInfo = () => {
     const [productPrice, setProductPrice]       = useState('');
     const [productShipping, setProductShipping] = useState('');
     const [productStock, setProductStock]       = useState('');
+    const [productQuantity, setProductQuantity] = useState('');
+    
     const [userId, setUserId] = useState('');
     const [error, setError] = useState(null);
 
@@ -65,10 +68,7 @@ const ProductInfo = () => {
                 </div>
                 <div className="product-quantity">
                     <p>Cantidad:</p>
-                    <span>1 unidad</span>
-                    <button className="dropdown-button">
-                        <img src={ChevronDownIcon} alt="Seleccionar" /> 
-                    </button>
+                    <InputSelectUnits quantity={productStock} onChange={(productStock) => setProductQuantity(productStock)} />
                 </div>
             </div>
             <div className="buttons">
