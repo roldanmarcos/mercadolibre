@@ -14,8 +14,8 @@ import CategoryProductsPage from "./pages/CategoriesPages/CategoryProductsPage";
 import SearchPage from "./pages/SearchPages/SearchPage";
 import PageTemplate from "./pages/TemplatePages/PageTemplate";
 import CategoriesForm from "../src/components/CategoriesCatalog/CategoriesCatalog";
-import { useState, useEffect} from "react";
-
+import { useState, useEffect } from "react";
+import { ToastContainer } from 'react-toastify';
 
 const App = () => {
   const [isLoggedIn, setLoggedIn] = useState(false)
@@ -40,6 +40,7 @@ const App = () => {
             <Route path="/category/:id" element={<CategoryProductsPage />} />
             <Route path="/search" element={<SearchPage />} />
           </Route>
+          <ToastContainer /> 
         </Routes>
     </BrowserRouter>
   );
