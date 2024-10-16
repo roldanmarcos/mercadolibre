@@ -49,9 +49,9 @@ const categoryIcons = {
     "Bags": bagsIcon,
     "Dresses": dressesIcon,
     "Jewellery": jewelleryIcon
-  };
+};
 
-  const CategoriesCatalog = () => {
+const CategoriesCatalog = () => {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -61,7 +61,7 @@ const categoryIcons = {
         .split('-')
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
-};
+    };
 
     useEffect(() => {
         const fetchCategories = async () => {
