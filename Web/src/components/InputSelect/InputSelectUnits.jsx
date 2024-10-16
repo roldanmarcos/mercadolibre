@@ -20,7 +20,7 @@ const InputSelectUnits = ({ quantity, onChange }) => {
     };
 
     return (
-        <div className="InputSelecUnits">
+        <div className="InputSelectUnits">
             <span>{selectedQuantity} unidades</span>
             <button className="dropdown-button" onClick={toggleDropdown}>
                 <img src={chevronDown} alt="Seleccionar" className="chevronDown" />
