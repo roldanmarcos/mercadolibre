@@ -22,11 +22,10 @@ const CartPurchaseSummary = ({quantityProducts, quantityShipping, priceProduct, 
             
             <div className="totalRow">
                 <p className="totalTitle">Total</p>
-                <p className="totalPrice"> $ {(priceProduct + priceShipping).toFixed(2)} </p> {/* emm??*/ }
+                <p className="totalPrice"> $ {(priceProduct + priceShipping).toFixed(2)} </p> 
             </div>
 
             <div className="buttonShop">
-                {/* Pasar datos con state */}
                 <Link
                     to={{
                         pathname: "/purchase",

@@ -160,7 +160,7 @@ const register = async (name, email, password, image) => {
 
   const getProductByID = async (id) => {
     try {
-    const response = await get(`${baseUrl}/products/${id}`);
+    const response = await axios.get(`${baseUrl}/products/${id}`);
     return response.data
     } catch (error) {
       console.error("Error al traer el producto")
