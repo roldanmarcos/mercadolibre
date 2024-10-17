@@ -8,22 +8,17 @@ import InputSelectUnits from '../InputSelect/InputSelectUnits';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
-
-
 const ProductInfo = () => {
-    const {id} = useParams();
-    const [productName, setProductName]         = useState('');
-    const [productOwner, setProductOwner]       = useState('');
-    const [productPrice, setProductPrice]       = useState('');
+    const { id } = useParams();
+    const [productName, setProductName] = useState('');
+    const [productOwner, setProductOwner] = useState('');
+    const [productPrice, setProductPrice] = useState('');
     const [productShipping, setProductShipping] = useState('');
-    const [productStock, setProductStock]       = useState('');
-    const [productQuantity, setProductQuantity] = useState('');
-    
+    const [productStock, setProductStock] = useState('');
+    const [productQuantity, setProductQuantity] = useState(1); 
     const [userId, setUserId] = useState('');
     const [error, setError] = useState(null);
-
-    const [productId, setProductId]             = useState('');
-    const [amount, setAmount]     = useState('');
+    const [amount, setAmount] = useState(1); 
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -39,21 +34,19 @@ const ProductInfo = () => {
             }
         };
 
-
         const fetchUser = async () => {
             try {
                 const user = await service.getUser(); 
                 setUserId(user.id); 
             } catch (err) {
-                return ;
+                return;
             }
         };
 
         const fetchCart = async () => {
             try {
                 const cartBody = await service.getCart();
-                setProductId(cartBody.productId);
-                setAmount(cartBody.amount);
+                setAmount(cartBody.amount); 
             } catch (err) {
                 setError(err.message);
             }
@@ -63,23 +56,25 @@ const ProductInfo = () => {
         fetchUser();
         fetchCart();
 
-    }, []);
+    }, [id]);
 
-    const navigate = useNavigate(); 
-    const handleAdd  = async () => {
+    useEffect(() => {
+        setAmount(productQuantity);
+    }, [productQuantity]);
+
+    const navigate = useNavigate();
+
+    const handleAdd = async () => {
         try {
-            await service.addProductToCart(id, amount);
+            await service.addProductToCart(id, amount); 
             toast.success('Producto añadido al carrito');
-            navigate('/cart')
+            navigate('/cart');
         } catch (error) {
             toast.error('No se pudo añadir al carrito' + (error.message || "Error desconocido"));
         }
     };
-    
 
     const priceDivided = productPrice ? (productPrice / 12).toFixed(2) : '0.00';
-
-
 
     return (
         <div className="ProductInfo">
@@ -98,12 +93,15 @@ const ProductInfo = () => {
                 </div>
                 <div className="product-quantity">
                     <p>Cantidad:</p>
-                    <InputSelectUnits quantity={productStock} onChange={(productStock) => setProductQuantity(productStock)} />
+                    <InputSelectUnits
+                        quantity={productStock}
+                        onChange={(selectedQuantity) => setProductQuantity(selectedQuantity)} 
+                    />
                 </div>
             </div>
             <div className="buttons">
-                <Button text="Agregar al carrito" onClick={handleAdd}/>
-                { userId == productOwner.id ? (<Button text="Editar" />) : null }
+                <Button text="Agregar al carrito" onClick={handleAdd} />
+                { userId === productOwner.id ? (<Button text="Editar" />) : null }
             </div>
         </div>
     );
