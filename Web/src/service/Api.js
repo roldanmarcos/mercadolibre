@@ -232,6 +232,9 @@ const getRelatedProducts = async (id) => {
   } catch (error) {
     console.error("Error al buscar el usuario: ", error.response?.data?.message || error.message);
     throw error;
+  }
+}
+
 const likeProduct = async (id) => {
   try {
     const response = await axios.put(`${baseUrl}/products/${id}/like`, {
@@ -242,7 +245,6 @@ const likeProduct = async (id) => {
       throw error;
   }
 }
-  
 
 export default {
     login,
@@ -260,5 +262,6 @@ export default {
     purchaseCart,
     getUserById,
     addProductToCart,
-    getRelatedProducts
+    getRelatedProducts,
+    likeProduct
 };

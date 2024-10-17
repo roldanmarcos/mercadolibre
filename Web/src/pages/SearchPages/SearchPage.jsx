@@ -4,6 +4,7 @@ import service from '../../service/Api';
 import Pagination from '../../components/Pagination/Pagination';
 import './SearchPage.css';
 import ProductDisplay from '../../components/ProductDisplay';
+import Product from '../../components/Product/Product';
 
 const SearchPage = () => {
     const [searchParams] = useSearchParams();
@@ -63,7 +64,7 @@ const SearchPage = () => {
                     <div>No hay productos para esa búsqueda.</div> // Mensaje personalizado dentro de PageTemplate
                 ) : (
                     products.map((product) => (
-                        <ProductDisplay product={product}/>
+                        <Product key={product.id} product={product}/>
                     ))
                 )}
             </div>
