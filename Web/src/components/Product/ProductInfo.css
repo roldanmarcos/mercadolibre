@@ -126,3 +126,13 @@
     text-align: center;
     margin-bottom: 16px;
 }
+
+.ProductInfo .info .owner p {
+    text-decoration: none; /* Elimina el subrayado */
+    color: inherit; /* Usa el color actual del texto, no el azul del enlace */
+}
+
+.ProductInfo .info a {
+    text-decoration: none; /* Elimina el subrayado del enlace */
+    color: inherit; /* Usa el color del texto actual */
+}
