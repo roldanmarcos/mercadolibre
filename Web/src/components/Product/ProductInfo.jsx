@@ -2,7 +2,7 @@ import './ProductInfo.css'
 import Button from '../Button/Button';
 import FavButton from '../Button/FavButton';
 import service from '../../service/Api';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import InputSelectUnits from '../InputSelect/InputSelectUnits';
 import { useNavigate } from 'react-router-dom';
@@ -103,7 +103,12 @@ const ProductInfo = () => {
             </div>
             <div className="buttons">
                 <Button text="Agregar al carrito" onClick={handleAdd}/>
-                { userId == productOwner.id ? (<Button text="Editar" />) : null }
+                { userId == productOwner.id ? (
+                    <Link to={`/editProduct/${id}`}>
+                        <Button text="Editar" />
+                    </Link>
+                ) : null }
+                    
             </div>
         </div>
     );

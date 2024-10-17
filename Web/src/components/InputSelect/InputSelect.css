@@ -1,97 +1,3 @@
-/* .InputSelect {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 381px;    
-}
-
-.InputSelect input {
-    padding: 10px;
-    border: none;
-    border-radius: 2px;
-    width: 100%;
-    height: 32px;
-    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
-    padding-right: 40px; 
-}
-
-.InputSelect input:focus {
-    outline: none;
-}
-
-.InputSelect button {
-    height: 20px;
-    position: absolute;
-    right: 5px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    border-left: 1px solid rgba(0, 0, 0, 0.6);
-    padding-left: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.chevronDown {
-    width: 12px;
-    height: 7.41px;
-}
-
-
-/* 
-.dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: white;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    list-style: none;
-    padding: 0;
-    margin: 5px 0 0 0;
-    max-height: 200px;
-    overflow-y: auto; 
-}
-
-.dropdown-item {
-    padding: 10px;
-    cursor: pointer;
-}
-
-.dropdown-item:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-}
- */
-
-.InputSelect .chevronDown {
-  width: 12px;
-  height: 7.41px;
-}
-
-.InputSelect .input-container {
-  position: relative;
-  width: 381px;
-  height: 32px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
-  border: none;
-}
-
-.InputSelect .input-with-dropdown {
-  width: 100%;
-  height: 100%;
-  padding: 8px;
-  padding-right: 40px;
-  box-sizing: border-box;
-  border: none;
-  outline: none;
-  border-radius: 2px;
-}
-
 .InputSelect .dropdown-button {
   width: 35px;
   background-color: transparent;
@@ -110,7 +16,31 @@
   justify-content: center;
 }
 
-.InputSelect .options-list {
+.InputSelect .dropdown-button .chevronDown {
+  width: 12px;
+  height: 7.41px;
+}
+
+.InputSelect .input-container {
+  position: relative;
+  width: 381px;
+  height: 32px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
+  border: none;
+}
+
+.InputSelect .input-container .input-with-dropdown {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  padding-right: 40px;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  border-radius: 2px;
+}
+
+.InputSelect .input-container .options-list {
   position: absolute;
   top: 100%;
   left: 0;
@@ -124,11 +54,11 @@
   margin: 0px;
 }
 
-.InputSelect .options-list li {
+.InputSelect .input-container .options-list .dropdown-item {
   padding: 8px;
   cursor: pointer;
 }
 
-.InputSelect .options-list li:hover {
+.InputSelect .input-container .options-list .dropdown-item:hover {
   background-color: #f0f0f0;
 }
