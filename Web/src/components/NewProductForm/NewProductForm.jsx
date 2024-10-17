@@ -67,7 +67,6 @@ const NewProductForm = () => {
             // const id = product.id
             // navigate('/product/id')
         } catch (err) {
-            console.error('Error al crear el producto:', err.message);
             toast.error('Error al crear el producto: ' + (error.message || "Error desconocido"));
         }
     }
