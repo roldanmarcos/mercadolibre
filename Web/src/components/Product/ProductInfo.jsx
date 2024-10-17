@@ -70,7 +70,7 @@ const ProductInfo = () => {
             toast.success('Producto añadido al carrito');
             navigate('/cart');
         } catch (error) {
-            toast.error('No se pudo añadir al carrito' + (error.message || "Error desconocido"));
+            toast.error('No se pudo añadir al carrito: debe iniciar sesion');
         }
     };
 
