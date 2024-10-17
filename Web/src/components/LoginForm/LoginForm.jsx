@@ -4,12 +4,14 @@ import Button from '../Button/Button';
 import InputWithName from '../InputWithName/InputWithName';
 import loginService from '../../service/Api';
 import './LoginForm.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const LoginForm = ({setLoggedIn}) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+
+    const navigate = useNavigate()
 
     const handleLogin = async () => {
         console.log('Login button clicked');
@@ -18,6 +20,7 @@ const LoginForm = ({setLoggedIn}) => {
         try {
             const user = await loginService.login(email, password);
             setLoggedIn(true);
+            navigate("/")
             console.log('Usuario logueado:', user);
         } catch (err) {
             console.error('Error en el login:', err.message);
@@ -40,9 +43,7 @@ const LoginForm = ({setLoggedIn}) => {
                 onChange={(e) => setPassword(e.target.value)}
             />
             {error && <p className="error-message">{error}</p>}
-            <Link to="/">
                 <Button text="Login" onClick={handleLogin} />
-            </Link>
             <Link to="/register">
                 <BasicButton text="Create new Account" />
             </Link>
