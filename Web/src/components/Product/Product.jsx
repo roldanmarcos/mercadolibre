@@ -9,11 +9,11 @@ const Product = ({product}) => {
 
     return (
         <div className="Product">
-            <FavButton />
             <div className="Product-top">
                 <Link className="producto" key={product.id} to={`/product/${product.id}`}> 
                     <img src={product.images[0]} alt={`${product.owner.name}'s product`} /> 
                 </Link>
+            <FavButton productId={product.id}/>
             </div>
             <div className="horizontal-line"></div>
             <div className="Product-bottom">
