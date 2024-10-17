@@ -24,7 +24,7 @@ const NewProductForm = () => {
     const [error, setError] = useState('')
     const [name, setName] = useState('')
     const [value, setValue] = useState('')
-    const [img, setImg] = useState(''); // Añadido para manejar el input de imagen
+    const [img, setImg] = useState('');
 
     const navigate = useNavigate()
 
@@ -64,8 +64,6 @@ const NewProductForm = () => {
             console.log(product)
             toast.success('Producto creado con éxito');
             navigate('/')
-            // const id = product.id
-            // navigate('/product/id')
         } catch (err) {
             toast.error('Error al crear el producto: ' + (error.message || "Error desconocido"));
         }

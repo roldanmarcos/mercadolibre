@@ -84,15 +84,15 @@ const CategoryProductsPage = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [currentPage, setCurrentPage] = useState(1); // Estado para la página actual
-    const [totalPages, setTotalPages] = useState(0); // Estado para el total de páginas
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(0);
 
     useEffect(() => {
         const fetchProducts = async () => {
             try {
                 const productsData = await service.getProductsByCategory(id, currentPage);
                 setProducts(productsData.products);
-                setTotalPages(productsData.totalPages); // Establece el total de páginas
+                setTotalPages(productsData.totalPages);
                 setLoading(false);
             } catch (err) {
                 setError(err.message);
@@ -101,7 +101,7 @@ const CategoryProductsPage = () => {
         };
 
         fetchProducts();
-    }, [id, currentPage]); // Añade currentPage a las dependencias
+    }, [id, currentPage]);
 
     if (loading) return <div>Cargando productos...</div>;
     if (error) return <div>Error al cargar productos: {error}</div>;
@@ -133,6 +133,5 @@ const CategoryProductsPage = () => {
         </>
     );
 };
-
 
 export default CategoryProductsPage;

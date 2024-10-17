@@ -22,7 +22,7 @@ const SearchPage = () => {
         try {
             const response = await service.search(searchQuery, currentPage);
             setProducts(response.products);
-            setTotalPages(response.amountOfPages); // Asegúrate de que esto se configure correctamente
+            setTotalPages(response.amountOfPages);
             setLoading(false);
         } catch (error) {
             console.error("Error al cargar los productos: ", error);
@@ -33,14 +33,14 @@ const SearchPage = () => {
 
     useEffect(() => {
         if (searchQuery) {
-            setCurrentPage(1); // Resetea a la página 1 al buscar algo nuevo
-            fetchProducts(); // Llama a fetchProducts para obtener productos
+            setCurrentPage(1);
+            fetchProducts();
         }
-    }, [searchQuery]); // Escuchar cambios solo en searchQuery
+    }, [searchQuery]);
 
     useEffect(() => {
-        fetchProducts(); // Llama a fetchProducts cada vez que cambie currentPage
-    }, [currentPage]); // Escuchar cambios en currentPage
+        fetchProducts();
+    }, [currentPage]);
 
     if (loading) {
         return (
@@ -61,7 +61,7 @@ const SearchPage = () => {
             </div>
             <div className="search-product-list">
                 {products.length === 0 ? (
-                    <div>No hay productos para esa búsqueda.</div> // Mensaje personalizado dentro de PageTemplate
+                    <div>No hay productos para esa búsqueda.</div>
                 ) : (
                     products.map((product) => (
                         <Product key={product.id} product={product}/>

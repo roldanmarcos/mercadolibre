@@ -7,7 +7,6 @@ import Product from '../../components/Product/Product';
 import Pagination from '../../components/Pagination/Pagination';
 import './HomePage.css';
 
-
 const HomePage = () => {
 
     const [products, setProducts] = useState([]);

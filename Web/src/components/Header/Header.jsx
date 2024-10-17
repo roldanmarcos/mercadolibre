@@ -1,32 +1,29 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import service from '../../service/Api';
-import SearchBar from '../SearchBar/SearchBar'; // Ajusta según tu estructura
+import SearchBar from '../SearchBar/SearchBar';
 import BasicButton from '../Button/BasicButton'
 import logo from '../../assets/images/logo.svg';
 import cartIcon from '../../assets/icons/cart-icon.svg';
 import './Header.css';
 
 const Header = ({ isLoggedIn, setLoggedIn }) => {
-    const [userName, setUserName] = useState(''); // Mantenemos el estado del usuario
-    const [error, setError] = useState(null); // Manejamos errores si es necesario
+    const [userName, setUserName] = useState('');
+    const [error, setError] = useState(null);
 
     const handleSearch = (query) => {
-        console.log("Buscar:", query); // Aquí puedes manejar la búsqueda
+        console.log("Buscar:", query);
     };
 
     useEffect(() => {
         const fetchUser = async () => {
             try {
-                // Intentamos obtener al usuario
                 const user = await service.getUser(); 
-                setUserName(user.name); // Si está logueado, guardamos el nombre del usuario
+                setUserName(user.name); 
                 setLoggedIn(true)
                 console.log(user.name)
             } catch (err) {
-                // Si hay un error (como 401), simplemente dejamos el userName en null
                 if (err.response && err.response.status !== 401) {
-                    // Mostramos el error solo si no es de autenticación
                     setError(err.message);
                 }
             }
@@ -48,7 +45,6 @@ const Header = ({ isLoggedIn, setLoggedIn }) => {
                 <div className="vertical-line"></div>
 
                 {isLoggedIn ? (
-                    // Si el usuario está logueado, mostramos el nombre y el carrito
                     <div className="user-cart-container">
                         <Link to="/user">
                             <BasicButton text={userName} />
@@ -62,7 +58,7 @@ const Header = ({ isLoggedIn, setLoggedIn }) => {
                         </div>
                     </div>
                 ) : (
-                    // Si no está logueado, mostramos los botones de "Crear cuenta" e "Ingresá"
+                
                     <div className ="">
                         <Link to="/register">
                             <BasicButton text="Creá tu cuenta" />

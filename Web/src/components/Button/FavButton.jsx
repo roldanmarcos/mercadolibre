@@ -7,7 +7,6 @@ import service from '../../service/Api';
 const FavButton = ({ productId, updateLikedProducts }) => {
     const [isLiked, setIsLiked] = useState(false);
 
-    // Verificamos si el producto está "likeado" al cargar
     useEffect(() => {
         const checkIfLiked = async () => {
             const user = await service.getUser();
@@ -17,13 +16,12 @@ const FavButton = ({ productId, updateLikedProducts }) => {
         checkIfLiked();
     }, [productId]);
 
-    // Función que se llama al darle like al producto
     const toggleLiked = async () => {
         try {
             const updatedProduct = await service.likeProduct(productId); 
-            console.log(updatedProduct) // Llamada para darle like al producto
+            console.log(updatedProduct) 
             setIsLiked(!isLiked);
-            updateLikedProducts(updatedProduct);  // Actualizamos la lista de productos likeados en el estado global
+            updateLikedProducts(updatedProduct); 
         } catch (err) {
            return;
         }

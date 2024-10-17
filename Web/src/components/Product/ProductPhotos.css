@@ -23,6 +23,7 @@
     height: 60px;
     border: 1px solid #00000040;
     border-radius: 1px;
+    object-fit: contain;
 }
 
 .ProductPhotos .main-photo {
@@ -36,6 +37,7 @@
     height: 404px;
     margin-top: 8px;
     margin-left: 16px;
+    object-fit: contain;
 }
 
 .ProductPhotos .left img:hover {
