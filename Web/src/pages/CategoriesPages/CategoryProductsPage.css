@@ -7,9 +7,9 @@
     background-color: #FFF;
     width: 48px;
     height: 48px;
-    display: flex; /* Usar flexbox dentro del contenedor de la imagen */
-    justify-content: center; /* Centrar horizontalmente */
-    align-items: center; /* Centrar verticalmente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .avatar-category img{
     width: 24px;

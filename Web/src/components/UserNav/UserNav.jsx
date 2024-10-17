@@ -1,11 +1,10 @@
-
 import './UserNav.css';
 import { useEffect, useState } from 'react';
 import service from '../../service/Api'
 import Product from '../Product/Product';
 
 const UserNav = () => {
-    // Usamos un solo estado para manejar los datos del usuario
+
     const [userData, setUserData] = useState({
         likedProducts: [],
         salesHistory: [],
@@ -35,15 +34,13 @@ const UserNav = () => {
         fetchUser();
     }, []);
 
-    // Función auxiliar para obtener la lista de productos según el botón seleccionado
     const getProductList = () => {
         switch (selectedButton) {
             case 'Liked':
                 return userData.likedProducts;
             case 'Sales':
-                return userData.salesHistory.map(sale => sale.product); // Mapeamos las ventas para obtener productos
+                return userData.salesHistory.map(sale => sale.product);
             case 'Purchases':
-                // Mapeamos las compras y obtenemos el producto de cada item
                 return userData.purchaseHistory.flatMap(purchase => 
                     purchase.items.map(item => item.product)
                 );
@@ -54,21 +51,17 @@ const UserNav = () => {
         }
     };
 
-    // Actualizamos los productos likeados cada vez que el estado cambia en el `FavButton`
     const updateLikedProducts = async (updatedProduct) => {
         try {
-            // const updatedUser = await service.likeProduct(productId);  // Actualizamos los productos likeados
             setUserData((prevState) => ({
                 ...prevState,
-                likedProducts: updatedProduct.likedProducts || []  // Actualizamos el estado con los productos likeados actualizados
+                likedProducts: updatedProduct.likedProducts || [] 
             }));
         } catch (err) {
             setError("Error al actualizar el producto.");
         }
     };
 
-    
-    // Renderizamos la lista de productos
     const renderProducts = () => {
         const productList = getProductList();
         return (
@@ -111,7 +104,7 @@ const UserNav = () => {
             </div>
 
             <div className="products">
-                {renderProducts()} {/* Aquí se renderizan los productos según el botón seleccionado */}
+                {renderProducts()}
             </div>
 
             {error && <p>Error: {error}</p>}

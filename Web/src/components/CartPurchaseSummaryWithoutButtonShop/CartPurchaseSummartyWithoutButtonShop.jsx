@@ -1,7 +1,7 @@
 import './CartPurchaseSummaryWithoutButtonShop.css';
 
 const CartPurchaseSummaryWithoutButtonShop = ({quantityProducts, quantityShipping, priceProduct, priceShipping}) => {
-    // Asegurarte que priceProduct y priceShipping sean números válidos
+
     const validPriceProduct = typeof priceProduct === 'number' ? priceProduct : 0;
     const validPriceShipping = typeof priceShipping === 'number' ? priceShipping : 0;
 

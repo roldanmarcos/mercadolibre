@@ -25,11 +25,11 @@ const InputSelect = ({ value, onChange }) => {
   const handleOptionClick = (category) => {
     setSelectedOption(category);
     onChange(category.id);
-    setShowOptions(false); // Oculta las opciones al seleccionar
+    setShowOptions(false);
   };
 
   const toggleDropdown = () => {
-    setShowOptions(!showOptions); // Alterna entre mostrar y ocultar las opciones
+    setShowOptions(!showOptions);
   };
 
 

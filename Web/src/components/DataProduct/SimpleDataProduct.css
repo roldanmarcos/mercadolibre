@@ -29,11 +29,11 @@
     text-align: left; 
 }
 .SimpleDataProduct .producto {
-    text-decoration: none; /* Eliminar el subrayado */
-    color: inherit; /* Mantener el color original */
+    text-decoration: none;
+    color: inherit;
 }
 
 .SimpleDataProduct .producto :hover {
-    text-decoration: none; /* Eliminar subrayado al pasar el mouse */
-    color: inherit; /* Mantener el color original */
+    text-decoration: none;
+    color: inherit;
 }
