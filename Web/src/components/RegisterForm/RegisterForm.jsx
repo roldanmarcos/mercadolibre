@@ -19,7 +19,7 @@ const RegisterForm = () => {
 
         try {
             const { token, user } = await registerService.register(name, email, password, image);
-            console.log('Usuario registrado:', user);
+            toast.success('Usuario registrado:', user);
             console.log('Token:', token);
             localStorage.setItem('token', token);
         } catch (err) {
