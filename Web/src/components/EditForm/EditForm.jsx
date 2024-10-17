@@ -15,17 +15,17 @@ import { toast } from 'react-toastify';
 const EditForm = () => {
     const { id } = useParams();
     const [title, setTitle] = useState('')
-    const [description, setDescription] = useState('')
-    const [price, setPrice] = useState(0.0)
-    const [stock, setStock] = useState(0)
-    const [shipping, setShipping] = useState({price: 0})
-    const [categoryId, setCategoryId] = useState('')
-    const [images, setImages] = useState([])
-    const [characteristics, setCharacteristics] = useState([])
-    const [error, setError] = useState('')
-    const [name, setName] = useState('')
-    const [value, setValue] = useState('')
-    const [img, setImg] = useState(''); // Añadido para manejar el input de imagen
+    const [description, setDescription] = useState('');
+    const [price, setPrice] = useState(0.0);
+    const [stock, setStock] = useState(0);
+    const [shipping, setShipping] = useState({price: 0});
+    const [categoryId, setCategoryId] = useState('');
+    const [images, setImages] = useState([]);
+    const [characteristics, setCharacteristics] = useState([]);
+    const [error, setError] = useState('');
+    const [name, setName] = useState('');
+    const [value, setValue] = useState('');
+    const [img, setImg] = useState('');
 
     const navigate = useNavigate()
 
@@ -80,15 +80,12 @@ const EditForm = () => {
             characteristics: characteristics,
             categoryId: categoryId
         }
+        console.log("Producto a editar:", newProduct);
         try {
             const product = await service.editProduct(newProduct,id)
-            console.log(product)
             toast.success('Producto editado con éxito');
-            navigate('/')
-            // const id = product.id
-            // navigate('/product/id')
+            navigate(`/product/${product.id}`);
         } catch (err) {
-            console.error('Error al crear el producto:', err.message);
             toast.error('Error al realizar la compra: ' + (error.message || "Error desconocido"));
         }
     }
@@ -110,7 +107,7 @@ const EditForm = () => {
                     <InputWithName 
                         name="Price"
                         value={price}
-                        onChange={(e) => setPrice(e.target.value)}/>
+                        onChange={(e) => setPrice(parseFloat(e.target.value))}/>
                     <InputWithName 
                         name="Stock"
                         value={stock}
