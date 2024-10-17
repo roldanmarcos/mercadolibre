@@ -246,6 +246,30 @@ const likeProduct = async (id) => {
   }
 }
 
+const addQuestionProduct = async (id, text) => {
+  try {
+    const response = await axios.post(`${baseUrl}/products/${id}/question`, {
+      text: text,
+    }, { headers: { Authorization: localStorage.getItem('token') }
+    });
+    return response.data;
+  } catch (error) {
+      throw error;
+  }
+}
+
+const addAnswerProduct = async (productId, text, questionId) => {
+  try {
+    const response = await axios.put(`${baseUrl}/products/${productId}/question/${questionId}`, {
+      text: text,
+    }, { headers: { Authorization: localStorage.getItem('token') }
+    });
+    return response.data;
+  } catch (error) {
+      throw error;
+  }
+}
+
 export default {
     login,
     register,
@@ -263,5 +287,7 @@ export default {
     getUserById,
     addProductToCart,
     getRelatedProducts,
-    likeProduct
+    likeProduct,
+    addQuestionProduct,
+    addAnswerProduct
 };

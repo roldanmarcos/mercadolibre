@@ -81,7 +81,9 @@ const ProductInfo = () => {
             <div className="info">
                 <FavButton />
                 <p className="title">{productName}</p>
+                <Link to={`/user/${productOwner.id}`}>
                 <p className="owner">Por {productOwner.name}</p>
+                </Link>
                 <div className="payment-info">
                     <p className="price">$ {productPrice ? productPrice.toFixed(2) : '0.00'}</p>
                     <p className="installments">En 12 cuotas de $ {priceDivided}</p>
