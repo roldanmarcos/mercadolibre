@@ -136,7 +136,7 @@ const NewProductForm = () => {
                 {characteristics.length > 0 ? (
                     characteristics.map((item,index)=>(
                         <div className="listaCaracteristicas" key= {index}> 
-                            <span className="caracteristica"> {item.name}:{item.value} </span>
+                            <span className="caracteristica"> {item.name}: {item.value} </span>
                             <BasicButton text="Delete" onClick={() => deleteCharacteristics(index)}> </BasicButton>
                         </div>
                     ))

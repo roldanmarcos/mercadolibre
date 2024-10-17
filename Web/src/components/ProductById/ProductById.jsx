@@ -15,6 +15,7 @@ const ProductById = () => {
     const [categoryName, setCategoryName] = useState('');
     const [images, setImages] = useState ('');
     const [error, setError] = useState(null);
+    const [characteristics, setCharacteristics] = useState([])
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -23,6 +24,7 @@ const ProductById = () => {
                 setCategoryId(productData.category.id);
                 setCategoryName(productData.category.name);
                 setImages(productData.images);
+                setCharacteristics(productData.characteristics);
             } catch (err) {
                 setError(err.message);
             }
@@ -50,7 +52,7 @@ const ProductById = () => {
                 </Link>
             </div>
             <ProductHorizontal images={images}/>
-            <ProductCharacteristics />
+            <ProductCharacteristics characteristics={characteristics} />
             <ProductDescription />
             <RelatedProducts />
         </div>
