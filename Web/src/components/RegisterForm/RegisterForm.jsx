@@ -4,6 +4,7 @@ import InputWithName from '../InputWithName/InputWithName';
 import registerService from '../../service/Api';
 import './RegisterForm.css';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const RegisterForm = () => {
     const [name, setName] = useState('');
@@ -22,8 +23,9 @@ const RegisterForm = () => {
             console.log('Token:', token);
             localStorage.setItem('token', token);
         } catch (err) {
-            console.error('Error en el register:', err.message);
             setError('Credenciales inválidas, intenta nuevamente.');
+            toast.error('Error en el register:' + (error.message || "Error desconocido"));
+            
         }
     }
 

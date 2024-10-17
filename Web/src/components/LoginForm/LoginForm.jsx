@@ -5,6 +5,7 @@ import InputWithName from '../InputWithName/InputWithName';
 import loginService from '../../service/Api';
 import './LoginForm.css';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const LoginForm = ({setLoggedIn}) => {
     const [email, setEmail] = useState('');
@@ -18,10 +19,11 @@ const LoginForm = ({setLoggedIn}) => {
         try {
             const user = await loginService.login(email, password);
             setLoggedIn(true);
-            console.log('Usuario logueado:', user);
+            toast.success('Usuario logueado:', user);
         } catch (err) {
-            console.error('Error en el login:', err.message);
             setError('Credenciales inválidas, intenta nuevamente.');
+            toast.error('Error en el login:' + (error.message || "Error desconocido"));
+            
         }
     };
 
