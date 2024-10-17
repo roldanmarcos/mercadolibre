@@ -60,7 +60,7 @@ const UserNav = () => {
         return (
             productList.length > 0 ? (
                 productList.map(product => (
-                    <Product product={product}/>
+                    <Product key={product.id} product={product}/>
                 ))
             ) : (
                 <p>No hay productos disponibles.</p>

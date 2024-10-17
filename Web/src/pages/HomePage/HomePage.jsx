@@ -43,7 +43,7 @@ const HomePage = () => {
                     products.length > 0 ? (
                         <div className="products-grid">
                             {products.map(p => (
-                                <Product product={p} />
+                                <Product key={product.id} product={p} />
                             ))}
                         </div>
                     ) : (

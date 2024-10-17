@@ -39,7 +39,7 @@ const UserPageWithoutU = () => {
             <div className="user-products">
                 {products.length > 0 ? (
                 products.map(product => (
-                    <Product product={product}/>
+                    <Product key={product.id} product={product}/>
                 ))
             ) : (
                 <p>No hay productos disponibles.</p>

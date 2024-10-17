@@ -223,6 +223,17 @@ const addProductToCart = async (productId, amount) => {
   }
 };
 
+const getRelatedProducts = async (id) => {
+  try{
+    const response = await axios.get(`${baseUrl}/products/${id}/related`, {
+      headers: { Authorization: localStorage.getItem('token')}
+  }); 
+  return response.data;
+  } catch (error) {
+    console.error("Error al buscar el usuario: ", error.response?.data?.message || error.message);
+    throw error;
+  }
+}
   
 
 export default {
@@ -240,6 +251,7 @@ export default {
     deleteProductFromCart,
     purchaseCart,
     getUserById,
-    addProductToCart
+    addProductToCart,
+    getRelatedProducts
 
 };
