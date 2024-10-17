@@ -78,3 +78,25 @@
 .ProductQuestionsWithoutQ .q-box .qs .qs-box .question-block .response .arrow-response {
     margin-right: 20px;
 }
+
+.ProductQuestionsWithoutQ .q-box .qs .qs-box .question-block .answer-question-product {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 20px;
+    
+}
+
+.ProductQuestionsWithoutQ .q-box .qs .qs-box .question-block .answer-question-product .input-answer{
+    padding: 10px;
+    border: none;
+    border-radius: 2px;
+    width: 712px;
+    height: 39px;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
+    padding-right: 60px; 
+}
+
+.ProductQuestionsWithoutQ .q-box .qs .qs-box .question-block .answer-question-product .input-answer:focus {
+    outline: none;
+}

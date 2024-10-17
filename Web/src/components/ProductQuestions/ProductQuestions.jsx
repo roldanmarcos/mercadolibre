@@ -5,7 +5,7 @@ import service from '../../service/Api';
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
-import arrowResponse from '../../assets/icons/arrowResponse.svg'
+import arrowResponse from '../../assets/icons/arrowResponse.svg';
 
 const ProductQuestionsWithoutQ = () => {
     const { id } = useParams();
@@ -13,40 +13,63 @@ const ProductQuestionsWithoutQ = () => {
     const [questions, setQuestions] = useState([]);
     const [error, setError] = useState(null);
     const [answer, setAnswer] = useState('');
+    const [answeringQuestionId, setAnsweringQuestionId] = useState(null);
+    const [userId, setUserId] = useState(null);
+    const [productOwnerId, setProductOwnerId] = useState(null);
 
     useEffect(() => {
         const fetchProduct = async () => {
             try {
                 const productData = await service.getProductByID(id);
-                console.log("Datos del producto:", productData); 
+                console.log("Datos del producto:", productData);
                 setQuestions(Array.isArray(productData.question) ? productData.question : []);
+                setProductOwnerId(productData.owner.id);
             } catch (err) {
                 setError(err.message);
             }
         };
 
+        const fetchUser = async () => {
+            try {
+                const userData = await service.getUser();
+                setUserId(userData.id);
+            } catch (err) {
+                console.error("Error al obtener el usuario:", err);
+            }
+        };
+
         fetchProduct();
+        fetchUser();
     }, [id]);
 
     const askQuestion = async () => {
         try {
             await service.addQuestionProduct(id, text);
-            setQuestions([...questions, { text, response: null }]);
+            setQuestions([...questions, { text, response: null, id: questions.length + 1 }]);
             setText('');
             toast.success('Pregunta enviada con éxito');
         } catch (error) {
-            toast.error('Error al realizar la compra: ' + (error.message || "Error desconocido"));
+            toast.error('Error al enviar la pregunta: ' + (error.message || "Error desconocido"));
         }
-    }
+    };
 
-    const answerQuestion = async () => {
+    const answerQuestion = async (questionId) => {
         try {
-            await service.addAnswerProduct(id, text);
-            toast.success('Pregunta enviada con éxito');
+            await service.addAnswerProduct(id, answer, questionId);
+            const updatedQuestions = questions.map((question) => {
+                if (question.id === questionId) {
+                    return { ...question, response: answer };
+                }
+                return question;
+            });
+            setQuestions(updatedQuestions);
+            setAnswer('');
+            setAnsweringQuestionId(null);
+            toast.success('Respuesta enviada con éxito');
         } catch (error) {
-            toast.error('Error al realizar la compra: ' + (error.message || "Error desconocido"));
+            toast.error('Error al enviar la respuesta: ' + (error.message || "Error desconocido"));
         }
-    }
+    };
 
     return (
         <div className="ProductQuestionsWithoutQ">
@@ -61,14 +84,35 @@ const ProductQuestionsWithoutQ = () => {
                     <p className='lq'>Últimas preguntas</p>
                     <div className='qs-box'>
                         {questions.length > 0 ? (
-                            questions.map((question, index) => (
-                                <div key={index} className='question-block'>
-                                    <p className='nq'> {question.text}</p>
+                            questions.map((question) => (
+                                <div key={question.id} className='question-block'>
+                                    <p 
+                                        className='nq' 
+                                        onClick={() => {
+                                           
+                                            if (userId === productOwnerId && question.response === null) {
+                                                setAnsweringQuestionId(question.id);
+                                            }
+                                        }}
+                                    >
+                                        {question.text}
+                                    </p>
                                     {question.response && (
                                         <p className='response'>
-                                            <img src={arrowResponse} className='arrow-response'/>
+                                            <img src={arrowResponse} className='arrow-response' />
                                             {question.response}
                                         </p>
+                                    )}
+                                    {answeringQuestionId === question.id && (
+                                        <div className='answer-question-product'>
+                                            <img src={arrowResponse} className='arrow-response' />
+                                            <input className='input-answer'
+                                                value={answer} 
+                                                onChange={(e) => setAnswer(e.target.value)} 
+                                                placeholder="Answer" 
+                                            />
+                                            <Button text="Responder" onClick={() => answerQuestion(question.id)} />
+                                        </div>
                                     )}
                                 </div>
                             ))
