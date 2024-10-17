@@ -1,4 +1,28 @@
-.InputSelect .dropdown-button {
+.chevronDown {
+  width: 12px;
+  height: 7.41px;
+}
+
+.input-container {
+  position: relative;
+  width: 381px;
+  height: 32px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
+  border: none;
+}
+
+.input-with-dropdown {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  padding-right: 40px;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  border-radius: 2px;
+}
+
+.dropdown-button {
   width: 35px;
   background-color: transparent;
   height: 20px;
@@ -16,31 +40,7 @@
   justify-content: center;
 }
 
-.InputSelect .dropdown-button .chevronDown {
-  width: 12px;
-  height: 7.41px;
-}
-
-.InputSelect .input-container {
-  position: relative;
-  width: 381px;
-  height: 32px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
-  border: none;
-}
-
-.InputSelect .input-container .input-with-dropdown {
-  width: 100%;
-  height: 100%;
-  padding: 8px;
-  padding-right: 40px;
-  box-sizing: border-box;
-  border: none;
-  outline: none;
-  border-radius: 2px;
-}
-
-.InputSelect .input-container .options-list {
+.options-list {
   position: absolute;
   top: 100%;
   left: 0;
@@ -54,11 +54,11 @@
   margin: 0px;
 }
 
-.InputSelect .input-container .options-list .dropdown-item {
+.options-list li {
   padding: 8px;
   cursor: pointer;
 }
 
-.InputSelect .input-container .options-list .dropdown-item:hover {
+.options-list li:hover {
   background-color: #f0f0f0;
 }
