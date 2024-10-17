@@ -1,7 +1,4 @@
-import { Link } from 'react-router-dom';
 import React, {  useEffect, useState } from 'react';
-import Button from '../../components/Button/Button';
-import PageTemplate from '../TemplatePages/PageTemplate';
 import service from '../../service/Api';
 import Product from '../../components/Product/Product';
 import Pagination from '../../components/Pagination/Pagination';
@@ -55,30 +52,6 @@ const HomePage = () => {
                 totalPages={totalPages}
                 setCurrentPage={setCurrentPage}
             />
-            <Link to="/loggedInHome">
-                <Button text="LoggedInTemplatePage" />
-            </Link>
-            <Link to="/users">
-                <Button text="productosDeUsuarioSinIniciarSesion" />
-            </Link>
-            <Link to="/user">
-                <Button text="usuarioConInicioDeSesion" />
-            </Link>
-            <Link to="/editProduct">
-                <Button text="editProductPage" />
-            </Link>
-            <Link to="/cart">
-                <Button text="cartWithProductsPage" />
-            </Link>
-            <Link to="/purchase">
-                <Button text="purchase" />
-            </Link>
-            <Link to="/product/:id">
-                <Button text="productWithoutQuestion" />
-            </Link>
-            <Link to="/product2">
-                <Button text="productWithQuestion" />
-            </Link>
         </>
     );
 };
