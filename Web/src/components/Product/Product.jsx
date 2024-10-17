@@ -4,19 +4,22 @@ import './Product.css';
 import { Link } from 'react-router-dom';
 
 const Product = ({product}) => {
+
+    const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
+
     return (
         <div className="Product">
             <FavButton />
-            <Link className="producto" key={product.id} to={`/product/${product.id}`}>
             <div className="Product-top">
-                <img src={product.images[0]} alt={`${product.owner.name}'s product`} />
+                <Link className="producto" key={product.id} to={`/product/${product.id}`}> 
+                    <img src={product.images[0]} alt={`${product.owner.name}'s product`} /> 
+                </Link>
             </div>
-            </Link>
             <div className="horizontal-line"></div>
             <div className="Product-bottom">
                 <SimpleDataProduct product={product}/>
-                <p className="price">$ {product.price.toFixed(2)}</p>
-                <p className="installments">{product.installments}</p>
+                <p className="price">$ {product.price ? product.price.toFixed(2) : '0.00'}</p>
+                <p className="installments">En 12 cuotas de ${priceDivided}</p>
             </div>
         </div>
     );
