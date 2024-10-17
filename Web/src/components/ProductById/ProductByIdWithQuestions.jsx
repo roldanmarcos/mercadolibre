@@ -2,7 +2,7 @@ import "./ProductByIdWQ.css"
 import ProductById from "./ProductById";
 import ProductQuestions from "../ProductQuestions/ProductQuestions";
 
-const ProductByIdWithoutQ = () => {
+const ProductByIdWithQuestions = () => {
     return (
         <div className="ProductByIdWQ">
             <ProductById />
@@ -11,4 +11,4 @@ const ProductByIdWithoutQ = () => {
     );
 };
 
-export default ProductByIdWithoutQ;
+export default ProductByIdWithQuestions;
