@@ -14,6 +14,7 @@ const ProductById = () => {
     const [categoryId, setCategoryId] = useState('');
     const [categoryName, setCategoryName] = useState('');
     const [images, setImages] = useState ('');
+    const [description, setDescription] = useState('');
     const [error, setError] = useState(null);
 
     useEffect(() => {
@@ -23,6 +24,7 @@ const ProductById = () => {
                 setCategoryId(productData.category.id);
                 setCategoryName(productData.category.name);
                 setImages(productData.images);
+                setDescription(productData.description)
             } catch (err) {
                 setError(err.message);
             }
@@ -51,7 +53,7 @@ const ProductById = () => {
             </div>
             <ProductHorizontal images={images}/>
             <ProductCharacteristics />
-            <ProductDescription />
+            <ProductDescription description={description}/>
             <RelatedProducts />
         </div>
     );
