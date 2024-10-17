@@ -237,8 +237,8 @@ const getRelatedProducts = async (id) => {
 
 const likeProduct = async (id) => {
   try {
-    const response = await axios.put(`${baseUrl}/products/${id}/like`, {
-      headers: { Authorization: localStorage.getItem('token') } 
+    const response = await axios.put(`${baseUrl}/products/${id}/like`,{}, {
+      headers: { Authorization: localStorage.getItem('token')}
     });
     return response.data;
   } catch (error) {

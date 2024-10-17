@@ -3,7 +3,7 @@ import FavButton from '../Button/FavButton'
 import './Product.css';
 import { Link } from 'react-router-dom';
 
-const Product = ({product}) => {
+const Product = ({product,updateLikedProducts}) => {
 
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
 
@@ -13,7 +13,7 @@ const Product = ({product}) => {
                 <Link className="producto" key={product.id} to={`/product/${product.id}`}> 
                     <img src={product.images[0]} alt={`${product.owner.name}'s product`} /> 
                 </Link>
-            <FavButton productId={product.id}/>
+            <FavButton productId={product.id}  updateLikedProducts={(id) => updateLikedProducts(id)} />
             </div>
             <div className="horizontal-line"></div>
             <div className="Product-bottom">
