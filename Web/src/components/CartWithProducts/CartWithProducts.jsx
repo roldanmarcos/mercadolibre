@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import service from '../../service/Api';
 import CartProduct from '../CartProduct/CartProduct';
 import CartEmptyPage from "../CartEmpty/CartEmpty";
+import { toast } from 'react-toastify';
 
 const CartWithProducts = () => {
     const [cart, setCart] = useState({ user: null, items: [] });
@@ -57,7 +58,8 @@ const CartWithProducts = () => {
                 console.error("La respuesta del servidor no tiene la estructura esperada.");
             }
         } catch (error) {
-            console.error("Error al eliminar el producto:", error);
+            toast.error("Error al eliminar el producto:");
+
         }
     };
     
