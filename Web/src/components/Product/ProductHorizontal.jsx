@@ -2,10 +2,10 @@ import './ProductHorizontal.css'
 import ProductPhotos from './ProductPhotos';
 import ProductInfo from './ProductInfo'
 
-const ProductHorizontal = () => {
+const ProductHorizontal = ({images}) => {
     return (
         <div className="ProductHorizontal">
-            <ProductPhotos />
+            <ProductPhotos images={images}/>
             <ProductInfo />
         </div>
     );

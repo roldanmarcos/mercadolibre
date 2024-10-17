@@ -22,7 +22,7 @@ const RelatedProducts = () => {
         };
 
         fetchProducts();
-    }, []);
+    }, [id]);
 
 
 
@@ -32,7 +32,7 @@ const RelatedProducts = () => {
             <div className="line"></div>
             <div className="products">
             {relatedProducts.length > 0 ? (
-                    relatedProducts.map(product => (
+                    relatedProducts.slice(0, 6).map(product => (
                         <Product key={product.id} product={product} />
                     ))
                 ) : (

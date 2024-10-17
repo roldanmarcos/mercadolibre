@@ -13,6 +13,7 @@ const ProductById = () => {
     const {id} = useParams();
     const [categoryId, setCategoryId] = useState('');
     const [categoryName, setCategoryName] = useState('');
+    const [images, setImages] = useState ('');
     const [error, setError] = useState(null);
 
     useEffect(() => {
@@ -21,7 +22,7 @@ const ProductById = () => {
                 const productData = await service.getProductByID(id);
                 setCategoryId(productData.category.id);
                 setCategoryName(productData.category.name);
-                set
+                setImages(productData.images);
             } catch (err) {
                 setError(err.message);
             }
@@ -48,7 +49,7 @@ const ProductById = () => {
                     <BasicButton text={capitalize(categoryName)} />
                 </Link>
             </div>
-            <ProductHorizontal />
+            <ProductHorizontal images={images}/>
             <ProductCharacteristics />
             <ProductDescription />
             <RelatedProducts />
