@@ -223,7 +223,28 @@ const addProductToCart = async (productId, amount) => {
   }
 };
 
-  
+const getRelatedProducts = async (id) => {
+  try{
+    const response = await axios.get(`${baseUrl}/products/${id}/related`, {
+      headers: { Authorization: localStorage.getItem('token')}
+  }); 
+  return response.data;
+  } catch (error) {
+    console.error("Error al buscar el usuario: ", error.response?.data?.message || error.message);
+    throw error;
+  }
+}
+
+const likeProduct = async (id) => {
+  try {
+    const response = await axios.put(`${baseUrl}/products/${id}/like`, {
+      headers: { Authorization: localStorage.getItem('token') }, 
+    });
+    return response.data;
+  } catch (error) {
+      throw error;
+  }
+}
 
 export default {
     login,
@@ -240,6 +261,7 @@ export default {
     deleteProductFromCart,
     purchaseCart,
     getUserById,
-    addProductToCart
-
+    addProductToCart,
+    getRelatedProducts,
+    likeProduct
 };

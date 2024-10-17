@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import service from '../../service/Api';
-import Product from '../../components/Product/Product';
 import Pagination from '../../components/Pagination/Pagination';
 import './SearchPage.css';
+import ProductDisplay from '../../components/ProductDisplay';
+import Product from '../../components/Product/Product';
 
 const SearchPage = () => {
     const [searchParams] = useSearchParams();
@@ -43,18 +44,14 @@ const SearchPage = () => {
 
     if (loading) {
         return (
-            <PageTemplate>
                 <div className="loading-container">
                     <div className="spinner"></div>
                 </div>
-            </PageTemplate>
         );
     }
 
     if (error) return (
-        <PageTemplate>
             <div>Error al cargar productos: {error}</div>
-        </PageTemplate>
     );
 
     return (
@@ -67,13 +64,7 @@ const SearchPage = () => {
                     <div>No hay productos para esa búsqueda.</div> // Mensaje personalizado dentro de PageTemplate
                 ) : (
                     products.map((product) => (
-                        <Product
-                            key={product.id}
-                            image={product.images[0]}
-                            name={product.title}
-                            owner={product.owner.name}
-                            price={product.price.toFixed(2)}
-                        />
+                        <Product key={product.id} product={product}/>
                     ))
                 )}
             </div>

@@ -117,7 +117,7 @@ const CategoryProductsPage = () => {
             <div className="products-grid">
                 {products.length > 0 ? (
                     products.map(product => (
-                        <Product product={product} />
+                        <Product key={product.id} product={product} />
                     ))
                 ) : (
                     <p>No hay productos disponibles para esta categoría.</p>

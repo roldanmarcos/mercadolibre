@@ -48,10 +48,6 @@ const NewProductForm = () => {
         setImages(images.filter((_, i) => i !== index))
     }
 
-   
-
-
-
     const handleCreateProduct  = async () => {
         const newProduct = {
             title: title,
