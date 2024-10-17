@@ -232,6 +232,14 @@ const getRelatedProducts = async (id) => {
   } catch (error) {
     console.error("Error al buscar el usuario: ", error.response?.data?.message || error.message);
     throw error;
+const likeProduct = async (id) => {
+  try {
+    const response = await axios.put(`${baseUrl}/products/${id}/like`, {
+      headers: { Authorization: localStorage.getItem('token') }, 
+    });
+    return response.data;
+  } catch (error) {
+      throw error;
   }
 }
   
@@ -253,5 +261,4 @@ export default {
     getUserById,
     addProductToCart,
     getRelatedProducts
-
 };
