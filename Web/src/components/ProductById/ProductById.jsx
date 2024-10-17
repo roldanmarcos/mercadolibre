@@ -21,6 +21,7 @@ const ProductById = () => {
                 const productData = await service.getProductByID(id);
                 setCategoryId(productData.category.id);
                 setCategoryName(productData.category.name);
+                set
             } catch (err) {
                 setError(err.message);
             }
