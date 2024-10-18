@@ -15,15 +15,12 @@ const LoginForm = ({setLoggedIn}) => {
     const navigate = useNavigate()
 
     const handleLogin = async () => {
-        console.log('Login button clicked');
         setError('');
-
         try {
             const user = await loginService.login(email, password);
             setLoggedIn(true);
             toast.success('Usuario logueado', user);
             navigate("/")
-            console.log('Usuario logueado:', user);
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');
             toast.error('Error en el login: credenciales incorrectas');

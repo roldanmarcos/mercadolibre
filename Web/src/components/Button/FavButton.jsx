@@ -19,7 +19,6 @@ const FavButton = ({ productId, updateLikedProducts }) => {
     const toggleLiked = async () => {
         try {
             const updatedProduct = await service.likeProduct(productId); 
-            console.log(updatedProduct) 
             setIsLiked(!isLiked);
             updateLikedProducts(updatedProduct); 
         } catch (err) {
