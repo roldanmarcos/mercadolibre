@@ -14,13 +14,11 @@ const RegisterForm = () => {
     const [error, setError] = useState('');
 
     const handleRegister = async () => {
-        console.log('Register button clicked');
         setError('');
 
         try {
             const { token, user } = await registerService.register(name, email, password, image);
             toast.success('Usuario registrado:', user);
-            console.log('Token:', token);
             localStorage.setItem('token', token);
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');

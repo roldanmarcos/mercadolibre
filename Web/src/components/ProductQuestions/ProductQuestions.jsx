@@ -21,7 +21,6 @@ const ProductQuestionsWithoutQ = () => {
         const fetchProduct = async () => {
             try {
                 const productData = await service.getProductByID(id);
-                console.log("Datos del producto:", productData);
                 setQuestions(Array.isArray(productData.question) ? productData.question : []);
                 setProductOwnerId(productData.owner.id);
             } catch (err) {
@@ -34,7 +33,7 @@ const ProductQuestionsWithoutQ = () => {
                 const userData = await service.getUser();
                 setUserId(userData.id);
             } catch (err) {
-                console.error("Error al obtener el usuario:", err);
+                toast.error('Error al obtener el usuario');
             }
         };
 
@@ -49,7 +48,7 @@ const ProductQuestionsWithoutQ = () => {
             setText('');
             toast.success('Pregunta enviada con éxito');
         } catch (error) {
-            toast.error('Error al enviar la pregunta: ' + (error.message || "Error desconocido"));
+            toast.error('Error al enviar la pregunta');
         }
     };
 

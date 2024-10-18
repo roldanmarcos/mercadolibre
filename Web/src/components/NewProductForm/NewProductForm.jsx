@@ -61,7 +61,6 @@ const NewProductForm = () => {
         }
         try {
             const product = await service.createNewProduct(newProduct)
-            console.log(product)
             toast.success('Producto creado con éxito');
             navigate(`/user`);
         } catch (err) {
