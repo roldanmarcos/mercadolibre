@@ -4,7 +4,6 @@
     height: 81.75px;
     display: flex;
     align-items: center;
-    justify-content: space-between; 
 }
 
 .Image { 
@@ -13,10 +12,9 @@
 }
 
 .Image img {
-
     width: 100px;
     height: 81.75px;
-    
+    object-fit: contain;
 }
 
 .Info {   
