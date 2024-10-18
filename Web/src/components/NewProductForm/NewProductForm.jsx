@@ -5,7 +5,7 @@ import InputWithNameClave from "../InputWithName/InputWithNameClave";
 import InputValor from "../InputPlaceholder/InputValor";
 import Button from "../Button/Button"
 import "./NewProductForm.css";
-import { useEffect ,useState } from "react";
+import { useState } from "react";
 import service from '../../service/Api'
 import BasicButton from "../Button/BasicButton";
 import { useNavigate } from "react-router-dom";

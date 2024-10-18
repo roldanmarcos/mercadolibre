@@ -1,6 +1,5 @@
 import Product from "./Product/Product"
 import { Link } from "react-router-dom"
-import { useEffect, useState } from "react"
 import './ProductDisplay.css'
 
 const ProductDisplay = ({product}) => {
