@@ -6,12 +6,14 @@ import service from '../../service/Api';
 
 const InputSelect = ({ value, onChange }) => {
   const [categories,setCategories] = useState([]);
+  const [showOptions, setShowOptions] = useState(false);
+  const [selectedOption, setSelectedOption] = useState({ id: '', name: '' });
 
   useEffect(() => {
       const fetchCategories = async () => {
           try {
               const data = await service.getCategories();
-              setCategories(data)
+              setCategories(data);
           } catch (err) {
               setError(err.message);
           }
@@ -19,8 +21,12 @@ const InputSelect = ({ value, onChange }) => {
       fetchCategories();
   }, []);
 
-  const [showOptions, setShowOptions] = useState(false);
-  const [selectedOption, setSelectedOption] = useState({ id: '', name: '' });
+  useEffect(() => {
+    if(value) {
+      const category = categories.find(category => category.id === value);
+      setSelectedOption(category);
+    }
+  },[categories]);
 
   const handleOptionClick = (category) => {
     setSelectedOption(category);
