@@ -3,9 +3,9 @@ import Amount from '../Amount/Amount';
 import DataProduct from '../DataProduct/DataProduct';
 import './CartProduct.css';
 
-const CartProduct = ({ name, price, priceProduct, image, owner, stock, onAmountChange, quantity, onDelete}) => {
+const CartProduct = ({ name, price, priceProduct, image, owner, stock, onAmountChange, quantity, onDelete, productId}) => {
     const [amount, setAmount] = useState(quantity || 1);
-
+    localStorage.setItem('amount', amount)
     const totalPrice = priceProduct * amount;
 
     useEffect(() => {
@@ -16,7 +16,7 @@ const CartProduct = ({ name, price, priceProduct, image, owner, stock, onAmountC
         <div className="CartProduct">
             <div className="Top">
                 <DataProduct name={name} image={image} owner={owner} onDelete={onDelete}/>
-                <Amount amount={amount} setAmount={setAmount} max={stock} />
+                <Amount amount={amount} setAmount={setAmount} max={stock} productId={productId} />
                 <p className="topPrice">$ {totalPrice.toFixed(2)}</p>
             </div>
             <div className="Bottom">

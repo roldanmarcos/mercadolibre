@@ -62,7 +62,7 @@ const NewProductForm = () => {
         try {
             const product = await service.createNewProduct(newProduct)
             toast.success('Producto creado con éxito');
-            navigate('/')
+            navigate(`/user`);
         } catch (err) {
             toast.error('Error al crear el producto: ' + (error.message || "Error desconocido"));
         }

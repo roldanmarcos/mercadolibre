@@ -133,6 +133,7 @@ const getCart = async () => {
     const response = await axios.get(`${baseUrl}/cart`, {
       headers: { 'Authorization': localStorage.getItem('token') }
     });
+    console.log(response.data)
     return response.data;
   } catch (error) {
     console.error("Error al obtener el carrito: ", error.response?.data?.message || error.message);
