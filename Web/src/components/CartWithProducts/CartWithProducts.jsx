@@ -13,13 +13,10 @@ const CartWithProducts = () => {
 
     useEffect(() => {
         const fetchCart = async () => {
-            //console.log("Fetching cart...");
             try {
                 const cartResponse = await service.getCart();
-                //console.log("Cart fetched:", cartResponse);
     
                 if (cartResponse.items.length === 0) {
-                    //console.log("El carrito está vacío.");
                 }
     
                 const updatedItems = await Promise.all(cartResponse.items.map(async (item) => {
@@ -36,7 +33,6 @@ const CartWithProducts = () => {
     
                 setCart({ ...cartResponse, items: updatedItems });
             } catch (err) {
-                //console.error("Error fetching cart:", err.message);
                 setError(err.message);
             }
         };
@@ -73,7 +69,6 @@ const CartWithProducts = () => {
         : 0;
 
         const updateAmount = (itemId, newAmount) => {
-            // console.log(`Updating amount for index ${index} to ${newAmount}`);
 
             if (newAmount < 1) return; 
         
@@ -96,7 +91,6 @@ const CartWithProducts = () => {
             });
         };
 
-    console.log("Current cart state:", cart);
     const quantityProducts = cart?.items.reduce((acc, item) => acc + item.product.quantity, 0);
 
     if (error) {
