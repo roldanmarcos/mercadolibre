@@ -125,7 +125,7 @@ const CartWithProducts = () => {
                             onDelete={() => handleDelete(item.product.id)}
                             productId={item.product.id}
                         />
-                        <hr className="cart-divider" />
+                        {cart.items.some((nextItem) => nextItem.product.id !== item.product.id) && <hr className="cart-divider" />}
                     </div>
                 ))}
             </div>
