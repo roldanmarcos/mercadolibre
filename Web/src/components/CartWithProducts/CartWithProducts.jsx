@@ -13,13 +13,13 @@ const CartWithProducts = () => {
 
     useEffect(() => {
         const fetchCart = async () => {
-            console.log("Fetching cart...");
+            //console.log("Fetching cart...");
             try {
                 const cartResponse = await service.getCart();
-                console.log("Cart fetched:", cartResponse);
+                //console.log("Cart fetched:", cartResponse);
     
                 if (cartResponse.items.length === 0) {
-                    console.log("El carrito está vacío.");
+                    //console.log("El carrito está vacío.");
                 }
     
                 const updatedItems = await Promise.all(cartResponse.items.map(async (item) => {
@@ -36,7 +36,7 @@ const CartWithProducts = () => {
     
                 setCart({ ...cartResponse, items: updatedItems });
             } catch (err) {
-                console.error("Error fetching cart:", err.message);
+                //console.error("Error fetching cart:", err.message);
                 setError(err.message);
             }
         };
@@ -45,27 +45,18 @@ const CartWithProducts = () => {
 
     const handleDelete = async (productId) => {
         try {
-            console.log(`Intentando eliminar el producto con ID: ${productId}`);
-            const updatedCartResponse = await service.deleteProductFromCart(productId);
-            console.log('Respuesta del servidor:', updatedCartResponse);
-    
-            if (updatedCartResponse && updatedCartResponse.items) {
-                setCart(updatedCartResponse);
-                console.log("Carrito actualizado:", updatedCartResponse);
-
-                console.log("Estado del carrito después de la eliminación:", updatedCartResponse);
-            } else {
-                console.error("La respuesta del servidor no tiene la estructura esperada.");
-            }
+            await service.deleteProductFromCart(productId);
+            const updatedProducts = cart.items.filter(el => el.product.id !== productId);
+            setCart({...cart, items: updatedProducts})
         } catch (error) {
-            toast.error("Error al eliminar el producto:");
+            toast.error("Error al eliminar el producto:" + productId);
 
         }
     };
     
     useEffect(() => {
-        console.log("Calculando total con items:", cart.items);
-        const total = cart.items.reduce((acc, item) => {
+        console.log("Calculando total con items:", cart?.items);
+        const total = cart?.items.reduce((acc, item) => {
             const price = parseFloat(item.product.price) || 0;
             const quantity = parseFloat(item.product.quantity) || 0;
     
@@ -75,21 +66,22 @@ const CartWithProducts = () => {
         
         console.log(`Total calculado: ${total}`);
         setTotalProducts(total);
-    }, [cart.items]);
+    }, [cart?.items]);
 
-    const totalShipping = cart.items.length > 0 
-        ? cart.items.reduce((acc, item) => acc + parseFloat(item.product.shipping), 0) 
+    const totalShipping = cart?.items.length > 0 
+        ? cart?.items.reduce((acc, item) => acc + parseFloat(item.product.shipping), 0) 
         : 0;
 
-        const updateAmount = (index, newAmount) => {
-            console.log(`Updating amount for index ${index} to ${newAmount}`);
+        const updateAmount = (itemId, newAmount) => {
+            // console.log(`Updating amount for index ${index} to ${newAmount}`);
 
             if (newAmount < 1) return; 
         
             setCart((prevCart) => {
                 const updatedItems = [...prevCart.items];
-        
+                const index = updatedItems.findIndex((elem) => elem.product.id === itemId);
                 if (updatedItems[index].product.quantity !== newAmount) {
+                    console.log()
                     updatedItems[index].product.quantity = newAmount;
                     console.log("Cart before update:", prevCart);
                     console.log("Updated items:", updatedItems);
@@ -105,13 +97,13 @@ const CartWithProducts = () => {
         };
 
     console.log("Current cart state:", cart);
-    const quantityProducts = cart.items.reduce((acc, item) => acc + item.product.quantity, 0);
+    const quantityProducts = cart?.items.reduce((acc, item) => acc + item.product.quantity, 0);
 
     if (error) {
         return <div>Error: {error}</div>;
     }
 
-    if (cart.items.length === 0) {
+    if (cart?.items.length === 0) {
         return <CartEmptyPage />;
     }
 
@@ -119,8 +111,8 @@ const CartWithProducts = () => {
         <div className="CartWithProducts">
             <div className="CartProductSummary">
                 <p className="productsTitle"> Productos </p>
-                {cart.items.map((item, index) => (
-                    <div key={index}>
+                {cart?.items.map((item) => (
+                    <div key={item.product.id}>
                         <CartProduct
                             name={item.product.title}
                             owner={item.product.owner.name}
@@ -128,17 +120,18 @@ const CartWithProducts = () => {
                             price={item.product.shipping}
                             image={item.product.images[0]}
                             stock={item.product.stock}
-                            quantity={item.product.quantity}
-                            onAmountChange={(newAmount) => updateAmount(index, newAmount)}
+                            quantity={item.amount}
+                            onAmountChange={(newAmount) => updateAmount(item.product.id, newAmount)}
                             onDelete={() => handleDelete(item.product.id)}
+                            productId={item.product.id}
                         />
-                        {index < cart.items.length - 1 && <hr className="cart-divider" />}
+                        <hr className="cart-divider" />
                     </div>
                 ))}
             </div>
             <CartPurchaseSummary
                 quantityProducts={quantityProducts}
-                quantityShipping={cart.items.length}
+                quantityShipping={cart?.items.length}
                 priceProduct={totalProducts}
                 priceShipping={totalShipping}
             />
