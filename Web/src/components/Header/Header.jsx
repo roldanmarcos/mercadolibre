@@ -11,10 +11,6 @@ const Header = ({ isLoggedIn, setLoggedIn }) => {
     const [userName, setUserName] = useState('');
     const [error, setError] = useState(null);
 
-    const handleSearch = (query) => {
-        console.log("Buscar:", query);
-    };
-
     useEffect(() => {
         const fetchUser = async () => {
             try {
@@ -36,7 +32,7 @@ const Header = ({ isLoggedIn, setLoggedIn }) => {
             <Link to="/">
                 <img src={logo} alt="Logo" />
             </Link>
-            <SearchBar onSearch={handleSearch} />
+            <SearchBar />
             <div className="button-group">
                 <Link to="/categories">
                     <BasicButton text="Categorías" />

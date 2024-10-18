@@ -51,16 +51,11 @@ const CartWithProducts = () => {
     };
     
     useEffect(() => {
-        console.log("Calculando total con items:", cart?.items);
         const total = cart?.items.reduce((acc, item) => {
             const price = parseFloat(item.product.price) || 0;
             const quantity = parseFloat(item.product.quantity) || 0;
-    
-            console.log(`Producto: ${item.product.title}, Precio: ${price}, Cantidad: ${quantity}`);
             return acc + (price * quantity);
         }, 0);
-        
-        console.log(`Total calculado: ${total}`);
         setTotalProducts(total);
     }, [cart?.items]);
 
@@ -76,11 +71,7 @@ const CartWithProducts = () => {
                 const updatedItems = [...prevCart.items];
                 const index = updatedItems.findIndex((elem) => elem.product.id === itemId);
                 if (updatedItems[index].product.quantity !== newAmount) {
-                    console.log()
                     updatedItems[index].product.quantity = newAmount;
-                    console.log("Cart before update:", prevCart);
-                    console.log("Updated items:", updatedItems);
-        
                     return {
                         ...prevCart,
                         items: updatedItems,
