@@ -1,5 +1,4 @@
 import './RelatedProducts.css';
-import Glasses from '../../assets/images/productGlassesBigger.svg'
 import Product from './Product';
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';

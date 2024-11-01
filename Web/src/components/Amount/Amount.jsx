@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './Amount.css';
+import service from '../../service/Api'
 
-const Amount = ({ amount, setAmount, max }) => {
-    const increaseAmount = () => {
+const Amount = ({ amount, setAmount, max, productId}) => {
+
+    const increaseAmount = async () => {
         if (amount < max) {
+            await service.addProductToCart(productId, amount + 1)
             setAmount(amount + 1);
         }
     };
 
-    const decreaseAmount = () => {
+    const decreaseAmount = async () => {
         if (amount > 1) {
+            await service.addProductToCart(productId, amount - 1)
             setAmount(amount - 1);
         }
     };

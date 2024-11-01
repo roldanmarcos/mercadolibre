@@ -80,7 +80,6 @@ const EditForm = () => {
             characteristics: characteristics,
             categoryId: categoryId
         }
-        console.log("Producto a editar:", newProduct);
         try {
             const product = await service.editProduct(newProduct,id)
             toast.success('Producto editado con éxito');

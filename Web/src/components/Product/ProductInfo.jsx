@@ -79,7 +79,7 @@ const ProductInfo = () => {
     return (
         <div className="ProductInfo">
             <div className="info">
-                <FavButton />
+                <FavButton productId={id}/>
                 <p className="title">{productName}</p>
                 <Link to={`/user/${productOwner.id}`}>
                 <p className="owner">Por {productOwner.name}</p>

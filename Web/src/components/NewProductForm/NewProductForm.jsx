@@ -5,7 +5,7 @@ import InputWithNameClave from "../InputWithName/InputWithNameClave";
 import InputValor from "../InputPlaceholder/InputValor";
 import Button from "../Button/Button"
 import "./NewProductForm.css";
-import { useEffect ,useState } from "react";
+import { useState } from "react";
 import service from '../../service/Api'
 import BasicButton from "../Button/BasicButton";
 import { useNavigate } from "react-router-dom";
@@ -61,9 +61,8 @@ const NewProductForm = () => {
         }
         try {
             const product = await service.createNewProduct(newProduct)
-            console.log(product)
             toast.success('Producto creado con éxito');
-            navigate('/')
+            navigate(`/user`);
         } catch (err) {
             toast.error('Error al crear el producto: ' + (error.message || "Error desconocido"));
         }
