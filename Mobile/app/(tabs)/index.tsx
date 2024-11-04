@@ -7,17 +7,20 @@ import LoginForm from '../../components/LoginForm';
 import RegisterForm from '../../components/RegisterForm';
 import UserMenu from '../../components/UserMenu';
 import InputSearch from '../../components/InputSearch';
+import ProductMobile from '../../components/ProductMobile';
 
 export default function HomeScreen() {
   return (
     <View style={styles.general}>
       <ScrollView contentContainerStyle={styles.conteiner}>
         <CustomButton title="holisboton"/>
+        <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/>
         <CustomCategory title="categoria" image={fraganceIcon}/>
         <LoginForm/>
         <RegisterForm/>
         <UserMenu/>
         <InputSearch/>
+        
       </ScrollView>
       <NavBar/>
     </View>
