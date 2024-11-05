@@ -10,6 +10,7 @@ import InputSearch from '../../components/InputSearch';
 import ProductMobile from '../../components/ProductMobile';
 import CartProductMobile from '../../components/CartProductMobile';
 import sunglasses from '../../assets/icons/cartIcon.svg';
+import Amount from '../../components/Amount';
 
 export default function HomeScreen() {
   return (
@@ -17,6 +18,7 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.conteiner}>
         <CartProductMobile name= "river"  price= '912' priceProduct= '18' image= {sunglasses} owner= 'gallardo' stock= '3' quantity= '4' productId= '31'/>
         <CustomButton title="holisboton"/>
+        <Amount/>
         <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/>
         <CustomCategory title="categoria" image={fraganceIcon}/>
         <LoginForm/>
