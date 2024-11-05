@@ -7,7 +7,7 @@ import LoginForm from '../../components/LoginForm';
 import RegisterForm from '../../components/RegisterForm';
 import UserMenu from '../../components/UserMenu';
 import InputSearch from '../../components/InputSearch';
-import ProductMobile from '../../components/ProductMobile';
+import ProductMobile from '../../components/Product/ProductMobile';
 
 export default function HomeScreen() {
   return (
