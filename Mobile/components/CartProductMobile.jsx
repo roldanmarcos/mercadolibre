@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet} from 'react-native-web';
-import DataProduct from './DataProduct';
+import DataProduct from './Product/DataProduct';
+import Amount from './Amount';
+import BasicButton from './BasicButton';
 
 
 // const CartProductMobile = ({ name, price, priceProduct, image, owner, stock, onAmountChange, quantity, onDelete, productId}) => {
@@ -18,8 +20,11 @@ import DataProduct from './DataProduct';
             <View  style= {styles.top}>
                 <View style= {styles.imagenBrat}> 
                 </View>
-                <DataProduct name={name} owner={owner} />
-               {/* <Amount amount={amount} setAmount={setAmount} max={stock} productId={productId} /> */}
+                <View style={styles.infoContainer}>
+                    <DataProduct name={name} owner={owner} style={styles.dataProduct} />
+                    <BasicButton title= 'Eliminar'/>
+                    <Amount style={styles.amount} /> 
+                </View>
                <Text style={styles.topPrice}>$ {price}</Text>
                 </View>
                 <View  style= {styles.bottom}>
@@ -33,12 +38,11 @@ import DataProduct from './DataProduct';
     const styles = StyleSheet.create({
         imagenBrat: {
             backgroundColor: '#89CC04',
-            height: 18,
-            widht: 18,
-            padding: 26,
-
+            height: 81.75,
+            width: 100, 
+            marginRight: 16, 
         },
-
+        
         container: {
             backgroundColor: '#FFFFFF',
             width: '100%',
@@ -53,10 +57,20 @@ import DataProduct from './DataProduct';
             justifyContent: 'space-between',
             marginBottom: 10,
         },
+        infoContainer: {
+            flex: 1, 
+            flexDirection: 'column', 
+            alignItems: 'flex-start', 
+            justifyContent: 'center', 
+        },
+        dataProduct: {
+            marginBottom: 4, // Espacio entre DataProduct y el botón
+        },
         topPrice: {
             fontWeight: 'bold',
             fontSize: 18,
             lineHeight: 18,
+            alignSelf: 'flex-end',
         },
         bottom: {
             flexDirection: 'row',

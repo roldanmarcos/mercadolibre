@@ -6,10 +6,10 @@ import LoginForm from '../../components/LoginForm';
 import RegisterForm from '../../components/RegisterForm';
 import UserMenu from '../../components/UserMenu';
 import InputSearch from '../../components/InputSearch';
-import ProductMobile from '../../components/ProductMobile';
 import CartProductMobile from '../../components/CartProductMobile';
 import sunglasses from '../../assets/icons/cartIcon.svg';
 import Amount from '../../components/Amount';
+import ProductMobile from '../../components/Product/ProductMobile';
 
 export default function HomeScreen() {
   return (

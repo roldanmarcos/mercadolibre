@@ -12,7 +12,6 @@ const BasicButton = ({title}) => {
 
 const styles = StyleSheet.create({
     button: {
-        marginTop: 16,
     },
     buttonText: {
         color: '#3483FA',

@@ -26,7 +26,7 @@ const CartWithProducts = () => {
                         product: {
                             ...item.product,
                             stock: productResponse.stock,
-                            quantity: item.amount || 1,
+                            // quantity: item.amount > 0 ? item.amount : 1,
                         },
                     };
                 }));
@@ -55,9 +55,17 @@ const CartWithProducts = () => {
             const price = parseFloat(item.product.price) || 0;
             const quantity = parseFloat(item.product.quantity) || 0;
             return acc + (price * quantity);
+            const quantity = parseFloat(item.product.quantity) || 1; // Cambia esto a || 1
+    
+            console.log(`Producto: ${item.product.title}, Precio: ${price}, Cantidad: ${quantity}`);
+            return acc + price * quantity;
         }, 0);
+    
+        console.log(`Total calculado: ${total}`);
         setTotalProducts(total);
     }, [cart?.items]);
+    }, [cart.items]);
+    
 
     const totalShipping = cart?.items.length > 0 
         ? cart?.items.reduce((acc, item) => acc + parseFloat(item.product.shipping), 0) 
