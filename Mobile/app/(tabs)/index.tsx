@@ -2,7 +2,7 @@ import {StyleSheet, ScrollView, View} from 'react-native';
 import NavBar from '../../components/NavBar';
 import CustomButton from '../../components/CustomButton';
 import CustomCategory from '../../components/CustomCategory';
-import fraganceIcon from '../../assets/icons/fraganceIcon.svg';
+// import fraganceIcon from '../../assets/icons/fraganceIcon.svg';
 import LoginForm from '../../components/LoginForm';
 import RegisterForm from '../../components/RegisterForm';
 import UserMenu from '../../components/UserMenu';
@@ -14,8 +14,8 @@ export default function HomeScreen() {
     <View style={styles.general}>
       <ScrollView contentContainerStyle={styles.conteiner}>
         <CustomButton title="holisboton"/>
-        <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/>
-        <CustomCategory title="categoria" image={fraganceIcon}/>
+        {/* <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/> */}
+        {/* <CustomCategory title="categoria" image={fraganceIcon}/> */}
         <LoginForm/>
         <RegisterForm/>
         <UserMenu/>
