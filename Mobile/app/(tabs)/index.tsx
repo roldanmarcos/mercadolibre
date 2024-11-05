@@ -2,7 +2,7 @@ import {StyleSheet, ScrollView, View} from 'react-native';
 import NavBar from '../../components/NavBar';
 import CustomButton from '../../components/CustomButton';
 import CustomCategory from '../../components/CustomCategory';
-// import fraganceIcon from '../../assets/icons/fraganceIcon.svg';
+import fraganceIcon from '../../assets/icons/fraganceIcon.svg';
 import LoginForm from '../../components/LoginForm';
 import RegisterForm from '../../components/RegisterForm';
 import UserMenu from '../../components/UserMenu';
@@ -18,8 +18,6 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.conteiner}>
         <CartProductMobile name= "river"  price= '912' priceProduct= '18' image= {sunglasses} owner= 'gallardo' stock= '3' quantity= '4' productId= '31'/>
         <CustomButton title="holisboton"/>
-        {/* <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/> */}
-        {/* <CustomCategory title="categoria" image={fraganceIcon}/> */}
         <Amount/>
         <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/>
         <CustomCategory title="categoria" image={fraganceIcon}/>
