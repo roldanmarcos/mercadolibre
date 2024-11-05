@@ -67,10 +67,10 @@ import BasicButton from './BasicButton';
             justifyContent: 'space-between',
             alignItems: 'center',
             width: '100%',
-            marginTop: 12, // Añade espacio entre "Eliminar" y "Amount"
+            marginTop: 12, 
         },
         amount: {
-            alignSelf: 'flex-end', // Empuja "Amount" hacia la derecha dentro de su contenedor
+            alignSelf: 'flex-end', 
         },
         dataProduct: {
             marginBottom: 4,
