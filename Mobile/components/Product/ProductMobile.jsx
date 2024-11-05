@@ -77,8 +77,6 @@ const styles = StyleSheet.create({
         color: "#000000",
         lineHeight: 18,
         textAlign: "left",
-        marginTop: 16,
-        marginBottom: 3,
     },
     installments: {
         fontSize: 14,
