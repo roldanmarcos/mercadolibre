@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet} from 'react-native-web';
-import DataProduct from './DataProduct';
+import DataProduct from './Product/DataProduct';
 import Amount from './Amount';
 import BasicButton from './BasicButton';
 
