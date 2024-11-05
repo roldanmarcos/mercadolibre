@@ -13,7 +13,7 @@ const DataProduct = ({ name, owner }) => {
 const styles = StyleSheet.create({
     container: {
         height: 40,
-        width: '100%',
+        width: 164,
         paddingHorizontal: 5,
         backgroundColor: 'green',
     },

@@ -8,11 +8,14 @@ import RegisterForm from '../../components/RegisterForm';
 import UserMenu from '../../components/UserMenu';
 import InputSearch from '../../components/InputSearch';
 import ProductMobile from '../../components/ProductMobile';
+import CartProductMobile from '../../components/CartProductMobile';
+import sunglasses from '../../assets/icons/cartIcon.svg';
 
 export default function HomeScreen() {
   return (
     <View style={styles.general}>
       <ScrollView contentContainerStyle={styles.conteiner}>
+        <CartProductMobile name= "river"  price= '912' priceProduct= '18' image= {sunglasses} owner= 'gallardo' stock= '3' quantity= '4' productId= '31'/>
         <CustomButton title="holisboton"/>
         <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/>
         <CustomCategory title="categoria" image={fraganceIcon}/>
