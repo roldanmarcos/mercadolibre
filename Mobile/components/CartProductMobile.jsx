@@ -16,33 +16,33 @@ import BasicButton from './BasicButton';
    // }, [amount, onAmountChange]);
 
     return (
-        <View style= {styles.container}>
-            <View  style= {styles.top}>
-                <View style= {styles.imagenBrat}> 
+            <View style={styles.container}>
+                <View style={styles.top}>
+                    <View style={styles.imagenBrat} />
+                    <View style={styles.infoContainer}>
+                        <DataProduct name={name} owner={owner} style={styles.dataProduct} />
+                        <BasicButton title="Eliminar" style={styles.deleteButton} />
+                        <View style={styles.amountPriceContainer}>
+                            <Amount style={styles.amount} />
+                            <Text style={styles.topPrice}>$ {price}</Text>
+                        </View>
+                    </View>
                 </View>
-                <View style={styles.infoContainer}>
-                    <DataProduct name={name} owner={owner} style={styles.dataProduct} />
-                    <BasicButton title= 'Eliminar'/>
-                    <Amount style={styles.amount} /> 
-                </View>
-               <Text style={styles.topPrice}>$ {price}</Text>
-                </View>
-                <View  style= {styles.bottom}>
-                <Text  style= {styles.left}>Envío</Text>
-                <Text style={styles.right}>$ {price}</Text>
+                <View style={styles.bottom}>
+                    <Text style={styles.left}>Envío</Text>
+                    <Text style={styles.right}>$ {price}</Text>
                 </View>
             </View>
-    );
+        );
     }
-
+    
     const styles = StyleSheet.create({
         imagenBrat: {
             backgroundColor: '#89CC04',
             height: 81.75,
-            width: 100, 
-            marginRight: 16, 
+            width: 100,
+            marginRight: 16,
         },
-        
         container: {
             backgroundColor: '#FFFFFF',
             width: '100%',
@@ -53,24 +53,34 @@ import BasicButton from './BasicButton';
         top: {
             flexDirection: 'row',
             width: '100%',
-            alignItems: 'center',
-            justifyContent: 'space-between',
+            alignItems: 'flex-start',
             marginBottom: 10,
         },
         infoContainer: {
-            flex: 1, 
-            flexDirection: 'column', 
-            alignItems: 'flex-start', 
-            justifyContent: 'center', 
+            flex: 1,
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            justifyContent: 'flex-start',
+        },
+        amountPriceContainer: { 
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            width: '100%',
+            marginTop: 12, // Añade espacio entre "Eliminar" y "Amount"
+        },
+        amount: {
+            alignSelf: 'flex-end', // Empuja "Amount" hacia la derecha dentro de su contenedor
         },
         dataProduct: {
-            marginBottom: 4, // Espacio entre DataProduct y el botón
+            marginBottom: 4,
         },
         topPrice: {
             fontWeight: 'bold',
             fontSize: 18,
             lineHeight: 18,
-            alignSelf: 'flex-end',
+            textAlign: 'right',
+            flex: 1,
         },
         bottom: {
             flexDirection: 'row',
