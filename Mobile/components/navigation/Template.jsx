@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E7E7E7',
   },
   header: {
-    width: 393,
+    width: '100%',
     height: 60,
     paddingRight: 16,
     paddingLeft:16, 
