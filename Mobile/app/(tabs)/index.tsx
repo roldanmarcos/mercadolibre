@@ -10,25 +10,26 @@ import CartProductMobile from '../../components/CartProductMobile';
 import Amount from '../../components/Amount';
 import Template from '../../components/navigation/Template'
 import ProductMobile from '../../components/Product/ProductMobile';
+import fraganceIcon from '../../assets/icons/fraganceIcon.svg';
+import sunglasses from '../../assets/icons/cartIcon.svg';
 
 export default function HomeScreen() {
   return (
     <Template name="xd">
- <View style={styles.general}>
-      <ScrollView contentContainerStyle={styles.conteiner}>
-        <CartProductMobile name= "river"  price= '912' priceProduct= '18' owner= 'gallardo' stock= '3' quantity= '4' productId= '31'/>
-        <CustomButton title="holisboton"/>
-        <Amount/>
-        <ProductMobile name="Green and Black Glasses" owner="Emily Johnson"/>
-       {/*<CustomCategory title="categoria" image={fraganceIcon}/> */}
-        <LoginForm/>
-        <RegisterForm/>
-        <UserMenu/>
-        <InputSearch/>
-
-      </ScrollView>
-      <NavBar/>
-    </View>
+      <View style={styles.general}>
+        <ScrollView contentContainerStyle={styles.container}>
+          <CartProductMobile name= "river"  price= '912' priceProduct= '18' image= {sunglasses} owner= 'gallardo' stock= '3' quantity= '4' productId= '31'/>
+          <CustomButton title="holisboton"/>
+          <Amount/>
+          <ProductMobile />
+          <CustomCategory title="categoria" image={fraganceIcon}/> 
+          <LoginForm/>
+          <RegisterForm/>
+          <UserMenu/>
+          <InputSearch/>
+        </ScrollView>
+        <NavBar/>
+      </View>
     </Template>
   );
 }

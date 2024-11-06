@@ -17,7 +17,7 @@ const Template = ({ name, children }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#E7E7E7', // Color de fondo general
+    backgroundColor: '#E7E7E7',
   },
   header: {
     width: 393,
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     width:175,
     height: 18,
     fontSize: 24,
-    fontWeight: 300,
+    // fontWeight: 300,
     color: '#000000E5',
     lineHeight: 18,
 
