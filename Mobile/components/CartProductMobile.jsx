@@ -17,15 +17,17 @@ import BasicButton from './BasicButton';
         return (
                 <View style={styles.container}>
                     <View style={styles.top}>
-                        <View style={styles.imagenBrat} />
                         <View style={styles.infoContainer}>
+                            <View style={styles.imagenBrat} />
+                            <View style={styles.info}>
                             <DataProduct name={name} owner={owner} style={styles.dataProduct} />
-                            <BasicButton title="Eliminar" style={styles.deleteButton} />
-                            <View style={styles.amountPriceContainer}>
+                            <BasicButton title="Eliminar"/>
+                            </View>
+                        </View>
+                        <View style={styles.amountPriceContainer}>
                                 <Amount style={styles.amount} />
                                 <Text style={styles.topPrice}>$ {price}</Text>
                             </View>
-                        </View>
                     </View>
                     <View style={styles.bottom}>
                         <Text style={styles.left}>Envío</Text>
@@ -40,33 +42,38 @@ import BasicButton from './BasicButton';
                 backgroundColor: '#89CC04',
                 height: 81.75,
                 width: 100,
-                marginRight: 16,
+                marginRight: 10,
             },
             container: {
-                backgroundColor: '#FFFFFF',
+                backgroundColor: 'white',
                 width: '100%',
                 borderRadius: 8,
                 padding: 16,
-                boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.1)',
             },
             top: {
-                flexDirection: 'row',
+                flexDirection: 'column',
                 width: '100%',
                 alignItems: 'flex-start',
                 marginBottom: 10,
             },
-            infoContainer: {
-                flex: 1,
+            info: {
+                paddingTop: 5,
                 flexDirection: 'column',
+                justifyContent:'space-between',
+            },
+            infoContainer: {
+                flexDirection: 'row',
                 alignItems: 'flex-start',
                 justifyContent: 'flex-start',
+                backgroundColor: 'white',
             },
             amountPriceContainer: { 
                 flexDirection: 'row',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 width: '100%',
-                marginTop: 12, 
+                marginTop: 12,
+                paddingLeft: 124,
             },
             amount: {
                 alignSelf: 'flex-end', 
@@ -85,7 +92,7 @@ import BasicButton from './BasicButton';
                 flexDirection: 'row',
                 justifyContent: 'space-between',
                 borderTopWidth: 1,
-                borderTopColor: '#EEEEEE',
+                borderTopColor: '#00000040',
                 paddingTop: 10,
                 width: '100%',
             },
@@ -97,7 +104,7 @@ import BasicButton from './BasicButton';
                 fontSize: 16,
                 // fontWeight: 'bold',
                 color: '#333333',
-            }
+            },
         });
         
         export default CartProductMobile;

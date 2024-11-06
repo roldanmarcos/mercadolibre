@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
         flexDirection: "column", 
         justifyContent: "center",
         alignItems: "flex-start",
-
+        marginBottom: 10,
         // fontFamily: "Inter",
     },
     productName: {
