@@ -1,0 +1,92 @@
+import React from "react";
+import img from "../../assets/images/greenAndBlackGlasses.svg";
+import { Image, StyleSheet, View, Text } from "react-native";
+import DataProduct from "./DataProduct";
+
+//const ProductMobile = ({ product }) => {
+const ProductMobile = () => {
+    return (
+        <View style={styles.container}>
+            <View style={styles.Product_top}>
+                {/* <Link className="producto" key={product.id} to={/product/${product.id}}>  */}
+                    {/* <Image source={product.images[0]} accessibilityLabel={`${product.owner.name}'s product`} />  */}
+                    <Image style={styles.image} source={img} accessibilityLabel="x's product" />
+                {/* </Link> */}
+            {/* <FavButton productId={product.id} updateLikedProducts={(id) => updateLikedProducts(id)} /> */}
+            </View>
+            <View style={styles.horizontal_line}></View>
+            <View style={styles.Product_bottom}>
+                {/* <DataProduct product={product}/> */}
+                <DataProduct/>
+                <View style={styles.priceDataProduct}>
+                    {/* <Text style={styles.price}>$ {product.price ? product.price.toFixed(2) : '0.00'}</Text> */}
+                    <Text style={styles.price}>$ 65.16</Text>
+                    {/* <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text> */}
+                    <Text style={styles.installments}>En 12 cuotas de $5.43</Text>
+                </View>
+            </View>
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: "column",
+        justifyContent: "center",
+        width: 188.5,
+        // height: 284,
+        backgroundColor: "#FFFFFF",
+        borderLeftWidth: 1,
+        borderBottomWidth: 1,
+        borderColor: '#00000040',
+        // paddingVertical: 24,
+        gap: 16,
+    },
+    horizontal_line: {
+        width: "100%",
+        borderWidth: 1,
+        borderColor: "#00000040",
+        margin: 0,
+        padding: 0,
+    },
+    Product_top: {
+        height: 142,
+        // padding: 0,
+        // margin: 0,
+    },
+    image: {
+        width: 171,
+        height: 106,
+        alignSelf: "center",
+        padding: 8,
+        marginTop: 24,
+    },
+    Product_bottom: {
+        paddingHorizontal: 8,
+        gap: 16,
+    },
+    priceDataProduct: {
+        marginBottom: 24,
+        height: 40,
+        gap: 4,
+        flexDirection: "column", 
+        justifyContent: "center",
+        alignItems: "flex-start",
+    },
+    price: {
+        fontSize: 18,
+        // fontWeight: 300,
+        color: "#000000",
+        lineHeight: 18,
+        textAlign: "left",
+    },
+    installments: {
+        fontSize: 14,
+        // fontWeight: 300,
+        lineHeight: 18,
+        textAlign: "left",
+        color: "#00A650",
+    }
+});
+
+export default ProductMobile;
