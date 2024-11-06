@@ -12,12 +12,14 @@ import Template from '../../components/navigation/Template'
 import ProductMobile from '../../components/Product/ProductMobile';
 import fraganceIcon from '../../assets/icons/fraganceIcon.svg';
 import sunglasses from '../../assets/icons/cartIcon.svg';
+import FavButton from '../../components/FavButton';
 
 export default function HomeScreen() {
   return (
     <Template name="xd">
       <View style={styles.general}>
         <ScrollView contentContainerStyle={styles.container}>
+          <FavButton/>
           <CartProductMobile name= "river"  price= '912' priceProduct= '18' image= {sunglasses} owner= 'gallardo' stock= '3' quantity= '4' productId= '31'/>
           <CustomButton title="holisboton"/>
           <Amount/>
