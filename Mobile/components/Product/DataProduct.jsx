@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     },
     productName: {
         fontSize: 14,
-        fontWeight: 400,
+        // fontWeight: 400,
         lineHeight: 18,
         margin: 0,
         textAlign: "left",
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
         margin: 0,
         color: "#666666",
         fontSize: 13,
-        fontWeight: 300,
+        // fontWeight: 300,
         lineHeight: 18,
         textAlign: "left",
     },

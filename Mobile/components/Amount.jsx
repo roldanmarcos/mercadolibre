@@ -2,18 +2,21 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const Amount = () => {
-
     return (
-        <View style={styles.conteiner}>
-            <TouchableOpacity style={styles.button}>-</TouchableOpacity>
+        <View style={styles.container}>
+            <TouchableOpacity style={styles.button}>
+                <Text style={styles.buttonText}>-</Text>
+            </TouchableOpacity>
             <Text style={styles.text}>1</Text>
-            <TouchableOpacity style={styles.button}>+</TouchableOpacity>
+            <TouchableOpacity style={styles.button}>
+                <Text style={styles.buttonText}>+</Text>
+            </TouchableOpacity>
         </View>
     );
 };
 
 const styles = StyleSheet.create({
-    conteiner: {
+    container: {
         width: 101,
         height: 32,
         backgroundColor: '#ffffff',
@@ -27,12 +30,13 @@ const styles = StyleSheet.create({
         padding: 10,
     },
     button: {
+    },
+    buttonText: {
         color: '#3483FA',
     },
     text: {
         color: '#00000099',
     },
-
 });
 
 export default Amount;

@@ -3,7 +3,8 @@ import img from "../../assets/images/greenAndBlackGlasses.svg";
 import { Image, StyleSheet, View, Text } from "react-native";
 import DataProduct from "./DataProduct";
 
-const ProductMobile = ({ product }) => {
+//const ProductMobile = ({ product }) => {
+const ProductMobile = () => {
     return (
         <View style={styles.container}>
             <View style={styles.Product_top}>
@@ -15,7 +16,8 @@ const ProductMobile = ({ product }) => {
             </View>
             <View style={styles.horizontal_line}></View>
             <View style={styles.Product_bottom}>
-                <DataProduct product={product}/>
+                {/* <DataProduct product={product}/> */}
+                <DataProduct/>
                 <View style={styles.priceDataProduct}>
                     {/* <Text style={styles.price}>$ {product.price ? product.price.toFixed(2) : '0.00'}</Text> */}
                     <Text style={styles.price}>$ 65.16</Text>
@@ -73,14 +75,14 @@ const styles = StyleSheet.create({
     },
     price: {
         fontSize: 18,
-        fontWeight: 300,
+        // fontWeight: 300,
         color: "#000000",
         lineHeight: 18,
         textAlign: "left",
     },
     installments: {
         fontSize: 14,
-        fontWeight: 300,
+        // fontWeight: 300,
         lineHeight: 18,
         textAlign: "left",
         color: "#00A650",
