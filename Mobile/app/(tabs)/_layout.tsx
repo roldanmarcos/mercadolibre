@@ -1,37 +1,47 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import React, { ReactNode } from 'react';
+import { View, StyleSheet } from 'react-native';
+import NavBar from '../../components/NavBar';
 
-import { TabBarIcon } from '@/components/navigation/TabBarIcon';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'home' : 'home-outline'} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'code-slash' : 'code-slash-outline'} color={color} />
-          ),
-        }}
-      />
-    </Tabs>
-  );
+interface LayoutProps {
+  children: ReactNode;  // Esto es para tipar el 'children' correctamente
+  onHomePress: () => void;
+  onCategoriesPress: () => void;
+  onSearchPress: () => void;
+  onCartPress: () => void;
+  onPersonPress: () => void;
 }
+
+const Layout: React.FC<LayoutProps> = ({
+  children,
+  onHomePress,
+  onCategoriesPress,
+  onSearchPress,
+  onCartPress,
+  onPersonPress,
+}) => {
+  return (
+    <View style={styles.container}>
+      <View style={styles.content}>{children}</View>
+      <NavBar
+        onHomePress={onHomePress}
+        onCategoriesPress={onCategoriesPress}
+        onSearchPress={onSearchPress}
+        onCartPress={onCartPress}
+        onPersonPress={onPersonPress}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  content: {
+    flex: 1,
+    paddingBottom: 80,  // Deja espacio para la barra de navegación
+  },
+});
+
+export default Layout;
