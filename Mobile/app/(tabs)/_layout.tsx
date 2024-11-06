@@ -1,47 +1,56 @@
-import React, { ReactNode } from 'react';
-import { View, StyleSheet } from 'react-native';
-import NavBar from '../../components/NavBar';
+import React from 'react';
+import { StyleSheet, Image } from 'react-native';
+import { Tabs }       from 'expo-router';
+import homeIcon       from '../../assets/icons/homeIcon.svg';
+import categoriesIcon from '../../assets/icons/categoriesIcon.svg';
+import searchIcon     from '../../assets/icons/searchIcon.svg';
+import cartIcon       from '../../assets/icons/cartIcon.svg';
+import personIcon     from '../../assets/icons/personIcon.svg';
 
-interface LayoutProps {
-  children: ReactNode;  // Esto es para tipar el 'children' correctamente
-  onHomePress: () => void;
-  onCategoriesPress: () => void;
-  onSearchPress: () => void;
-  onCartPress: () => void;
-  onPersonPress: () => void;
+
+const renderIcon = (source) => ({ focused }) => (
+  <Image
+    source={source}
+    style={[styles.icon, { tintColor: focused ? 'black' : '#ccc' }]} 
+  />
+);
+
+export default function TabLayout() {
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarStyle: styles.tabBar,
+        tabBarHideOnKeyboard: true,
+      }}
+    >
+      <Tabs.Screen name="home" options={{ tabBarIcon: renderIcon(homeIcon) }} />
+      <Tabs.Screen name="categories" options={{ tabBarIcon: renderIcon(categoriesIcon) }} />
+      <Tabs.Screen name="search" options={{ tabBarIcon: renderIcon(searchIcon) }} />
+      <Tabs.Screen name="cart" options={{ tabBarIcon: renderIcon(cartIcon) }} />
+      <Tabs.Screen name="person" options={{ tabBarIcon: renderIcon(personIcon) }} />
+    </Tabs>
+  );
 }
 
-const Layout: React.FC<LayoutProps> = ({
-  children,
-  onHomePress,
-  onCategoriesPress,
-  onSearchPress,
-  onCartPress,
-  onPersonPress,
-}) => {
-  return (
-    <View style={styles.container}>
-      <View style={styles.content}>{children}</View>
-      <NavBar
-        onHomePress={onHomePress}
-        onCategoriesPress={onCategoriesPress}
-        onSearchPress={onSearchPress}
-        onCartPress={onCartPress}
-        onPersonPress={onPersonPress}
-      />
-    </View>
-  );
-};
-
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  tabBar: {
+    height: 80,
+    backgroundColor: 'white',
+    flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 32, 
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    elevation: 3,
   },
-  content: {
-    flex: 1,
-    paddingBottom: 80,  // Deja espacio para la barra de navegación
+  icon: {
+    width: 24,
+    height: 24,
   },
-});
 
-export default Layout;
+});
