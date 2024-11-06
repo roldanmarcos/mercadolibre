@@ -2,12 +2,14 @@ import React from "react";
 import img from "../../assets/images/greenAndBlackGlasses.svg";
 import { Image, StyleSheet, View, Text } from "react-native";
 import DataProduct from "./DataProduct";
+import FavButton from "../FavButton";
 
 //const ProductMobile = ({ product }) => {
 const ProductMobile = () => {
     return (
         <View style={styles.container}>
             <View style={styles.Product_top}>
+                <FavButton style={styles.favButton}/>
                 {/* <Link className="producto" key={product.id} to={/product/${product.id}}>  */}
                     {/* <Image source={product.images[0]} accessibilityLabel={`${product.owner.name}'s product`} />  */}
                     <Image style={styles.image} source={img} accessibilityLabel="x's product" />
@@ -51,8 +53,12 @@ const styles = StyleSheet.create({
     },
     Product_top: {
         height: 142,
-        // padding: 0,
-        // margin: 0,
+        position: 'relative',
+        alignItems: 'flex-end',
+    },
+    favButton: {
+        position: 'absolute',
+        zIndex: 10,
     },
     image: {
         width: 171,
@@ -60,6 +66,7 @@ const styles = StyleSheet.create({
         alignSelf: "center",
         padding: 8,
         marginTop: 24,
+        zIndex: 1,
     },
     Product_bottom: {
         paddingHorizontal: 8,
