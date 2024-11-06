@@ -25,9 +25,9 @@ import BasicButton from './BasicButton';
                             </View>
                         </View>
                         <View style={styles.amountPriceContainer}>
-                                <Amount style={styles.amount} />
-                                <Text style={styles.topPrice}>$ {price}</Text>
-                            </View>
+                            <Amount style={styles.amount} />
+                            <Text style={styles.topPrice}>$ {price}</Text>
+                        </View>
                     </View>
                     <View style={styles.bottom}>
                         <Text style={styles.left}>Envío</Text>
@@ -58,7 +58,6 @@ import BasicButton from './BasicButton';
             },
             info: {
                 paddingTop: 5,
-                flexDirection: 'column',
                 justifyContent:'space-between',
             },
             infoContainer: {
