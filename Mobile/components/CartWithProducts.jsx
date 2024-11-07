@@ -2,7 +2,6 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import Template from '../components/navigation/Template';
 import CartProductMobile from './Product/CartProductMobile';
-import BasicButton from './BasicButton';
 import Button from './CustomButton'
 
 
