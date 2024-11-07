@@ -81,9 +81,9 @@ import BasicButton from '../BasicButton';
                 marginBottom: 4,
             },
             topPrice: {
+                // fontWeight: 'bold',
                 fontSize: 18,
-                fontWeight: 500,
-                color: '#333333',
+                lineHeight: 18,
                 textAlign: 'right',
                 flex: 1,
             },
@@ -96,13 +96,12 @@ import BasicButton from '../BasicButton';
                 width: '100%',
             },
             left: {
-                fontSize: 18,
-                fontWeight: 500,
-                color: '#333333',
+                fontSize: 16,
+                color: '#000000',
             },
             right: {
-                fontSize: 18,
-                fontWeight: 500,
+                fontSize: 16,
+                // fontWeight: 'bold',
                 color: '#333333',
             },
         });
