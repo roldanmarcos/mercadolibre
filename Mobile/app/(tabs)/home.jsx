@@ -29,10 +29,11 @@ const styles = StyleSheet.create({
         marginVertical: 16,
         marginHorizontal: 10,
         overflow: 'hidden',
-        backgroundColor: 'white',
+
     },
     grid: {
         alignItems: 'center',
+        paddingBottom: 80,
     },
     item: {
         flex: 1,
