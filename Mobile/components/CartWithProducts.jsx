@@ -2,15 +2,15 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import Template from '../components/navigation/Template';
 import CartProductMobile from './Product/CartProductMobile';
-import Button from './CustomButton'
+import Button from './CustomButton';
 
 
 const CartWithProducts = () => {
     return (
-        <Template name="Cart" style={{ flex: 1 }}>  {/* Asegura que el contenedor principal ocupe todo el espacio disponible */}
+        <Template name="Cart" style={{ flex: 1 }}> 
             <ScrollView 
                 contentContainerStyle={styles.scrollViewContent} 
-                style={{ flex: 1 }} // Asegura que ScrollView ocupe todo el espacio visible
+                style={{ flex: 1 }} 
             > 
                 
                 <View style={styles.containerProducts}>
