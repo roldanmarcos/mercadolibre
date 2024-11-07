@@ -1,6 +1,6 @@
 import React from "react";
 import { Image, StyleSheet, TextInput, TouchableHighlight, View } from "react-native";
-import searchIcon from "../assets/icons/search-icon.svg"
+import searchIcon from "../../assets/icons/search-icon.svg"
 
 const InputSearch = () => {
     return (

@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet} from 'react-native';
-import DataProduct from './Product/DataProduct';
-import Amount from './Amount';
-import BasicButton from './BasicButton';
+import DataProduct from './DataProduct';
+import Amount from '../Amount';
+import BasicButton from '../BasicButton';
 
 
 // const CartProductMobile = ({ name, price, priceProduct, image, owner, stock, onAmountChange, quantity, onDelete, productId}) => {
