@@ -13,7 +13,7 @@ const renderIcon = (source) => ({ focused }) => (
   source={source}
   style={[
     styles.icon,
-    { tintColor: focused ? 'black' : 'gray', opacity: 1 }, // Color sólido y opacidad máxima
+    { tintColor: focused ? 'black' : 'gray', opacity: 1 }, 
   ]}
   />
 );

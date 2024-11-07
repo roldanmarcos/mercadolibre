@@ -1,18 +1,18 @@
 import {StyleSheet, ScrollView, View} from 'react-native';
-import NavBar from '../../components/NavBar';
-import CustomButton from '../../components/CustomButton';
-import CustomCategory from '../../components/CustomCategory';
-import LoginForm from '../../components/LoginForm';
-import RegisterForm from '../../components/RegisterForm';
-import UserMenu from '../../components/UserMenu';
-import InputSearch from '../../components/InputSearch';
-import CartProductMobile from '../../components/CartProductMobile';
-import Amount from '../../components/Amount';
-import Template from '../../components/navigation/Template'
-import ProductMobile from '../../components/Product/ProductMobile';
-import fraganceIcon from '../../assets/icons/fraganceIcon.svg';
-import sunglasses from '../../assets/icons/cartIcon.svg';
-import FavButton from '../../components/FavButton';
+import NavBar from '../components/NavBar';
+import CustomButton from '../components/CustomButton';
+import CustomCategory from '../components/CustomCategory';
+import LoginForm from '../components/LoginForm';
+import RegisterForm from '../components/RegisterForm';
+import UserMenu from '../components/UserMenu';
+import InputSearch from '../components/InputSearch';
+import CartProductMobile from '../components/CartProductMobile';
+import Amount from '../components/Amount';
+import Template from '../components/navigation/Template'
+import ProductMobile from '../components/Product/ProductMobile';
+import fraganceIcon from '../assets/icons/fraganceIcon.svg';
+import sunglasses from '../assets/icons/cartIcon.svg';
+import FavButton from '../components/FavButton';
 
 export default function HomeScreen() {
   return (
