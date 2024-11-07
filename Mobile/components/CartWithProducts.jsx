@@ -2,12 +2,12 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import Template from '../components/navigation/Template';
 import CartProductMobile from './Product/CartProductMobile';
-import Button from './CustomButton';
+import CustomButton from './CustomButton';
 
 
 const CartWithProducts = () => {
     return (
-        <Template name="Cart" style={{ flexGrow: 1 }}> 
+        <Template name="Cart" style={{ flex: 1 }}> 
             <ScrollView 
                 contentContainerStyle={styles.scrollViewContent} 
                 style={{ flex: 1 }} 
@@ -27,7 +27,9 @@ const CartWithProducts = () => {
                         <Text style={styles.totalText}>Total</Text>
                         <Text style={styles.totalPrice}>$ 109.000</Text>
                     </View>
-                    <Button title="Comprar" />
+                    <View style={styles.button}>
+                        <CustomButton title="Comprar" />
+                    </View>
                 </View>
             </ScrollView>
         </Template>
@@ -41,7 +43,7 @@ const styles = StyleSheet.create({
     containerProducts: {
         width: '90%',
         backgroundColor: "#FFFFFF",
-        // gap: 24,
+        gap: 24,
         paddingTop: 24,
         paddingBottom: 16,
         paddingHorizontal: 16,
@@ -50,9 +52,8 @@ const styles = StyleSheet.create({
         marginVertical: 16,
     },
     titleProduct: { 
-        // fontSize: 24,
+        fontSize: 24,
         color: '#333333',
-        // lineHeight: 18,
         textAlign: 'left',
         paddingBottom: 12,
         borderBottomWidth: 1,
@@ -80,29 +81,30 @@ const styles = StyleSheet.create({
         paddingBottom: 8,
     },
     summaryText: { 
-        // fontSize: 18,
-        // fontWeight: '300',
+        fontSize: 18,
+        fontWeight: '300',
         color: '#333333',
-        // lineHeight: 28,
     },
     summaryPrice: { 
-        // fontSize: 18,
-        // fontWeight: '300',
+        fontSize: 18,
+        fontWeight: '300',
         color: '#333333',
-        // lineHeight: 28,
     },
     totalText: { 
-        // fontSize: 24,
+        fontSize: 24,
         // fontWeight: '500',
-        // lineHeight: 28,
         color: '#333333',
     },
     totalPrice: { 
-        // fontSize: 24,
+        fontSize: 24,
         // fontWeight: '500',
-        // lineHeight: 28,
         color: '#333333',
     },
+    button: {
+        width: '100%',
+        height: 34,
+        alignSelf: 'center',
+    }
 });
 
 export default CartWithProducts;
