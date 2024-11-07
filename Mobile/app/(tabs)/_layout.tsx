@@ -10,11 +10,12 @@ import personIcon     from '../../assets/icons/personIcon.svg';
 
 const renderIcon = (source) => ({ focused }) => (
   <Image
-  source={source}
-  style={[
-    styles.icon,
-    { tintColor: focused ? 'black' : 'gray', opacity: 1 }, 
-  ]}
+    source={source}
+    tintColor={focused ? 'black' : 'gray'} // Mueve tintColor aquí
+    style={[
+      styles.icon,
+      { opacity: 1 },
+    ]}
   />
 );
 
