@@ -10,8 +10,11 @@ import personIcon     from '../../assets/icons/personIcon.svg';
 
 const renderIcon = (source) => ({ focused }) => (
   <Image
-    source={source}
-    style={[styles.icon, { tintColor: focused ? 'black' : '#ccc' }]} 
+  source={source}
+  style={[
+    styles.icon,
+    { tintColor: focused ? 'black' : 'gray', opacity: 1 }, // Color sólido y opacidad máxima
+  ]}
   />
 );
 
@@ -22,7 +25,7 @@ export default function TabLayout() {
         headerShown: false,
         tabBarShowLabel: false,
         tabBarStyle: styles.tabBar,
-        tabBarHideOnKeyboard: true,
+        tabBarHideOnKeyboard: false,
       }}
     >
       <Tabs.Screen name="home" options={{ tabBarIcon: renderIcon(homeIcon) }} />
@@ -33,7 +36,6 @@ export default function TabLayout() {
     </Tabs>
   );
 }
-
 const styles = StyleSheet.create({
   tabBar: {
     height: 80,
@@ -41,7 +43,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 32, 
+    paddingHorizontal: 32,
     position: 'absolute',
     bottom: 0,
     left: 0,
@@ -52,5 +54,4 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
   },
-
 });
