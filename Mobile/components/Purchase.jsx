@@ -43,12 +43,12 @@ const styles = StyleSheet.create({
 
     totalText: {
         fontSize: 24,
-        fontWeight: '500',
+        //fontWeight: '500',
         color: '#333333',
     },
     totalPrice: {
         fontSize: 24,
-        fontWeight: '500',
+        //fontWeight: '500',
         color: '#333333',
     },
     shippingText: {
