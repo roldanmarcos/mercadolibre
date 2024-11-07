@@ -7,12 +7,11 @@ import Button from './CustomButton';
 
 const CartWithProducts = () => {
     return (
-        <Template name="Cart" style={{ flex: 1 }}> 
+        <Template name="Cart" style={{ flexGrow: 1 }}> 
             <ScrollView 
                 contentContainerStyle={styles.scrollViewContent} 
                 style={{ flex: 1 }} 
             > 
-                
                 <View style={styles.containerProducts}>
                     <Text style={styles.titleProduct}>Productos</Text>
                     <CartProductMobile />
@@ -30,7 +29,6 @@ const CartWithProducts = () => {
                     </View>
                     <Button title="Comprar" />
                 </View>
-                
             </ScrollView>
         </Template>
     );
@@ -43,7 +41,7 @@ const styles = StyleSheet.create({
     containerProducts: {
         width: '90%',
         backgroundColor: "#FFFFFF",
-        gap: 24,
+        // gap: 24,
         paddingTop: 24,
         paddingBottom: 16,
         paddingHorizontal: 16,
@@ -52,9 +50,9 @@ const styles = StyleSheet.create({
         marginVertical: 16,
     },
     titleProduct: { 
-        fontSize: 24,
+        // fontSize: 24,
         color: '#333333',
-        lineHeight: 18,
+        // lineHeight: 18,
         textAlign: 'left',
         paddingBottom: 12,
         borderBottomWidth: 1,
@@ -82,27 +80,27 @@ const styles = StyleSheet.create({
         paddingBottom: 8,
     },
     summaryText: { 
-        fontSize: 18,
-        fontWeight: '300',
+        // fontSize: 18,
+        // fontWeight: '300',
         color: '#333333',
-        lineHeight: 28,
+        // lineHeight: 28,
     },
     summaryPrice: { 
-        fontSize: 18,
-        fontWeight: '300',
+        // fontSize: 18,
+        // fontWeight: '300',
         color: '#333333',
-        lineHeight: 28,
+        // lineHeight: 28,
     },
     totalText: { 
-        fontSize: 24,
-        fontWeight: '500',
-        lineHeight: 28,
+        // fontSize: 24,
+        // fontWeight: '500',
+        // lineHeight: 28,
         color: '#333333',
     },
     totalPrice: { 
-        fontSize: 24,
-        fontWeight: '500',
-        lineHeight: 28,
+        // fontSize: 24,
+        // fontWeight: '500',
+        // lineHeight: 28,
         color: '#333333',
     },
 });
