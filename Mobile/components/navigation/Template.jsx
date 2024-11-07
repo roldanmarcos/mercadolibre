@@ -1,16 +1,16 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
 
 const Template = ({ name, children }) => {
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
+    <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.header}>
         <Text style={styles.headerText}>{name}</Text>
-      </View>
-      <View style={styles.content}>
+      </SafeAreaView>
+      <SafeAreaView style={styles.content}>
         {children}
-      </View>
-    </View>
+      </SafeAreaView>
+    </SafeAreaView>
   );
 };
 
@@ -21,21 +21,16 @@ const styles = StyleSheet.create({
   },
   header: {
     width: '100%',
-    height: 60,
-    paddingRight: 16,
+    height: 80,
     paddingLeft:16, 
-    gap:16,
     backgroundColor: '#FFE600',
     justifyContent: 'center'
   },
   headerText: {
-    width:175,
-    height: 18,
     fontSize: 24,
     // fontWeight: 300,
     color: '#000000E5',
-    lineHeight: 18,
-
+    marginTop: 30,
   },
   content: {
     backgroundColor: '#E7E7E7', // Fondo gris
