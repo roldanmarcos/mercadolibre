@@ -29,7 +29,6 @@ const styles = StyleSheet.create({
         marginVertical: 16,
         marginHorizontal: 10,
         overflow: 'hidden',
-
     },
     grid: {
         alignItems: 'center',
