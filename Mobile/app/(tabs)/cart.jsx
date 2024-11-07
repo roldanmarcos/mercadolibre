@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     image: {
         width: 111,
         height: 95,
-        backgroundColor: "#666666",
+        color: "#666666",
         alignSelf: 'center',
     },
     text: {
