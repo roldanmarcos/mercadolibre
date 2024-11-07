@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     },
     horizontal_line: {
         width: "100%",
-        borderWidth: 1,
+        borderWidth: 0.5,
         borderColor: "#00000040",
         margin: 0,
         padding: 0,
