@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import InputWithName from "./InputWithName";
+import InputWithName from "./Inputs/InputWithName";
 import CustomButton from "./CustomButton";
 import BasicButton from "./BasicButton";
 

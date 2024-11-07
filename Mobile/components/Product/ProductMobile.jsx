@@ -9,12 +9,14 @@ const ProductMobile = () => {
     return (
         <View style={styles.container}>
             <View style={styles.Product_top}>
-                <FavButton style={styles.favButton}/>
+                <View style={styles.favButton}>
+                    <FavButton />
+                </View>
+                {/* <FavButton productId={product.id} updateLikedProducts={(id) => updateLikedProducts(id)} /> */}
                 {/* <Link className="producto" key={product.id} to={/product/${product.id}}>  */}
                     {/* <Image source={product.images[0]} accessibilityLabel={`${product.owner.name}'s product`} />  */}
-                    <Image style={styles.image} source={img} accessibilityLabel="x's product" />
+                <Image style={styles.image} source={img} accessibilityLabel="x's product" />
                 {/* </Link> */}
-            {/* <FavButton productId={product.id} updateLikedProducts={(id) => updateLikedProducts(id)} /> */}
             </View>
             <View style={styles.horizontal_line}></View>
             <View style={styles.Product_bottom}>
@@ -58,14 +60,19 @@ const styles = StyleSheet.create({
     },
     favButton: {
         position: 'absolute',
+        top: 10,
+        right: 10,
+        // marginTop: 80,
+        // paddingTop: 8,
         zIndex: 10,
     },
     image: {
         width: 171,
         height: 106,
         alignSelf: "center",
+        position: 'absolute',
         padding: 8,
-        marginTop: 24,
+        top: 24,
         zIndex: 1,
     },
     Product_bottom: {
