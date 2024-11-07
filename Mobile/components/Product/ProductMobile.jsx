@@ -1,11 +1,13 @@
 import React from "react";
-import img from "../../assets/images/greenAndBlackGlasses.svg";
 import { Image, StyleSheet, View, Text } from "react-native";
 import DataProduct from "./DataProduct";
 import FavButton from "../FavButton";
 
 //const ProductMobile = ({ product }) => {
-const ProductMobile = () => {
+const ProductMobile = ( { product }) => {
+
+    const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
+
     return (
         <View style={styles.container}>
             <View style={styles.Product_top}>
@@ -15,18 +17,18 @@ const ProductMobile = () => {
                 {/* <FavButton productId={product.id} updateLikedProducts={(id) => updateLikedProducts(id)} /> */}
                 {/* <Link className="producto" key={product.id} to={/product/${product.id}}>  */}
                     {/* <Image source={product.images[0]} accessibilityLabel={`${product.owner.name}'s product`} />  */}
-                <Image style={styles.image} source={img} accessibilityLabel="x's product" />
+                <Image style={styles.image} source={{ uri: product.images[0] }} resizeMode="contain" />
                 {/* </Link> */}
             </View>
             <View style={styles.horizontal_line}></View>
             <View style={styles.Product_bottom}>
                 {/* <DataProduct product={product}/> */}
-                <DataProduct/>
+                <DataProduct product={product}/>
                 <View style={styles.priceDataProduct}>
                     {/* <Text style={styles.price}>$ {product.price ? product.price.toFixed(2) : '0.00'}</Text> */}
-                    <Text style={styles.price}>$ 65.16</Text>
+                    <Text style={styles.price}>$ {product.price ? product.price.toFixed(2) : '0.00'}</Text>
                     {/* <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text> */}
-                    <Text style={styles.installments}>En 12 cuotas de $5.43</Text>
+                    <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text>
                 </View>
             </View>
         </View>
@@ -67,7 +69,7 @@ const styles = StyleSheet.create({
         zIndex: 10,
     },
     image: {
-        width: 171,
+        width: '100%',
         height: 106,
         alignSelf: "center",
         position: 'absolute',
