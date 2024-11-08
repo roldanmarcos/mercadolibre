@@ -6,7 +6,7 @@ const InputSelectWithName = ({name, value, onChange}) => {
     return (
         <div className="InputSelectWithName">
             <span>{name}</span>
-            <InputSelect  value={value} onChange={onChange}/>
+            <InputSelect value={value} onChange={onChange}/>
         </div>
     );
 };
