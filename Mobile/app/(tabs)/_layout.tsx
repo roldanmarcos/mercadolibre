@@ -1,13 +1,11 @@
 import React from 'react';
-import { StyleSheet, Image } from 'react-native';
-import { Tabs }       from 'expo-router';
-import HomeIcon       from '../../assets/icons/homeIcon.svg';
+import { StyleSheet } from 'react-native';
+import { Tabs } from 'expo-router';
+import HomeIcon from '../../assets/icons/homeIcon.svg';
 import CategoriesIcon from '../../assets/icons/categoriesIcon.svg';
-import SearchIcon     from '../../assets/icons/searchIcon.svg';
-import CartIcon       from '../../assets/icons/cartIcon.svg';
-import PersonIcon     from '../../assets/icons/personIcon.svg';
-
-
+import SearchIcon from '../../assets/icons/searchIcon.svg';
+import CartIcon from '../../assets/icons/cartIcon.svg';
+import PersonIcon from '../../assets/icons/personIcon.svg';
 
 export default function TabLayout() {
   return (
@@ -19,15 +17,58 @@ export default function TabLayout() {
         tabBarHideOnKeyboard: false,
       }}
     >
-      <Tabs.Screen name="home" options={{ tabBarIcon: () => <HomeIcon fill="blue"/> }} />
-      <Tabs.Screen name="categories" options={{ tabBarIcon: () => <CategoriesIcon fill="blue"/>}} />
-      <Tabs.Screen name="search" options={{ tabBarIcon: () => <SearchIcon fill="blue"/> }} />
-      <Tabs.Screen name="cart" options={{ tabBarIcon: () => <CartIcon fill="blue"/> }} />
-      <Tabs.Screen name="person" options={{ tabBarIcon: () => <PersonIcon fill="blue"/> }} />
-      <Tabs.Screen name="pruebas" options={{ tabBarIcon: () => <PersonIcon fill="blue"/> }} />
+      <Tabs.Screen
+        name="home"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <HomeIcon fill="black" opacity={focused ? 1 : 0.3} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="categories"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <CategoriesIcon fill="black" opacity={focused ? 1 : 0.3} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="search"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <SearchIcon fill="black" opacity={focused ? 1 : 0.3} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="cart"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <CartIcon fill="black" opacity={focused ? 1 : 0.3} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="person"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="pruebas"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
+
 const styles = StyleSheet.create({
   tabBar: {
     height: 80,
@@ -35,12 +76,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 32,
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
     elevation: 3,
-    borderColor: 'white'
-  }
+    borderColor: 'white',
+    paddingHorizontal: 12,
+  },
 });
