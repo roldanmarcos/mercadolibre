@@ -14,14 +14,11 @@ export default function HomeScreen() {
     // Función para obtener los productos
     const fetchProducts = async (newPage) => {
         try {
-            console.log(`Fetching products for page: ${newPage}`); // Verifica la página solicitada
-
             if (newPage === 1) {
-                setLoading(true);  // Muestra un loading general al iniciar
+                setLoading(true);  
             } else {
-                setIsLoadingMore(true); // Muestra un loading para paginación
+                setIsLoadingMore(true);
             }
-
             const response = await service.getAllProducts(newPage);
             const { products: newProducts, totalPages: fetchedTotalPages } = response;
 
