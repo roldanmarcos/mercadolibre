@@ -24,6 +24,7 @@ export default function TabLayout() {
       <Tabs.Screen name="search" options={{ tabBarIcon: () => <SearchIcon fill="blue"/> }} />
       <Tabs.Screen name="cart" options={{ tabBarIcon: () => <CartIcon fill="blue"/> }} />
       <Tabs.Screen name="person" options={{ tabBarIcon: () => <PersonIcon fill="blue"/> }} />
+      <Tabs.Screen name="pruebas" options={{ tabBarIcon: () => <PersonIcon fill="blue"/> }} />
     </Tabs>
   );
 }
