@@ -81,6 +81,7 @@ import BasicButton from '../BasicButton';
                 marginBottom: 4,
             },
             topPrice: {
+                // fontWeight: 'bold',
                 fontSize: 18,
                 // fontWeight: 500,
                 color: '#333333',
