@@ -3,6 +3,8 @@ import Template from "../../components/navigation/Template";
 import { FlatList, StyleSheet, View } from "react-native";
 import CustomCategory from "../../components/CustomCategory"; 
 import fraganceIcon from "../../assets/icons/fraganceIcon.svg";  // Asegúrate de que esta ruta y el archivo sean correctos
+import service from '../../service/Api'
+
 
 const categories = [
     { id: "1", title: "Furniture" },
