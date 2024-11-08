@@ -40,9 +40,5 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     elevation: 3,
-  },
-  icon: {
-    width: 24,
-    height: 24,
-  },
+  }
 });
