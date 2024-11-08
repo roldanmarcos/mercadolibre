@@ -33,6 +33,7 @@ export default function TabLayout() {
       <Tabs.Screen name="search" options={{ tabBarIcon: renderIcon(searchIcon) }} />
       <Tabs.Screen name="cart" options={{ tabBarIcon: renderIcon(cartIcon) }} />
       <Tabs.Screen name="person" options={{ tabBarIcon: renderIcon(personIcon) }} />
+      <Tabs.Screen name="pruebas" options={{ tabBarIcon: renderIcon(personIcon) }} />
     </Tabs>
   );
 }
