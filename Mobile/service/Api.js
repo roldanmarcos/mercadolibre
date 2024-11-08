@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const baseUrl = 'http://192.168.1.103:7070';
+const baseUrl = 'http://192.168.1.63:7070';
 
 const login = async (email, password) => {
   try {
