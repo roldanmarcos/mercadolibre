@@ -6,66 +6,70 @@ import CategoriesIcon from '../../assets/icons/categoriesIcon.svg';
 import SearchIcon from '../../assets/icons/searchIcon.svg';
 import CartIcon from '../../assets/icons/cartIcon.svg';
 import PersonIcon from '../../assets/icons/personIcon.svg';
+import Toast from 'react-native-toast-message';
 
 export default function TabLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarShowLabel: false,
-        tabBarStyle: styles.tabBar,
-        tabBarHideOnKeyboard: false,
-      }}
-    >
-      <Tabs.Screen
-        name="home"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <HomeIcon fill="black" opacity={focused ? 1 : 0.3} />
-          ),
+    <>
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarShowLabel: false,
+          tabBarStyle: styles.tabBar,
+          tabBarHideOnKeyboard: false,
         }}
-      />
-      <Tabs.Screen
-        name="categories"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <CategoriesIcon fill="black" opacity={focused ? 1 : 0.3} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="search"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <SearchIcon fill="black" opacity={focused ? 1 : 0.3} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="cart"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <CartIcon fill="black" opacity={focused ? 1 : 0.3} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="person"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="pruebas"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
-          ),
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="home"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <HomeIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="categories"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <CategoriesIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="search"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <SearchIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="cart"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <CartIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="person"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="pruebas"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+      </Tabs>
+      <Toast/>
+    </>
   );
 }
 
