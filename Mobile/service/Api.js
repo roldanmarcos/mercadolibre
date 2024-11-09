@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const baseUrl = 'http://192.168.1.103:7070';
+const baseUrl = 'http://192.168.0.130:7070';
 
 const login = async (email, password) => {
   try {
@@ -25,10 +25,9 @@ const register = async (name, email, password, image) => {
       image: image
     });
 
-    const token = response.headers['Authorization'];
-    return { token, user: response.data }; 
+    return response ; 
   } catch (error) {
-    console.error("Error al registrar usuario: ", error.response.data.message);
+    console.error("Error al registrar usuario: ", error.response);
     throw error;
   }
 };
