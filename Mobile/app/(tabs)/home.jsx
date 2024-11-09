@@ -5,29 +5,24 @@ import service from "../../service/Api";
 import ProductMobile from "../../components/Product/ProductMobile";
 
 export default function HomeScreen() {
-    const [products, setProducts] = useState([]); // Estado para almacenar productos
-    const [loading, setLoading] = useState(true); // Estado para el loading inicial
-    const [page, setPage] = useState(1); // Página inicial para cargar productos
-    const [totalPages, setTotalPages] = useState(1); // Total de páginas para la paginación
-    const [isLoadingMore, setIsLoadingMore] = useState(false); // Estado para verificar si estamos cargando más productos
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-    // Función para obtener los productos
     const fetchProducts = async (newPage) => {
         try {
-            console.log(`Fetching products for page: ${newPage}`); // Verifica la página solicitada
-
             if (newPage === 1) {
-                setLoading(true);  // Muestra un loading general al iniciar
+                setLoading(true);
             } else {
-                setIsLoadingMore(true); // Muestra un loading para paginación
+                setIsLoadingMore(true);
             }
 
             const response = await service.getAllProducts(newPage);
             const { products: newProducts, totalPages: fetchedTotalPages } = response;
 
-            // Verifica que los productos realmente se obtuvieron antes de actualizar el estado
             if (newProducts) {
-                console.log(`Received products for page ${newPage}:`, newProducts);
 
                 setProducts((prevProducts) =>
                     newPage === 1 ? newProducts : [...prevProducts, ...newProducts]
@@ -45,7 +40,7 @@ export default function HomeScreen() {
     };
 
     useEffect(() => {
-        fetchProducts(page); // Llama a la función cuando el componente se monta o cambia de página
+        fetchProducts(page);
     }, [page]);
 
     const handleLoadMore = () => {
@@ -57,7 +52,7 @@ export default function HomeScreen() {
     return (
         <Template name="Latest updated products">
             <View style={styles.container}>
-                {loading && page === 1 ? ( // Muestra el loader principal si es la primera página
+                {loading && page === 1 ? ( 
                     <ActivityIndicator size="large" color="#0000ff" />
                 ) : (
                     <FlatList
@@ -71,7 +66,7 @@ export default function HomeScreen() {
                         onEndReachedThreshold={0.5}
                         ListFooterComponent={
                             isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
-                        } // Loader para paginación
+                        }
                     />
                 )}
             </View>
