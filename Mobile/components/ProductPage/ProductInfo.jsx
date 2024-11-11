@@ -1,0 +1,66 @@
+import React from "react";
+import { View, StyleSheet, Image, Text } from "react-native";
+import CustomButton from "../CustomButton";
+import DataProduct from "../Product/DataProduct";
+
+const ProductInfo = ({ product }) => {
+    return (
+        <View style={styles.container}>
+            <DataProduct product={product} />
+            <View style={styles.photoContainer}>
+                <Image />
+            </View>
+            <View style={styles.otherPhotosContainer}>
+                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
+                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
+                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
+            </View>
+            <View style={styles.prices}>
+                <Text style={styles.price}>$ {product.price}</Text>
+                <Text style={styles.installments}>En 12 cuotas de $ 10</Text>
+            </View>
+            <View style={styles.shippingContainer}>
+                <Text style={styles.shipping}>Shipping: $ 65,16</Text>
+            </View>
+            <CustomButton title="Add on cart" />
+        </View>
+    );
+}
+
+const styles = StyleSheet.create ({
+    container: {
+        gap: 10,
+    },  
+    photoContainer: {
+        height: 200,
+    },
+    otherPhotosContainer: {
+        height: 80,
+        flexDirection: 'row',
+        gap: 10,
+        alignItems: 'center',
+        paddingLeft: 10,
+    },
+    prices: {
+        gap: 4,
+    },
+    price: {
+        fontSize: 18,
+        color: "#000000",
+        lineHeight: 18,
+        textAlign: "left",
+    },
+    installments: {
+        fontSize: 14,
+        lineHeight: 18,
+        textAlign: "left",
+        color: "#00A650",
+    },
+    shippingContainer: {
+    },
+    shipping: {
+        fontSize: 16,
+    }
+});
+
+export default ProductInfo;
