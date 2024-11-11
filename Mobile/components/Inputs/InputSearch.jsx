@@ -1,45 +1,57 @@
 import React from "react";
-import { Image, StyleSheet, TextInput, TouchableHighlight, View } from "react-native";
-import searchIcon from "../../assets/icons/search-icon.svg"
+import { StyleSheet, TextInput, TouchableHighlight, View } from "react-native";
+import SearchIcon from "../../assets/icons/search-icon.svg";
 
-const InputSearch = () => {
+const InputSearch = ({ searchQuery, onSearchChange, onSearchSubmit }) => {
     return (
         <View style={styles.container}>
-            <TextInput style={styles.input} placeholder="Buscar productos, marcas y más..."></TextInput>
-            <TouchableHighlight  style={styles.button}>
-                <Image source={searchIcon}/>
-            </TouchableHighlight >
+            <TextInput
+                style={styles.input}
+                placeholder="Buscar productos, marcas y más..."
+                value={searchQuery}
+                onChangeText={onSearchChange}
+                onSubmitEditing={onSearchSubmit}
+            />
+            <View style={styles.verticalLine} />
+            <TouchableHighlight style={styles.button} onPress={onSearchSubmit}>
+                <SearchIcon />
+            </TouchableHighlight>
         </View>
     );
-}
+};
 
 const styles = StyleSheet.create({
     container: {
-        position: 'relative',
-        justifyContent: 'center',
-    },
-    input: {
-        height: 40,
-        backgroundColor: 'white',
-        borderColor: 'transparent',
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginHorizontal: 8,
+        overflow: 'hidden',
         borderWidth: 0,
         borderRadius: 2,
+        backgroundColor: 'white',
+        elevation: 3,
+    },
+    input: {
+        flex: 1,
+        height: 40,
+        borderColor: 'transparent',
         paddingLeft: 10,
-        marginHorizontal: 8,
         fontSize: 16,
     },
     button: {
-        position: 'absolute',
-        height: 24,
-        width: 34,
-        borderLeftColor: '#00000099',
-        borderLeftWidth: 1,
+        height: 40,
+        width: 44,
         alignItems: 'center',
         justifyContent: 'center',
         paddingLeft: 10,
-        right: 16,
-        marginHorizontal: 7,
+        paddingRight: 10,
     },
+    verticalLine: {
+        height: 24,
+        width: 1,
+        backgroundColor: '#00000099',
+        marginLeft: 10,
+    }
 });
 
 export default InputSearch;
