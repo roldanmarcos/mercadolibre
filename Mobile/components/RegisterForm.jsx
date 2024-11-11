@@ -17,14 +17,12 @@ const RegisterForm = () => {
         setError('');
         try {
             const result = await service.register(name, email, password, image);
-            console.log("Registro exitoso: ", result);
             Toast.show({
                 type: 'success',
                 text1: 'Registro exitoso',
                 text2: 'Te has registrado correctamente',
             });
         } catch (err) {
-            console.log("Error en el registro: ", err);
             setError('Credenciales inválidas, intenta nuevamente.');
             Toast.show({
                 type: 'error',
