@@ -1,17 +1,53 @@
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import InputWithName from "./Inputs/InputWithName";
 import CustomButton from "./CustomButton";
 import BasicButton from "./BasicButton";
+import service from "../service/Api";
+import Toast from 'react-native-toast-message';
 
 const LoginForm = () => {
+
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+
+    const login =  async () => {
+        try {
+            const result = await service.login(email, password);
+            Toast.show({
+                type: 'success',
+                text1: 'Inicio de sesión exitoso',
+                text2: 'Iniciaste sesión correctamente',
+            });
+        } catch (err) {
+            setError('Credenciales inválidas, intenta nuevamente.');
+            Toast.show({
+                type: 'error',
+                text1: 'Error de Inicio de sesión',
+                text2: 'Hubo un problema al iniciar sesión, intenta nuevamente.',
+            });
+        }
+    }
+
     return (
         <View style={styles.conteiner}>
             <Text style={styles.title}>Login</Text>
             <View style={styles.divider} />
-            <InputWithName title="Email" example="example123@gmail.com"/>
-            <InputWithName title="Password" example="*****"/>
-            <CustomButton title="Login"/>
+            <InputWithName 
+                title="Email" 
+                example="example123@gmail.com"
+                value={email}
+                onChangeText={(text) => setEmail(text)} 
+            />
+            <InputWithName 
+                title="Password" 
+                example="*****"
+                value={password}
+                secureTextEntry={true} 
+                onChangeText={(text) => setPassword(text)} 
+            />
+            <CustomButton title="Login" onPress={login}/>
             <BasicButton title="Register"/>
         </View>
     );
