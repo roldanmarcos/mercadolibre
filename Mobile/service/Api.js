@@ -1,4 +1,5 @@
 import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const baseUrl = 'http://192.168.0.130:7070';
 
@@ -6,12 +7,13 @@ const login = async (email, password) => {
   try {
     const response = await axios.post(`${baseUrl}/login`, {
       email: email,
-      password: password
+      password: password,
     });
-    localStorage.setItem('token', response.headers['authorization']);
-    return { user: response.data }; 
+    await AsyncStorage.setItem('token', response.headers['authorization']);
+    
+    return { user: response.data };
   } catch (error) {
-    console.error("Error al iniciar sesión: ", error);
+    console.error("Error al iniciar sesión:", error);
     throw error;
   }
 };
