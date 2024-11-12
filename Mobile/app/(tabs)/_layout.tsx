@@ -28,7 +28,7 @@ export default function TabLayout() {
           }}
         />
         <Tabs.Screen
-          name="categories"
+          name="categories/categories"
           options={{
             tabBarIcon: ({ focused }) => (
               <CategoriesIcon fill="black" opacity={focused ? 1 : 0.3} />
