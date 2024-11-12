@@ -1,27 +1,41 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Template from "../../components/navigation/Template";
 import { FlatList, StyleSheet, View } from "react-native";
 import CustomCategory from "../../components/CustomCategory"; 
-import fraganceIcon from "../../assets/icons/fraganceIcon.svg";  // Asegúrate de que esta ruta y el archivo sean correctos
+import FraganceIcon from "../../assets/icons/fraganceIcon.svg";  
 import service from '../../service/Api'
 
 
-const categories = [
-    { id: "1", title: "Furniture" },
-    { id: "2", title: "Beauty" },
-    { id: "3", title: "Fragrances" },
-    { id: "4", title: "Groceries" },
-    // Agrega más categorías si es necesario
-];
+
+
 
 export default function Categories() {
+    const [categories, setCategories] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const data = await service.getCategories();
+                setCategories(data);
+                setLoading(false);
+            } catch (err) {
+                setError(err.message);
+                setLoading(false);
+            }
+        };
+        fetchCategories();
+    }, []);
+
     return (
         <Template name="Categories">
             <View style={styles.container}>
                 <FlatList
                     data={categories}
                     renderItem={({ item }) => (
-                        <CustomCategory title={item.title} image={fraganceIcon} />
+                        <CustomCategory title={item.name} image={() => <FraganceIcon/>} />
                     )}
                     keyExtractor={(item) => item.id}
                     numColumns={2}  // Dos columnas

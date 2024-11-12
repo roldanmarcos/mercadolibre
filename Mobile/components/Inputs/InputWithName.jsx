@@ -1,19 +1,23 @@
 import React from "react";
-import { TextInput } from "react-native";
-import { StyleSheet, Text, View } from "react-native";
+import { TextInput, StyleSheet, Text, View } from "react-native";
 
-const InputWithName = ({ title, example }) => {
+const InputWithName = ({ title, example, value, onChangeText, secureTextEntry }) => {
     return (
-        <View style={styles.conteiner}>
-            <Text style={styles.title}>{title} </Text>
-            <TextInput style={styles.input} placeholder={example}></TextInput>
+        <View style={styles.container}>
+            <Text style={styles.title}>{title}</Text>
+            <TextInput
+                style={styles.input}
+                placeholder={example}
+                value={value}
+                onChangeText={onChangeText}
+                secureTextEntry={secureTextEntry}
+            />
         </View>
     );
-}
-
+};
 
 const styles = StyleSheet.create({
-    conteiner: {
+    container: {
         height: 59,
         width: '100%',
         marginBottom: 16,
@@ -24,10 +28,9 @@ const styles = StyleSheet.create({
     },
     input: {
         height: 32,
-        borderWidth: 0,
+        borderWidth: 1,
         borderRadius: 2,
-        elevation: 0.1,
-        borderColor: 'transparent',
+        borderColor: '#ccc',
         paddingHorizontal: 10,
         marginTop: 8,
     },

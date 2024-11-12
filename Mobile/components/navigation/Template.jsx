@@ -28,12 +28,11 @@ const styles = StyleSheet.create({
   },
   headerText: {
     fontSize: 24,
-    // fontWeight: 300,
     color: '#000000E5',
     marginTop: 30,
   },
   content: {
-    backgroundColor: '#E7E7E7', // Fondo gris
+    backgroundColor: '#E7E7E7',
     flex: 1
   },
 });

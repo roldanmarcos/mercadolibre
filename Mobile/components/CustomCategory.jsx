@@ -4,10 +4,10 @@ import { StyleSheet, Text, TouchableOpacity, Image, Dimensions } from "react-nat
 // Obtener el ancho de la pantalla
 const { width } = Dimensions.get('window');
 
-const CustomCategory = ({title, image}) => {
+const CustomCategory = ({ title, image: Icon }) => {
     return (
         <TouchableOpacity style={styles.button}>
-            <Image source={image} style={styles.image} />
+            <Icon width="70%" height="60%" fill='blue' />
             <Text style={styles.buttonText}>{title}</Text>
         </TouchableOpacity>
     );
@@ -24,15 +24,10 @@ const styles = StyleSheet.create({
         elevation: 3,
         margin: 4,
     },
-    image: {
-        width: '70%',
-        height: '60%',
-        resizeMode: 'contain',
-    },
     buttonText: {
         color: 'black',
         fontSize: 18,
-    },
+    }
 });
 
 export default CustomCategory;
