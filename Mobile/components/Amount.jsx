@@ -1,15 +1,40 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import service from '../service/Api';
 
-const Amount = () => {
+const Amount = ({ amount, setAmount, max, productId }) => {
+
+
+    const increaseAmount = async () => {
+        if (amount < max) {
+            try {
+                await service.addProductToCart(productId, amount + 1);
+                setAmount(amount + 1);
+            } catch (error) {
+                console.error("Error incrementando la cantidad:", error);
+            }
+        }
+    };
+
+    const decreaseAmount = async () => {
+        if (amount > 1) {
+            try {
+                await service.deleteProductFromCartProductToCart(productId, amount - 1);
+                setAmount(amount - 1);
+            } catch (error) {
+                console.error("Error decrementando la cantidad:", error);
+            }
+        }
+    };
+
     return (
         <View style={styles.container}>
-            <TouchableOpacity style={styles.button}>
-                <Text style={styles.buttonText}>-   </Text>
+            <TouchableOpacity style={styles.button} onPress={decreaseAmount}>
+                <Text style={styles.buttonText}>-</Text>
             </TouchableOpacity>
-            <Text style={styles.text}>1</Text>
-            <TouchableOpacity style={styles.button}>
-                <Text style={styles.buttonText}>   +</Text>
+            <Text style={styles.text}>{amount}</Text>
+            <TouchableOpacity style={styles.button} onPress={increaseAmount}>
+                <Text style={styles.buttonText}>+</Text>
             </TouchableOpacity>
         </View>
     );
@@ -46,3 +71,6 @@ const styles = StyleSheet.create({
 });
 
 export default Amount;
+
+
+

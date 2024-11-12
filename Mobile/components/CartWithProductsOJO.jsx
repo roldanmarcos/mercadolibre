@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import Template from '../components/navigation/Template';
+import Template from './navigation/Template';
 import CartProductMobile from './Product/CartProductMobile';
 import CustomButton from './CustomButton';
 
-
+// NO SE USA
 const CartWithProducts = () => {
 
     const [cart, setCart] = useState({ user: null, items: [] });
@@ -85,7 +85,7 @@ const CartWithProducts = () => {
     const quantityProducts = cart?.items.reduce((acc, item) => acc + item.product.quantity, 0);
 
     if (error) {
-        return <div>Error: {error}</div>;
+        return <View> <Text> Error: {error} </Text> </View>;
     }
 
     if (cart?.items.length === 0) {
@@ -104,16 +104,11 @@ const CartWithProducts = () => {
                     <Text style={styles.titleProduct}>Productos</Text>
                     <FlatList
                         data={cart.items}
-                        renderItem={({ item }) => <CartProductMobile    name= {item.name}
-                                                                        owner={item.product.owner.name}
-                                                                        priceProduct={item.product.price}
-                                                                        price={item.product.shipping}
-                                                                        image={item.product.images[0]}
-                                                                        stock={item.product.stock}
+                        renderItem={({ item }) => <CartProductMobile    product= {item.product}
                                                                         quantity={item.amount}
                                                                         onAmountChange={(newAmount) => updateAmount(item.product.id, newAmount)}
                                                                         onDelete={() => handleDelete(item.product.id)}
-                                                                        productId={item.product.id} />}
+                                                                        />}
                         keyExtractor={(item) => item.id.toString()}
                         />
                        
