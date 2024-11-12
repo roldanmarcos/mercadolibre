@@ -18,7 +18,6 @@ export default function HomeScreen() {
             } else {
                 setIsLoadingMore(true);
             }
-
             const response = await service.getAllProducts(newPage);
             const { products: newProducts, totalPages: fetchedTotalPages } = response;
 
