@@ -11,7 +11,7 @@ const CartEmptyPage = () => {
                 <Image style={styles.image} source={emptyCart} accessibilityLabel="It's an empty cart" ></Image>
                 <Text style={styles.text}>Empezá un carrito de compras!</Text>
                 <View style={styles.button}>
-                    <CustomButton title="Descubrir productos"/>
+                    <CustomButton title="Descubrir productos" onPress={toHome}/>
                 </View>
             </View>
         </Template>

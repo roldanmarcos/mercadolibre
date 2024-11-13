@@ -4,6 +4,7 @@ import { StyleSheet, View, Text, ScrollView, FlatList } from "react-native";
 import CartProductMobile from '../../components/Product/CartProductMobile';
 import CustomButton from "../../components/CustomButton";
 import CartEmptyPage from "../../components/CartEmptyPage";
+import service from '../../service/Api';
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
@@ -14,6 +15,8 @@ export default function Cart() {
         const fetchCart = async () => {
             try {
                 const cartResponse = await service.getCart();
+                console.log("Cart Response:", cartResponse);
+                
                 
                 if (cartResponse.items.length === 0) {
                     setCart(cartResponse);
@@ -26,7 +29,6 @@ export default function Cart() {
                         ...item,
                         product: {
                             ...item.product,
-                            price: productResponse.price,
                             stock: productResponse.stock,
                             quantity: item.amount || 1,
                         },
@@ -110,11 +112,11 @@ export default function Cart() {
                 <View style={styles.summaryContainer}> 
                     <View style={styles.summaryRowShipping}>
                         <Text style={styles.summaryText}>Envíos ({cart.items.length})</Text>
-                        <Text style={styles.summaryPrice}>$ {totalShipping}</Text>
+                        <Text style={styles.summaryPrice}>$ {totalShipping.toFixed(2)}</Text>
                     </View>
                     <View style={styles.summaryRowTotal}>
                         <Text style={styles.totalText}>Total</Text>
-                        <Text style={styles.totalPrice}>$ {totalProducts}</Text>
+                        <Text style={styles.totalPrice}>$ {totalProducts.toFixed(2)}</Text>
                     </View>
                     <View style={styles.button}>
                         <CustomButton title="Comprar" />

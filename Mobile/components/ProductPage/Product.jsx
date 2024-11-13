@@ -8,9 +8,6 @@ import QuestionProduct from "./QuestionProduct";
 
 const Product = () => {
 
-    const owner = {
-        name: "Sophie Jonson"
-    };
     const product = {
         title: "Green And Black Thong",
         owner: owner,

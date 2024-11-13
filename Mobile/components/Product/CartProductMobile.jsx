@@ -1,5 +1,5 @@
 import {React, useState, useEffect } from 'react';
-import { View, Text, StyleSheet} from 'react-native';
+import { View, Text, StyleSheet, Image} from 'react-native';
 import DataProduct from './DataProduct';
 import Amount from '../Amount';
 import BasicButton from '../BasicButton';
@@ -17,20 +17,20 @@ import BasicButton from '../BasicButton';
                 <View style={styles.container}>
                     <View style={styles.top}>
                         <View style={styles.infoContainer}>
-                         {/* Image style={styles.imagenBrat} accessibilityLabel="It's an product" ></Image> */}
+                         <Image source={product.images[0]} style={styles.imagenBrat}/> 
                             <View style={styles.info}>
                             <DataProduct product={product} style={styles.dataProduct} />
                             <BasicButton title="Eliminar" onPress={onDelete} />
                             </View>
                         </View>
                         <View style={styles.amountPriceContainer}>
-                            <Amount style={styles.amount} />
-                            <Text style={styles.topPrice}>$ {product.price}</Text>
+                            <Amount style={styles.amount} setAmount={setAmount} />
+                            <Text style={styles.topPrice}>$ {product.price.toFixed(2)}</Text>
                         </View>
                     </View>
                     <View style={styles.bottom}>
                         <Text style={styles.left}>Envío</Text>
-                        <Text style={styles.right}>$ {product.shipping.price}</Text>
+                        <Text style={styles.right}>$ {product.shipping.toFixed(2)}</Text>
                     </View>
                 </View>
             );
