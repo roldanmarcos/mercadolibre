@@ -20,14 +20,15 @@ export default function Cart() {
 
 const styles = StyleSheet.create({
     container: {
-        width: '90%',
+        flex: 1,
         gap: 24,
-        flex: 0.9,
         backgroundColor: '#FFFFFF',
-        alignSelf: 'center',
+        alignItems: 'center',
         borderRadius: 8,
-        marginVertical: 16,
-        marginHorizontal: 10,
+        marginTop: 16,
+        marginBottom: 96,
+        marginHorizontal: 8,
+        paddingHorizontal: 16,
         flexDirection: 'column',
         justifyContent: 'center',
     },
@@ -35,17 +36,14 @@ const styles = StyleSheet.create({
         width: 111,
         height: 95,
         color: "#666666",
-        alignSelf: 'center',
     },
     text: {
         fontSize: 32,
-        // fontWeight: 400,
         textAlign: "center",
         color: "#000000",
     },
     button: {
         width: 168,
         height: 34,
-        alignSelf: 'center',
     }
 });
