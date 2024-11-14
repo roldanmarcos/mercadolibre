@@ -46,7 +46,8 @@ const RegisterForm = () => {
                 title="Email" 
                 example="example123@gmail.com" 
                 value={email} 
-                onChangeText={(text) => setEmail(text)} 
+                onChangeText={(text) => setEmail(text)}
+                autoCapitalize="none"
             />
             <InputWithName 
                 title="Image" 
@@ -60,6 +61,7 @@ const RegisterForm = () => {
                 value={password} 
                 secureTextEntry={true} 
                 onChangeText={(text) => setPassword(text)} 
+                autoCapitalize="none"
             />
             {error ? <Text style={styles.error}>{error}</Text> : null}
             <CustomButton title="Register" onPress={register} />

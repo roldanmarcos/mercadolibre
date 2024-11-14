@@ -1,7 +1,10 @@
 import React from "react";
 import { TextInput, StyleSheet, Text, View } from "react-native";
 
-const InputWithName = ({ title, example, value, onChangeText, secureTextEntry }) => {
+const InputWithName = ({ title, example, value, onChangeText, secureTextEntry, autoCapitalize }) => {
+    // Establece autoCapitalize en "sentences" por defecto, a menos que se pase "none" como parámetro.
+    const capitalizeSetting = autoCapitalize !== undefined ? autoCapitalize : "sentences";
+
     return (
         <View style={styles.container}>
             <Text style={styles.title}>{title}</Text>
@@ -11,6 +14,7 @@ const InputWithName = ({ title, example, value, onChangeText, secureTextEntry })
                 value={value}
                 onChangeText={onChangeText}
                 secureTextEntry={secureTextEntry}
+                autoCapitalize={capitalizeSetting} // Aplica la configuración determinada
             />
         </View>
     );

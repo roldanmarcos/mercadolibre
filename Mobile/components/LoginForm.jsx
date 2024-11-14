@@ -38,7 +38,8 @@ const LoginForm = () => {
                 title="Email" 
                 example="example123@gmail.com"
                 value={email}
-                onChangeText={(text) => setEmail(text)} 
+                onChangeText={(text) => setEmail(text)}
+                autoCapitalize="none"
             />
             <InputWithName 
                 title="Password" 
@@ -46,6 +47,7 @@ const LoginForm = () => {
                 value={password}
                 secureTextEntry={true} 
                 onChangeText={(text) => setPassword(text)} 
+                autoCapitalize="none"
             />
             <CustomButton title="Login" onPress={login}/>
             <BasicButton title="Register"/>
