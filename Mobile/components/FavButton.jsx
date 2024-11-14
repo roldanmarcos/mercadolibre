@@ -1,7 +1,7 @@
 import React from "react";
-import { StyleSheet, TouchableHighlight, Image } from "react-native";
-import starIcon from "../assets/icons/starIcon.svg";
-import starIconFilled from "../assets/icons/starIconFilled.svg";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+import StarIcon from "../assets/icons/starIcon.svg";
+import StarIconFilled from "../assets/icons/starIconFilled.svg";
 import { useState } from 'react';
 
 const FavButton = () => {
@@ -13,9 +13,11 @@ const FavButton = () => {
     };
 
     return (
-        <TouchableHighlight style={styles.container} onPress={toggleLiked}>
-            <Image style={styles.img} source={isLiked ? starIconFilled : starIcon}></Image>
-        </TouchableHighlight>
+        <TouchableOpacity  onPress={toggleLiked}>
+            <View style={styles.container}>
+                {isLiked ? <StarIconFilled/> : <StarIcon/>}
+            </View>
+        </TouchableOpacity>
     );
 }
 
