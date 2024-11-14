@@ -4,9 +4,9 @@ import { StyleSheet, Text, TouchableOpacity, Image, Dimensions } from "react-nat
 // Obtener el ancho de la pantalla
 const { width } = Dimensions.get('window');
 
-const CustomCategory = ({ title, image: Icon }) => {
+const CustomCategory = ({ title, image: Icon, onPress }) => {
     return (
-        <TouchableOpacity style={styles.button}>
+        <TouchableOpacity style={styles.button} onPress={onPress}>
             <Icon width="70%" height="60%" fill='blue' />
             <Text style={styles.buttonText}>{title}</Text>
         </TouchableOpacity>

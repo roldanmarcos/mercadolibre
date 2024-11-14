@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import Template from "../../components/navigation/Template";
+import Template from "../../../components/navigation/Template";
 import { FlatList, StyleSheet, View } from "react-native";
-import CustomCategory from "../../components/CustomCategory"; 
-import FraganceIcon from "../../assets/icons/fraganceIcon.svg";  
-import service from '../../service/Api'
-
+import CustomCategory from "../../../components/CustomCategory"; 
+import FraganceIcon from "../../../assets/icons/fraganceIcon.svg";  
+import service from '../../../service/Api'
+import { useRouter } from 'expo-router';
 
 
 
@@ -13,6 +13,7 @@ export default function Categories() {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const router = useRouter();
 
 
     useEffect(() => {
@@ -35,7 +36,9 @@ export default function Categories() {
                 <FlatList
                     data={categories}
                     renderItem={({ item }) => (
-                        <CustomCategory title={item.name} image={() => <FraganceIcon/>} />
+                        <CustomCategory title={item.name} 
+                        image={() => <FraganceIcon/>}  
+                        onPress={() => router.push(`/(tabs)/categories/${item.id}`)} />
                     )}
                     keyExtractor={(item) => item.id}
                     numColumns={2}  // Dos columnas
