@@ -7,8 +7,8 @@ import CustomButton from "../components/CustomButton";
 const CartEmptyPage = () => {
 
     const goToHome = () => {
-        navigation.navigate('home'); 
-    }
+        navigation.navigate('home'); // me anda sin el import y sin el const de navigation = useNavigation()
+    } 
 
     return (
         <Template name="Cart">

@@ -28,7 +28,7 @@ export default function Pruebas() {
 
     return (
         <Template name="pruebas">
-                <CartEmptyPage/>      
+                <Purchase/>      
         </Template>
     );
 }

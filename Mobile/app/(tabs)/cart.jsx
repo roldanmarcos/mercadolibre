@@ -5,11 +5,23 @@ import CartProductMobile from '../../components/Product/CartProductMobile';
 import CustomButton from "../../components/CustomButton";
 import CartEmptyPage from "../../components/CartEmptyPage";
 import service from '../../service/Api';
+import { useNavigation } from '@react-navigation/native';
+
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
     const [error, setError] = useState(null);
     const [totalProducts, setTotalProducts] = useState(0);
+
+    const navigation = useNavigation();
+
+    const goToPurchase = () => {
+        navigation.navigate('purchase', {
+            totalPrice: totalProducts,   
+            priceShipping: totalShipping,  
+        });
+    };
+    
 
     useEffect(() => {
         const fetchCart = async () => {
@@ -119,7 +131,7 @@ export default function Cart() {
                         <Text style={styles.totalPrice}>$ {totalProducts.toFixed(2)}</Text>
                     </View>
                     <View style={styles.button}>
-                        <CustomButton title="Comprar" />
+                        <CustomButton title="Comprar" onPress={goToPurchase} />
                     </View>
                 </View>
             </ScrollView>
@@ -196,4 +208,4 @@ const styles = StyleSheet.create({
         width: '100%',
         height: 34,
     }
-});
+})

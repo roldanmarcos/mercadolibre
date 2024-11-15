@@ -1,39 +1,87 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Template from './navigation/Template';
 import { View, StyleSheet, Text, ScrollView } from 'react-native';
-import InputWithName from  './Inputs/InputWithName';
+import InputWithName from './Inputs/InputWithName';
 import CustomButton from './CustomButton';
+import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
-const Purchase = ({totalPrice, priceShipping}) => {
+const Purchase = ({ route }) => {
+    const { totalPrice, priceShipping } = route.params;
+
+    const [cardNumber, setCardNumber] = useState('');
+    const [expirationDate, setDate] = useState('');
+    const [cvv, setCvv] = useState('');
+    const [name, setName] = useState('');
+    const [error, setError] = useState(null);  
+    
+    const navigation = useNavigation();
+
+    const shopMethod = async () => {
+        try {
+            await service.purchaseCart(cardNumber, expirationDate, cvv, name);
+            Toast.show({
+                type: 'success',
+                position: 'top',
+                text1: 'Compra realizada con éxito',
+                visibilityTime: 3000,
+            });
+            navigation.navigate('Cart');
+        } catch (error) {
+            Toast.show({
+                type: 'error',
+                position: 'top',
+                text1: 'Error al realizar la compra',
+                text2: error.message || "Error desconocido",
+                visibilityTime: 3000,
+            });
+        }
+    };
+
     return (
         <Template name="Purchase">
-            <ScrollView contentContainerStyle={styles.scrollViewContent} 
-                style={{ flex: 1 }} 
-            >
-            <View style={styles.containerTop}>
-                <View style={styles.priceRow}>
-                    <Text style={styles.totalText}>Total</Text>
-                    <Text style={styles.totalPrice}>{totalPrice}</Text>
+            <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}>
+                <View style={styles.containerTop}>
+                    <View style={styles.priceRow}>
+                        <Text style={styles.totalText}>Total</Text>
+                        <Text style={styles.totalPrice}>{totalPrice}</Text>
+                    </View>
+                    <View style={styles.shippingRow}>
+                        <Text style={styles.shippingText}>Envío</Text>
+                        <Text style={styles.shippingPrice}>{priceShipping}</Text>
+                    </View>
                 </View>
-                <View style={styles.shippingRow}>
-                    <Text style={styles.shippingText}>Envío</Text>
-                    <Text style={styles.shippingPrice}>{priceShipping}</Text>
-                </View>
-            </View>
-            <View style={styles.containerBottom}>
-                <Text style={styles.paymentTitle}>Elegí cómo pagar</Text>
-                
-                <InputWithName title="Name" placeholder="Ingrese su nombre..." />
-                <InputWithName title="Card Number" placeholder="Ingrese cardNumber" />
-                <InputWithName title="CVV" placeholder="Ingrese CVV..." />
-                <InputWithName title="Expiration date" placeholder="Ingrese fecha de vencimiento..." />
+                <View style={styles.containerBottom}>
+                    <Text style={styles.paymentTitle}>Elegí cómo pagar</Text>
 
-                <CustomButton title= "Comprar" /> 
-            </View>
+                    <InputWithName 
+                        title="Name"
+                        value={name} 
+                        onChangeText={(text) => setName(text)} 
+                    />
+                    <InputWithName 
+                        title="Card Number"
+                        value={cardNumber}
+                        onChangeText={(text) => setCardNumber(text)}
+                    />
+                    <InputWithName 
+                        title="CVV"
+                        value={cvv}
+                        onChangeText={(text) => setCvv(text)}
+                    />
+                    <InputWithName 
+                        title="Expiration Date"
+                        value={expirationDate}
+                        onChangeText={(text) => setDate(text)}
+                    />
+                    <CustomButton title="Comprar" onPress={shopMethod} /> 
+                </View>
             </ScrollView>
         </Template>
     );
 };
+
+
 
 const styles = StyleSheet.create({
     scrollViewContent: { 
