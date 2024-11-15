@@ -5,13 +5,18 @@ import emptyCart from "../assets/images/emptyCart.svg";
 import CustomButton from "../components/CustomButton";
 
 const CartEmptyPage = () => {
+
+    const goToHome = () => {
+        navigation.navigate('home'); 
+    }
+
     return (
         <Template name="Cart">
             <View style={styles.container}>
                 <Image style={styles.image} source={emptyCart} accessibilityLabel="It's an empty cart" ></Image>
                 <Text style={styles.text}>Empezá un carrito de compras!</Text>
                 <View style={styles.button}>
-                <CustomButton title="Descubrir productos"/>
+                <CustomButton title="Descubrir productos" onPress={goToHome}/>
                 </View>
             </View>
         </Template>

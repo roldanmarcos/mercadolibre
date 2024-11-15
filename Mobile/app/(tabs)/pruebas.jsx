@@ -7,6 +7,7 @@ import Amount from "../../components/Amount";
 import CartProductMobile from "../../components/Product/CartProductMobile";
 import Login from "../../components/LoginForm"
 import LoginForm from "../../components/LoginForm";
+import CartEmptyPage from "../../components/CartEmptyPage";
 
 export default function Pruebas() {
     const owner = {
@@ -27,7 +28,7 @@ export default function Pruebas() {
 
     return (
         <Template name="pruebas">
-                <LoginForm/>      
+                <CartEmptyPage/>      
         </Template>
     );
 }
