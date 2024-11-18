@@ -1,7 +1,7 @@
 import React from "react";
 import Template from "../components/navigation/Template";
-import { StyleSheet, View, Image, Text } from "react-native";
-import emptyCart from "../assets/images/emptyCart.svg";
+import { StyleSheet, View, Text } from "react-native";
+import EmptyCart from "../assets/images/emptyCart.svg";
 import CustomButton from "../components/CustomButton";
 
 const CartEmptyPage = () => {
@@ -13,7 +13,9 @@ const CartEmptyPage = () => {
     return (
         <Template name="Cart">
             <View style={styles.container}>
-                <Image style={styles.image} source={emptyCart} accessibilityLabel="It's an empty cart" ></Image>
+                <View style={styles.image}>
+                    <EmptyCart />
+                </View>
                 <Text style={styles.text}>Empezá un carrito de compras!</Text>
                 <View style={styles.button}>
                 <CustomButton title="Descubrir productos" onPress={goToHome}/>
