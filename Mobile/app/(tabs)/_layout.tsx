@@ -1,42 +1,78 @@
 import React from 'react';
-import { StyleSheet, Image } from 'react-native';
-import { Tabs }       from 'expo-router';
-import homeIcon       from '../../assets/icons/homeIcon.svg';
-import categoriesIcon from '../../assets/icons/categoriesIcon.svg';
-import searchIcon     from '../../assets/icons/searchIcon.svg';
-import cartIcon       from '../../assets/icons/cartIcon.svg';
-import personIcon     from '../../assets/icons/personIcon.svg';
-
-
-const renderIcon = (source) => ({ focused }) => (
-  <Image
-    source={source}
-    tintColor={focused ? 'black' : 'gray'} // Mueve tintColor aquí
-    style={[
-      styles.icon,
-      { opacity: 1 },
-    ]}
-  />
-);
+import { StyleSheet } from 'react-native';
+import { Tabs } from 'expo-router';
+import HomeIcon from '../../assets/icons/homeIcon.svg';
+import CategoriesIcon from '../../assets/icons/categoriesIcon.svg';
+import SearchIcon from '../../assets/icons/searchIcon.svg';
+import CartIcon from '../../assets/icons/cartIcon.svg';
+import PersonIcon from '../../assets/icons/personIcon.svg';
+import Toast from 'react-native-toast-message';
 
 export default function TabLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarShowLabel: false,
-        tabBarStyle: styles.tabBar,
-        tabBarHideOnKeyboard: false,
-      }}
-    >
-      <Tabs.Screen name="home" options={{ tabBarIcon: renderIcon(homeIcon) }} />
-      <Tabs.Screen name="categories" options={{ tabBarIcon: renderIcon(categoriesIcon) }} />
-      <Tabs.Screen name="search" options={{ tabBarIcon: renderIcon(searchIcon) }} />
-      <Tabs.Screen name="cart" options={{ tabBarIcon: renderIcon(cartIcon) }} />
-      <Tabs.Screen name="person" options={{ tabBarIcon: renderIcon(personIcon) }} />
-    </Tabs>
+    <>
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarShowLabel: false,
+          tabBarStyle: styles.tabBar,
+          tabBarHideOnKeyboard: false,
+        }}
+      >
+        <Tabs.Screen
+          name="home"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <HomeIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="categories"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <CategoriesIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="search"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <SearchIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="cart"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <CartIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="user"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="pruebas"
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
+            ),
+          }}
+        />
+      </Tabs>
+      <Toast/>
+    </>
   );
 }
+
 const styles = StyleSheet.create({
   tabBar: {
     height: 80,
@@ -44,15 +80,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 32,
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
     elevation: 3,
-  },
-  icon: {
-    width: 24,
-    height: 24,
+    borderColor: 'white',
+    paddingHorizontal: 12,
   },
 });

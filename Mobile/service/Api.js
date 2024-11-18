@@ -1,17 +1,19 @@
 import axios from 'axios';
+import { saveToken, getToken, removeToken } from '../resources/Storage';
 
-const baseUrl = 'http://localhost:7070';
+const baseUrl = 'http://192.168.0.130:7070';
 
 const login = async (email, password) => {
   try {
     const response = await axios.post(`${baseUrl}/login`, {
       email: email,
-      password: password
+      password: password,
     });
-    localStorage.setItem('token', response.headers['authorization']);
-    return { user: response.data }; 
+    await saveToken(response.headers['authorization']);
+    
+    return { user: response.data };
   } catch (error) {
-    console.error("Error al iniciar sesión: ", error);
+    console.error("Error al iniciar sesión:", error);
     throw error;
   }
 };
@@ -25,10 +27,9 @@ const register = async (name, email, password, image) => {
       image: image
     });
 
-    const token = response.headers['Authorization'];
-    return { token, user: response.data }; 
+    return response ; 
   } catch (error) {
-    console.error("Error al registrar usuario: ", error.response.data.message);
+    console.error("Error al registrar usuario: ", error.response);
     throw error;
   }
 };
@@ -130,8 +131,9 @@ const createNewProduct = async (product) => {
 
 const getCart = async () => {
   try {
+    const token = await getToken();
     const response = await axios.get(`${baseUrl}/cart`, {
-      headers: { 'Authorization': localStorage.getItem('token') }
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {
@@ -151,7 +153,7 @@ const getProductByID = async (id) => {
 };
 
 const deleteProductFromCart = async (productId) => {
-  const token = localStorage.getItem('token');
+  const token = await getToken();
 
   try {
     const response = await axios.delete(`${baseUrl}/cart/${productId}`, {
@@ -252,6 +254,7 @@ const addAnswerProduct = async (productId, text, questionId) => {
     throw error;
   }
 };
+
 
 export default {
   login,

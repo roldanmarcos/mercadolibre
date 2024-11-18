@@ -26,7 +26,6 @@ const styles = StyleSheet.create({
         height: 'auto',
         alignItems: 'center',
         justifyContent: 'flex-start',
-        marginHorizontal: 8,
     },
     button: {
         height: 66,

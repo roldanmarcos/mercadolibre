@@ -1,30 +1,73 @@
-import React from "react";
+import React, { useState, useCallback } from "react";
 import Template from "../../components/navigation/Template";
 import InputSearch from "../../components/Inputs/InputSearch";
-import { FlatList, StyleSheet, View, Text, Image } from "react-native";
+import { FlatList, StyleSheet, View, Text } from "react-native";
 import NoResultsFound from "../../assets/images/NoResultsFound.svg";
 import ProductMobile from "../../components/Product/ProductMobile"; 
-
-const products = [];
+import service from "../../service/Api";
 
 export default function Search() {
+    const [products, setProducts] = useState([]);
+    const [error, setError] = useState(null);
+    const [searchQuery, setSearchQuery] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const [loading, setLoading] = useState(false);
+
+    const getProducts = async () => {
+        if (loading) return;
+        setLoading(true);
+
+        try {
+            const response = await service.search(searchQuery, currentPage);
+            setProducts(prevProducts => [...prevProducts, ...response.products]);
+            setCurrentPage(prevPage => prevPage + 1);
+        } catch (error) {
+            console.error("Error al cargar los productos: ", error);
+            setError(error.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleSearchChange = (text) => {
+        setSearchQuery(text);
+    };
+
+    const handleSearchSubmit = () => {
+        setProducts([]);
+        setCurrentPage(1);
+        getProducts();
+    };
+
+    const handleEndReached = useCallback(() => {
+        if (!loading) {
+            getProducts();
+        }
+    }, [loading]);
+
     return (
         <Template name="Search">
             <View style={styles.container}>
-                <InputSearch />
+                <InputSearch 
+                    searchQuery={searchQuery} 
+                    onSearchChange={handleSearchChange} 
+                    onSearchSubmit={handleSearchSubmit} 
+                />
                 <FlatList
                     data={products}
-                    renderItem={() => <ProductMobile />}
+                    renderItem={({ item }) => <ProductMobile product={item} />}
                     keyExtractor={(item, index) => index.toString()}
                     numColumns={2}
                     contentContainerStyle={styles.productsContainer}
                     showsVerticalScrollIndicator={false}
                     ListEmptyComponent={
                         <View style={styles.noResultsContainer}>
-                            <Image source={NoResultsFound}></Image>
+                            <NoResultsFound />
                             <Text style={styles.noResultsText}>No results found</Text>
                         </View>
                     }
+                    onEndReached={handleEndReached}
+                    onEndReachedThreshold={0.5}
                 />
             </View>
         </Template>
@@ -33,15 +76,20 @@ export default function Search() {
 
 const styles = StyleSheet.create({
     container: {
-        marginTop: 10,
+        marginTop: 16,
+        gap: 10,
     },
     productsContainer: {
         flexGrow: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        paddingBottom: 80,
+        borderRadius: 8,
+        overflow: 'hidden',
+        marginHorizontal: 8,
+        paddingBottom: 146, 
     },
     noResultsContainer: {
+        paddingTop: 120,
         justifyContent: 'center',
         alignItems: 'center',
         flex: 1,
