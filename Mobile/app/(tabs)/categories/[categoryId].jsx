@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
-import Template from "../../../components/navigation/Template";
+import TemplateWithBack from "../../../components/navigation/TemplateWithBack";
 import { FlatList, StyleSheet, View, ActivityIndicator } from "react-native";
 import service from "../../../service/Api";
 import ProductMobile from "../../../components/Product/ProductMobile";
 import { useLocalSearchParams } from "expo-router";
 
-export default function HomeScreen() {
+export default function CategoryScreen() {
     const { categoryId } = useLocalSearchParams(); 
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -78,7 +78,7 @@ export default function HomeScreen() {
     };
 
     return (
-        <Template name={categoryName}>
+        <TemplateWithBack name={categoryName}>
             <View style={styles.container}>
                 {loading && page === 1 ? ( 
                     <ActivityIndicator size="large" color="#0000ff" />
@@ -98,7 +98,7 @@ export default function HomeScreen() {
                     />
                 )}
             </View>
-        </Template>
+        </TemplateWithBack>
     );
 }
 
