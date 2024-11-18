@@ -7,8 +7,11 @@ import service from "../service/Api";
 import Toast from 'react-native-toast-message';
 import Vision from "../assets/icons/vision.svg";
 import NoVision from "../assets/icons/noVision.svg";
+import { useRouter } from 'expo-router';
 
 const LoginForm = () => {
+
+    const router = useRouter();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -21,7 +24,9 @@ const LoginForm = () => {
                 type: 'success',
                 text1: 'Inicio de sesión exitoso',
                 text2: 'Iniciaste sesión correctamente',
+                
             });
+            router.push("/(tabs)/home")
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');
             Toast.show({
@@ -57,7 +62,7 @@ const LoginForm = () => {
                 </TouchableOpacity>
             </View>
             <CustomButton title="Login" onPress={login} />
-            <BasicButton title="Register" />
+            <BasicButton title="Register"  onPress={() => router.push("/(tabs)/user/register")}/>
         </View>
     );
 }

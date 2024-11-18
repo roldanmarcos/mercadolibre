@@ -1,5 +1,5 @@
 import axios from 'axios';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { saveToken, getToken, removeToken } from '../resources/Storage';
 
 const baseUrl = 'http://192.168.1.63:7070';
 
@@ -9,7 +9,7 @@ const login = async (email, password) => {
       email: email,
       password: password,
     });
-    await AsyncStorage.setItem('token', response.headers['authorization']);
+    await saveToken(response.headers['authorization']);
     
     return { user: response.data };
   } catch (error) {

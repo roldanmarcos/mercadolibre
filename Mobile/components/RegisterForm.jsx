@@ -5,8 +5,11 @@ import CustomButton from "./CustomButton";
 import BasicButton from "./BasicButton";
 import service from "../service/Api";
 import Toast from 'react-native-toast-message';
+import { useRouter } from 'expo-router';
 
 const RegisterForm = () => {
+
+    const router = useRouter();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [image, setImage] = useState('');
@@ -22,6 +25,7 @@ const RegisterForm = () => {
                 text1: 'Registro exitoso',
                 text2: 'Te has registrado correctamente',
             });
+            router.push("/(tabs)/user/login")
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');
             Toast.show({
@@ -65,7 +69,7 @@ const RegisterForm = () => {
             />
             {error ? <Text style={styles.error}>{error}</Text> : null}
             <CustomButton title="Register" onPress={register} />
-            <BasicButton title="Login" onPress={() => console.log("Navigating to Login...")} />
+            <BasicButton title="Login" onPress={() => router.push("/(tabs)/user/login")} />
         </View>
     );
 }
