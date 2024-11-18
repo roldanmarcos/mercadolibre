@@ -18,7 +18,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
                 <View style={styles.container}>
                     <View style={styles.top}>
                         <View style={styles.infoContainer}>
-                         <Image source={product.images[0]} style={styles.imagenBrat}/> 
+                         <Image source={{ uri: product.images[0] }} style={styles.imagenBrat}/> 
                             <View style={styles.info}>
                             <DataProduct product={product} style={styles.dataProduct} />
                             <BasicButton title="Eliminar" onPress={onDelete} />

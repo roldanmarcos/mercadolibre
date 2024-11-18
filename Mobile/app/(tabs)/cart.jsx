@@ -102,7 +102,7 @@ export default function Cart() {
 
     return (
         <Template name="Cart" style={{ flex: 1 }}> 
-            <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}> 
+            <View contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}> 
                 <View style={styles.containerProducts}>
                     <Text style={styles.titleProduct}>Productos</Text>
                     <FlatList
@@ -132,7 +132,7 @@ export default function Cart() {
                         <CustomButton title="Comprar" onPress={goToPurchase} />
                     </View>
                 </View>
-            </ScrollView>
+            </View>
         </Template>
     );
 };
