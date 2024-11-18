@@ -52,7 +52,7 @@ export default function TabLayout() {
           }}
         />
         <Tabs.Screen
-          name="person"
+          name="user"
           options={{
             tabBarIcon: ({ focused }) => (
               <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
