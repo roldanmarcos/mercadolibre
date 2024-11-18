@@ -3,11 +3,12 @@ import { View, Text, StyleSheet, Image} from 'react-native';
 import DataProduct from './DataProduct';
 import Amount from '../Amount';
 import BasicButton from '../BasicButton';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
      const CartProductMobile = ({product, onAmountChange, quantity, onDelete}) => {
         const [amount, setAmount] = useState(quantity || 1);
-        localStorage.setItem('amount', amount)
+        AsyncStorage.setItem('amount', amount.toString());
         // const totalPrice = priceProduct * amount;
          useEffect(() => {
            onAmountChange(amount);

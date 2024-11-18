@@ -27,8 +27,6 @@ export default function Cart() {
         const fetchCart = async () => {
             try {
                 const cartResponse = await service.getCart();
-                console.log("Cart Response:", cartResponse);
-                
                 
                 if (cartResponse.items.length === 0) {
                     setCart(cartResponse);

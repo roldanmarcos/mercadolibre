@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { saveToken, getToken, removeToken } from '../resources/Storage';
 
-const baseUrl = 'http://192.168.1.63:7070';
+const baseUrl = 'http://192.168.0.130:7070';
 
 const login = async (email, password) => {
   try {
@@ -131,8 +131,9 @@ const createNewProduct = async (product) => {
 
 const getCart = async () => {
   try {
+    const token = await getToken();
     const response = await axios.get(`${baseUrl}/cart`, {
-      headers: { 'Authorization': localStorage.getItem('token') }
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {
@@ -152,7 +153,7 @@ const getProductByID = async (id) => {
 };
 
 const deleteProductFromCart = async (productId) => {
-  const token = localStorage.getItem('token');
+  const token = await getToken();
 
   try {
     const response = await axios.delete(`${baseUrl}/cart/${productId}`, {
