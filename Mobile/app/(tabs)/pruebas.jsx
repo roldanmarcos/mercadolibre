@@ -1,20 +1,27 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Template from "../../components/navigation/Template"
-import Product from "../../components/ProductPage/Product"
-import Purchase from "../../components/Purchase";
-import CartWithProducts from "../../components/CartWithProductsOJO";
-import Amount from "../../components/Amount";
-import CartProductMobile from "../../components/Product/CartProductMobile";
-import Login from "../../components/LoginForm"
-import LoginForm from "../../components/LoginForm";
-import CartEmptyPage from "../../components/CartEmptyPage";
+import { useAuthContext } from "../../hooks/AuthContext";
+import { View, Text } from "react-native";
 
 export default function Pruebas() {
+    const {user}= useAuthContext()
+    const [name, setName] = useState('')
 
+    useEffect(() => {
+        if (user) {
+            setName(user.name)
+        } else {
+            setName('inicia sesion')
+        }
+    }, [user])
+    
 
     return (
         <Template name="pruebas">
-
+            <View> 
+                <Text> {name} </Text>
+            </View>
         </Template>
     );
 }
+

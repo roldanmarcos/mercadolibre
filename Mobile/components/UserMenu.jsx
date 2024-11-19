@@ -1,10 +1,14 @@
 import React from "react";
 import { TouchableHighlight, View, Text, StyleSheet } from "react-native";
+import { useAuthContext } from "../hooks/AuthContext";
 
 const UserMenu = () => {
+    const user = useAuthContext();
+    const likedProducts = user.likedProducts;
+
     return (
         <View style={styles.conteiner}>
-            <TouchableHighlight style={styles.button}>
+            <TouchableHighlight style={styles.button} onPress={}>
                 <Text style={styles.text}>Liked</Text>
             </TouchableHighlight>
             <TouchableHighlight style={styles.button}>
