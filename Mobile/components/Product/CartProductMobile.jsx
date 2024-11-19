@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
      const CartProductMobile = ({product, onAmountChange, quantity, onDelete}) => {
         const [amount, setAmount] = useState(quantity || 1);
         AsyncStorage.setItem('amount', amount.toString());
-        // const totalPrice = priceProduct * amount;
+        const totalPrice = product.price * amount;
          useEffect(() => {
            onAmountChange(amount);
         }, [amount, onAmountChange]);
@@ -18,15 +18,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
                 <View style={styles.container}>
                     <View style={styles.top}>
                         <View style={styles.infoContainer}>
-                         <Image source={product.images[0]} style={styles.imagenBrat}/> 
+                         <Image source={{ uri: product.images[0] }} style={styles.imagenBrat}/> 
                             <View style={styles.info}>
                             <DataProduct product={product} style={styles.dataProduct} />
                             <BasicButton title="Eliminar" onPress={onDelete} />
                             </View>
                         </View>
                         <View style={styles.amountPriceContainer}>
-                            <Amount style={styles.amount} setAmount={setAmount} />
-                            <Text style={styles.topPrice}>$ {product.price.toFixed(2)}</Text>
+                            <Amount style={styles.amount} amount={amount} setAmount={setAmount} max={product.stock} productId={product.id}/>
+                            <Text style={styles.topPrice}>$ {totalPrice.toFixed(2)}</Text>
                         </View>
                     </View>
                     <View style={styles.bottom}>
@@ -47,7 +47,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
                 backgroundColor: 'white',
                 width: '100%',
                 borderRadius: 8,
-                padding: 16,
             },
             top: {
                 flexDirection: 'column',

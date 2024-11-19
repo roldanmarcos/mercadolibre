@@ -167,6 +167,7 @@ const deleteProductFromCart = async (productId) => {
 };
 
 const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
+  const token = await getToken();
   try {
     const response = await axios.post(`${baseUrl}/purchase`, {
       cardNumber: cardNumber,
@@ -174,7 +175,7 @@ const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
       cvv: cvv,
       name: name,
     }, {
-      headers: { Authorization: localStorage.getItem('token') },
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {
@@ -197,11 +198,12 @@ const getUserById = async (id) => {
 
 const addProductToCart = async (productId, amount) => {
   try {
+    const token = await getToken();
     const response = await axios.put(`${baseUrl}/cart`, {
       productId: productId,
       amount: amount,
     }, {
-      headers: { Authorization: localStorage.getItem('token') },
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {

@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
         marginHorizontal: 8,
         paddingHorizontal: 16,
         paddingVertical: 24,
+        gap: 16,
     },
     title: {
         color: 'black',
@@ -67,7 +68,6 @@ const styles = StyleSheet.create({
         height: 1,
         width: '100%',
         backgroundColor: '#00000040',
-        marginVertical: 16,
     },
     passwordContainer: {
         position: 'relative',

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import Template from "../../components/navigation/Template";
+import Template from "../../../components/navigation/Template";
 import { StyleSheet, View, Text, ScrollView, FlatList } from "react-native";
-import CartProductMobile from '../../components/Product/CartProductMobile';
-import CustomButton from "../../components/CustomButton";
-import CartEmptyPage from "../../components/CartEmptyPage";
-import service from '../../service/Api';
+import CartProductMobile from '../../../components/Product/CartProductMobile';
+import CustomButton from "../../../components/CustomButton";
+import CartEmptyPage from "../../../components/CartEmptyPage";
+import service from '../../../service/Api';
 import { useNavigation } from '@react-navigation/native';
 
 
@@ -17,8 +17,8 @@ export default function Cart() {
 
     const goToPurchase = () => {
         navigation.navigate('purchase', {
-            totalPrice: totalProducts,   
-            priceShipping: totalShipping,  
+            totalPrice: totalProducts.toFixed(2),   
+            priceShipping: totalShipping.toFixed(2),  
         });
     };
     
@@ -116,6 +116,8 @@ export default function Cart() {
                             />
                         )}
                         keyExtractor={(item) => item.product.id.toString()}
+                        contentContainerStyle={styles.grid}
+                        
                     />
                 </View>
 
@@ -205,5 +207,8 @@ const styles = StyleSheet.create({
     button: {
         width: '100%',
         height: 34,
-    }
+    },
+    grid: {
+        gap: 16,
+    },
 })

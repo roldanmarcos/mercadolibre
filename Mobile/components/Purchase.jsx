@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Template from './navigation/Template';
+import TemplateWithBack from './navigation/TemplateWithBack';
 import { View, StyleSheet, Text, ScrollView } from 'react-native';
 import InputWithName from './Inputs/InputWithName';
 import CustomButton from './CustomButton';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import service from '../service/Api'
 
-const Purchase = ({ route }) => {
-    const { totalPrice, priceShipping } = route.params;
+const Purchase = ({ totalPrice, priceShipping }) => {
 
     const [cardNumber, setCardNumber] = useState('');
     const [expirationDate, setDate] = useState('');
@@ -26,7 +26,7 @@ const Purchase = ({ route }) => {
                 text1: 'Compra realizada con éxito',
                 visibilityTime: 3000,
             });
-            navigation.navigate('Cart');
+            navigation.navigate('index');
         } catch (error) {
             Toast.show({
                 type: 'error',
@@ -39,16 +39,16 @@ const Purchase = ({ route }) => {
     };
 
     return (
-        <Template name="Purchase">
+        <TemplateWithBack name="Purchase">
             <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}>
                 <View style={styles.containerTop}>
                     <View style={styles.priceRow}>
                         <Text style={styles.totalText}>Total</Text>
-                        <Text style={styles.totalPrice}>{totalPrice}</Text>
+                        <Text style={styles.totalPrice}>$ {totalPrice}</Text>
                     </View>
                     <View style={styles.shippingRow}>
                         <Text style={styles.shippingText}>Envío</Text>
-                        <Text style={styles.shippingPrice}>{priceShipping}</Text>
+                        <Text style={styles.shippingPrice}>$ {priceShipping}</Text>
                     </View>
                 </View>
                 <View style={styles.containerBottom}>
@@ -77,7 +77,7 @@ const Purchase = ({ route }) => {
                     <CustomButton title="Comprar" onPress={shopMethod} /> 
                 </View>
             </ScrollView>
-        </Template>
+        </TemplateWithBack>
     );
 };
 

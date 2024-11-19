@@ -6,22 +6,15 @@ import DescriptionProduct from "./DescriptionProduct";
 import RelatedProducts from "./RelatedProducts";
 import QuestionProduct from "./QuestionProduct";
 
-const Product = () => {
-
-    const product = {
-        title: "Green And Black Thong",
-        owner: owner,
-        price: 100,
-        description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cum at explicabo eligendi cumque porro amet, libero nesciunt! Iusto consequatur veniam corrupti. Animi deserunt cum reiciendis quae laudantium impedit placeat molestias?"
-    };
+const Product = ({ product }) => {
 
     return (
         <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
             <ProductInfo product={product}/>
-            <CharacteristicsProduct />
+            <CharacteristicsProduct product={product}/>
             <DescriptionProduct product={product}/>
-            <RelatedProducts />
-            <QuestionProduct />
+            <RelatedProducts product={product}/>
+            <QuestionProduct product={product}/>
         </ScrollView>
     );
 };
@@ -34,8 +27,7 @@ const styles = StyleSheet.create({
         padding: 10,
         gap: 10,
         paddingBottom: 90,
-    },
-    
+    }
 });
 
 export default Product;
