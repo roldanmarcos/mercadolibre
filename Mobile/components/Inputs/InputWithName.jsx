@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     container: {
         height: 59,
         width: '100%',
-        marginBottom: 16,
+        marginBottom: 10,
     },
     title: {
         color: 'black',
