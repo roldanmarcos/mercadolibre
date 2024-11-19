@@ -8,7 +8,6 @@ const LikedProducts = () => {
     const {user, token, handleLogout, handleLogin} = useAuthContext();
     const likedProducts= user.likedProducts;
     
-
 return (
     <TemplateWithBack name="Liked"> 
             <FlatList
