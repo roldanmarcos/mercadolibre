@@ -3,8 +3,11 @@ import Template from "../components/navigation/Template";
 import { StyleSheet, View, Text } from "react-native";
 import EmptyCart from "../assets/images/emptyCart.svg";
 import CustomButton from "../components/CustomButton";
+import { useNavigation } from '@react-navigation/native';
 
 const CartEmptyPage = () => {
+
+    const navigation = useNavigation();
 
     const goToHome = () => {
         navigation.navigate('home'); // me anda sin el import y sin el const de navigation = useNavigation()

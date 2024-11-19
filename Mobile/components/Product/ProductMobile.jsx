@@ -1,37 +1,38 @@
 import React from "react";
-import { Image, StyleSheet, View, Text } from "react-native";
+import { Image, StyleSheet, View, Text, TouchableHighlight } from "react-native";
 import DataProduct from "./DataProduct";
 import FavButton from "../FavButton";
+import { useRouter } from 'expo-router';
 
-//const ProductMobile = ({ product }) => {
-const ProductMobile = ( { product }) => {
-
+const ProductMobile = ({ product }) => {
+    const router = useRouter();
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
 
     return (
+        <TouchableHighlight onPress={() => router.push(`/product/${product.id}`)} >
+
         <View style={styles.container}>
             <View style={styles.Product_top}>
                 <View style={styles.favButton}>
                     <FavButton />
                 </View>
                 {/* <FavButton productId={product.id} updateLikedProducts={(id) => updateLikedProducts(id)} /> */}
-                {/* <Link className="producto" key={product.id} to={/product/${product.id}}>  */}
-                    {/* <Image source={product.images[0]} accessibilityLabel={`${product.owner.name}'s product`} />  */}
-                <Image style={styles.image} source={{ uri: product.images[0] }} resizeMode="contain" />
-                {/* </Link> */}
+                <Image 
+                    style={styles.image} 
+                    source={{ uri: product.images[0] }} 
+                    resizeMode="contain" 
+                />
             </View>
-            <View style={styles.horizontal_line}></View>
+            <View style={styles.horizontal_line} />
             <View style={styles.Product_bottom}>
-                {/* <DataProduct product={product}/> */}
                 <DataProduct product={product}/>
                 <View style={styles.priceDataProduct}>
-                    {/* <Text style={styles.price}>$ {product.price ? product.price.toFixed(2) : '0.00'}</Text> */}
                     <Text style={styles.price}>$ {product.price ? product.price.toFixed(2) : '0.00'}</Text>
-                    {/* <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text> */}
                     <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text>
                 </View>
             </View>
         </View>
+        </TouchableHighlight>
     );
 };
 
@@ -76,6 +77,8 @@ const styles = StyleSheet.create({
         padding: 8,
         top: 24,
         zIndex: 1,
+        // marginLeft: 'auto',
+        // marginRight: 'auto',
     },
     Product_bottom: {
         paddingHorizontal: 8,
