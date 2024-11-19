@@ -1,6 +1,6 @@
 // import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList, StyleSheet, Image } from 'react-native';
-import chevronDown from '../../assets/icons/chevronDownIcon.svg';
+import ChevronDown from '../../assets/icons/chevronDownIcon.svg';
 
 // const InputSelectUnits = ({ quantity, onChange }) => {
 //   const [showOptions, setShowOptions] = useState(false);
@@ -24,7 +24,9 @@ const InputSelectUnits = () => {
             <TouchableOpacity style={styles.buttonContainer}> {/* onPress={toggleDropdown}> */}
                 {/* <Text style={styles.text}>{selectedQuantity} unit</Text> */}
                 <Text style={styles.text}>1 unit</Text>
-                <Image source={chevronDown} style={styles.chevronDown} />
+                <View style={styles.chevronDown}>
+                    <ChevronDown />
+                </View>
             </TouchableOpacity>
             {/* {showOptions && ( 
                 <FlatList
