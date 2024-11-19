@@ -14,7 +14,7 @@ export default function Pruebas() {
 
     return (
         <Template name="pruebas">
-
+            <Amount amount={5} setAmount={1} max={10}  />
         </Template>
     );
 }
