@@ -8,7 +8,10 @@ const ProductInfo = ({ product }) => {
         <View style={styles.container}>
             <DataProduct product={product} />
             <View style={styles.photoContainer}>
-                <Image />
+                <Image 
+                    source={{ uri: product.images[0] }} 
+                    // style={{ width: '100%', height: '100%' }} 
+                    resizeMode="contain" />
             </View>
             <View style={styles.otherPhotosContainer}>
                 <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
