@@ -1,29 +1,43 @@
 import React from "react";
-import { View, StyleSheet, Image, Text } from "react-native";
+import { View, StyleSheet, Image, Text, FlatList } from "react-native";
 import CustomButton from "../CustomButton";
 import DataProduct from "../Product/DataProduct";
 
 const ProductInfo = ({ product }) => {
+    const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
+    const productShipping = product.shipping.price ? product.shipping.price.toFixed(2) : '0.00';
+
     return (
         <View style={styles.container}>
             <DataProduct product={product} />
             <View style={styles.photoContainer}>
                 <Image 
                     source={{ uri: product.images[0] }} 
-                    // style={{ width: '100%', height: '100%' }} 
+                    style={{ width: '100%', height: '100%' }} 
                     resizeMode="contain" />
             </View>
             <View style={styles.otherPhotosContainer}>
+                <FlatList
+                    data={product.images}
+                    keyExtractor={(item) => item.id}
+                    horizontal
+                    renderItem={({ item }) => (
+                        <Image
+                            source={{ uri: item }}
+                            style={{width: 60, height: 60}}
+                        />
+                    )}
+                />
+                {/* <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
                 <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
-                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
-                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
+                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View> */}
             </View>
             <View style={styles.prices}>
-                <Text style={styles.price}>$ {product.price}</Text>
-                <Text style={styles.installments}>En 12 cuotas de $ 10</Text>
+                <Text style={styles.price}>${product.price}</Text>
+                <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text>
             </View>
             <View style={styles.shippingContainer}>
-                <Text style={styles.shipping}>Shipping: $ 65,16</Text>
+                <Text style={styles.shipping}>Shipping: ${productShipping}</Text>
             </View>
             <CustomButton title="Add on cart" />
         </View>
