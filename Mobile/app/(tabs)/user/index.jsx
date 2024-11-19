@@ -11,36 +11,42 @@ import LoginForm from "../../../components/LoginForm";
 export default function Person() {
     const router = useRouter();
     const {user, handleLogout} = useAuthContext()
-   
+
     return (
-        <Template name="Person">
+        
             <View style={styles.container}>
                 {user ? (
-                    <>
+                    <Template name={user.name}>
                         <UserMenu />
                         <View style={styles.spacer} />
                         <CustomButton title="Logout" onPress={handleLogout} />
-                    </>
+                    </Template>
                 ) : (
-                    <LoginForm/>
+                    <View style={styles.login}>
+                        <LoginForm/>
+                    </View>
                 )}
             </View>
-        </Template>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        marginHorizontal: 8,
-        marginBottom: 96,
+        marginHorizontal: 0,
+        backgroundColor: '#E7E7E7',
+        paddingBottom: 96,
     },
     spacer: {
-        flex: 1,
+        flex:1,
     },
     loadingContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
     },
+    login: {
+        flex: 1,
+        justifyContent: "center",
+    }
 });

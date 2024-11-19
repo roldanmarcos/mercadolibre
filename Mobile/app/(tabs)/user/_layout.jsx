@@ -9,6 +9,7 @@ export default function UserStack() {
     >
       <Stack.Screen name="index" options={{ title: "User Profile" }} />
       <Stack.Screen name="register" options={{ title: "Register" }} />
+      <Stack.Screen name="likedProducts" options={{ title: "user liked products" }} />
     </Stack>
   );
 }
