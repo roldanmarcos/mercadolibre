@@ -10,11 +10,25 @@ import LoginForm from "../../components/LoginForm";
 import CartEmptyPage from "../../components/CartEmptyPage";
 
 export default function Pruebas() {
+    const owner = {
+        name: "Sophie Jonson"
+    };
 
+    const shipping = {
+        price: 2
+
+    }
+    const product = {
+        title: "Green And Black Thong",
+        owner: owner,
+        price: 100,
+        shipping: shipping,
+        description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cum at explicabo eligendi cumque porro amet, libero nesciunt! Iusto consequatur veniam corrupti. Animi deserunt cum reiciendis quae laudantium impedit placeat molestias?"
+    };
 
     return (
         <Template name="pruebas">
-
+                <Purchase/>      
         </Template>
     );
 }

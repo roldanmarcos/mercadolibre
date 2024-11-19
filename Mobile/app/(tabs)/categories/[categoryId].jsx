@@ -1,30 +1,9 @@
 import React, { useState, useEffect } from "react";
 import TemplateWithBack from "../../../components/navigation/TemplateWithBack";
-import { FlatList, StyleSheet, View, ActivityIndicator, Text, Image } from "react-native";
+import { FlatList, StyleSheet, View, ActivityIndicator } from "react-native";
 import service from "../../../service/Api";
 import ProductMobile from "../../../components/Product/ProductMobile";
 import { useLocalSearchParams } from "expo-router";
-import bagsIcon from "../../../assets/icons/categoriesIcons/bags.png";
-import beautyIcon from "../../../assets/icons/categoriesIcons/beauty.png";
-import dressesIcon from "../../../assets/icons/categoriesIcons/dresses.png";
-import fraganceIcon from "../../../assets/icons/categoriesIcons/fragance.png";
-import furnitureIcon from "../../../assets/icons/categoriesIcons/furniture.png";
-import groceriesIcon from "../../../assets/icons/categoriesIcons/groceries.png";
-import homeDecorationIcon from "../../../assets/icons/categoriesIcons/home-decoration.png";
-import kitchenAccessoriesIcon from "../../../assets/icons/categoriesIcons/kitchen-accessories.png";
-import laptopsIcon from "../../../assets/icons/categoriesIcons/laptop.png";
-import shirtsIcon from "../../../assets/icons/categoriesIcons/shirts.png";
-import shoesIcon from "../../../assets/icons/categoriesIcons/shoes.png";
-import watchesIcon from "../../../assets/icons/categoriesIcons/watches.png";
-import motorcycleIcon from "../../../assets/icons/categoriesIcons/motorcycle.png";
-import skinCareIcon from "../../../assets/icons/categoriesIcons/skin-care.png";
-import smartphonesIcon from "../../../assets/icons/categoriesIcons/smartphones.png";
-import sportsAccessoriesIcon from "../../../assets/icons/categoriesIcons/sports-accessories.png";
-import sunglassesIcon from "../../../assets/icons/categoriesIcons/sunglasses.png";
-import tabletsIcon from "../../../assets/icons/categoriesIcons/tablets.png";
-import topsIcon from "../../../assets/icons/categoriesIcons/tops.png";
-import vehicleIcon from "../../../assets/icons/categoriesIcons/vehicle.png";
-import jewelleryIcon from "../../../assets/icons/categoriesIcons/jewellery.png";
 
 export default function CategoryScreen() {
     const { categoryId } = useLocalSearchParams(); 
@@ -59,33 +38,7 @@ export default function CategoryScreen() {
         "c_22": "Jewellery"
     };
 
-    const categoryIcons = {
-        "c_1": beautyIcon,
-        "c_2": fraganceIcon,
-        "c_3": furnitureIcon,
-        "c_4": groceriesIcon,
-        "c_5": homeDecorationIcon,
-        "c_6": kitchenAccessoriesIcon,
-        "c_7": laptopsIcon,
-        "c_8": shirtsIcon,
-        "c_9": shoesIcon,
-        "c_10": watchesIcon,
-        "c_11": smartphonesIcon,
-        "c_12": motorcycleIcon,
-        "c_13": skinCareIcon,
-        "c_14": smartphonesIcon,
-        "c_15": sportsAccessoriesIcon,
-        "c_16": sunglassesIcon,
-        "c_17": tabletsIcon,
-        "c_18": topsIcon,
-        "c_19": vehicleIcon,
-        "c_20": bagsIcon,
-        "c_21": dressesIcon,
-        "c_22": jewelleryIcon
-    };
-
     const categoryName = categoryNames[categoryId];
-    const categoryIcon = categoryIcons[categoryId]
 
     const fetchProducts = async (newPage) => {
         try {
@@ -127,10 +80,6 @@ export default function CategoryScreen() {
     return (
         <TemplateWithBack name={categoryName}>
             <View style={styles.container}>
-                <View style={styles.title}>
-                    <Image style={styles.images} source={categoryIcon}/>
-                    <Text style={{fontSize: 18}}>{categoryName}</Text>
-                </View>
                 {loading && page === 1 ? ( 
                     <ActivityIndicator size="large" color="#0000ff" />
                 ) : (
@@ -156,28 +105,13 @@ export default function CategoryScreen() {
 const styles = StyleSheet.create({
     container: {
         alignSelf: 'center',
+        borderRadius: 8,
         marginVertical: 16,
         marginHorizontal: 10,
-        gap: 10,
+        overflow: 'hidden',
     },
     grid: {
-        borderRadius: 8,
         alignItems: 'center',
-        overflow: 'hidden',
         paddingBottom: 80
     },
-    title: {
-        backgroundColor: 'white',
-        height: 64,
-        borderRadius: 8,
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexDirection: 'row',
-        gap: 8,
-        elevation: 3,
-    },
-    images: {
-        width: 48,
-        height: 48,
-    }
 });
