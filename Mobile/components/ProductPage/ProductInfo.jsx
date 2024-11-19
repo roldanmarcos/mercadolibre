@@ -22,6 +22,7 @@ const ProductInfo = ({ product }) => {
                     data={product.images}
                     keyExtractor={(item, index) => index.toString()}
                     horizontal
+                    nestedScrollEnabled 
                     renderItem={({ item }) => (
                         <Image
                             source={{ uri: item }}

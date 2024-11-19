@@ -33,6 +33,7 @@ const InputSelectUnits = () => {
                     data={quantities}
                     keyExtractor={(item) => item.toString()}
                     style={styles.optionsList}
+                    nestedScrollEnabled 
                     renderItem={({ item }) => (
                     <TouchableOpacity onPress={() => handleOptionClick(item)} style={styles.dropdownItem}>
                         <Text style={styles.optionText}>{item}</Text>

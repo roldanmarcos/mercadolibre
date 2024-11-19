@@ -21,6 +21,7 @@ const RelatedProducts = () => {
             <View style={styles.container}>
             <FlatList
                 data={products}
+                nestedScrollEnabled 
                 renderItem={({ item }) => (
                     <View style={styles.product}>
                         <ProductMobile product={item} />
