@@ -3,15 +3,19 @@ import TemplateWithBack from "../../../components/navigation/TemplateWithBack";
 import { useAuthContext } from "../../../hooks/AuthContext";
 import ProductMobile from "../../../components/Product/ProductMobile";
 import { StyleSheet, FlatList } from "react-native";
+import { useEffect, useState } from "react";
 
 const LikedProducts = () => {
-    const {user, token, handleLogout, handleLogin} = useAuthContext();
-    const likedProducts= user.likedProducts;
-    
+    const { user} = useAuthContext(); // Asegúrate de tener un método para actualizar `user`
+
+
+
+        
+
 return (
     <TemplateWithBack name="Liked"> 
             <FlatList
-                        data={likedProducts}
+                        data={user?.likedProducts || []}
                         renderItem={({ item }) => <ProductMobile product={item} />}
                         keyExtractor={(item) => item.id.toString()}
                         numColumns={2}
