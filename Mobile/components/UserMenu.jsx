@@ -1,9 +1,9 @@
 import React from "react";
-import { TouchableHighlight, View, Text, StyleSheet, FlatList } from "react-native";
+import { TouchableOpacity, View, Text, StyleSheet, FlatList } from "react-native";
 import { useAuthContext } from "../hooks/AuthContext";
 import Template from "./navigation/Template";
 import ProductMobile from "./Product/ProductMobile";
-import { useNavigation, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 
 const UserMenu = () => {
     const router = useRouter()
@@ -11,18 +11,18 @@ const UserMenu = () => {
 
     return (
         <View style={styles.conteiner}>
-            <TouchableHighlight style={styles.button}  onPress={() => router.push('/(tabs)/user/likedProducts')} > 
+            <TouchableOpacity style={styles.button}  onPress={() => router.push('/(tabs)/user/likedProducts')} > 
                 <Text style={styles.text}>Liked</Text>
-            </TouchableHighlight>
-            <TouchableHighlight style={styles.button} onPress={() => router.push('/(tabs)/user/sales')}>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button} onPress={() => router.push('/(tabs)/user/sales')}>
                 <Text style={styles.text}>Sales</Text>
-            </TouchableHighlight>
-            <TouchableHighlight style={styles.button} onPress={() => router.push('/(tabs)/user/purchase')}>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button} onPress={() => router.push('/(tabs)/user/purchases')}>
                 <Text style={styles.text}>Purchases</Text>
-            </TouchableHighlight>
-            <TouchableHighlight style={styles.button} onPress={() => router.push('/(tabs)/user/myProducts')}>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button} onPress={() => router.push('/(tabs)/user/myProducts')}>
                 <Text style={styles.text}>My products</Text>
-            </TouchableHighlight>
+            </TouchableOpacity>
 
         </View>
     );

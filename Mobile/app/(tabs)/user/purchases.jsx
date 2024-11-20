@@ -1,4 +1,4 @@
-import Template from "../../../components/navigation/Template";
+import TemplateWithBack from "../../../components/navigation/TemplateWithBack";
 import { useAuthContext } from "../../../hooks/AuthContext";
 import ProductMobile from "../../../components/Product/ProductMobile";
 import { StyleSheet, FlatList } from "react-native";
@@ -10,7 +10,7 @@ const LikedProducts = () => {
     
 
 return (
-    <Template name={user.name}> 
+    <TemplateWithBack name="Purchases"> 
             <FlatList
                         data={purchases}
                         renderItem={({ item }) => <ProductMobile product={item} />}
@@ -24,7 +24,7 @@ return (
                         //     isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
                         // }
                     />
-            </Template>)
+            </TemplateWithBack>)
 }
 
 const styles = StyleSheet.create({
