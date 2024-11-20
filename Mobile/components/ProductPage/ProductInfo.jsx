@@ -1,11 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, StyleSheet, Image, Text, FlatList } from "react-native";
 import CustomButton from "../CustomButton";
 import DataProduct from "../Product/DataProduct";
+import InputAmount from "../Inputs/InputAmount";
 
 const ProductInfo = ({ product }) => {
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
     const productShipping = product.shipping.price ? product.shipping.price.toFixed(2) : '0.00';
+    const productStock= product.stock;
+    const [productQuantity, setProductQuantity] = useState(1); 
 
     return (
         <View style={styles.container}>
@@ -19,34 +22,38 @@ const ProductInfo = ({ product }) => {
             <View style={styles.otherPhotosContainer}>
                 <FlatList
                     data={product.images}
-                    keyExtractor={(item) => item.id}
+                    keyExtractor={(item, index) => index.toString()}
                     horizontal
+                    // nestedScrollEnabled 
                     renderItem={({ item }) => (
                         <Image
                             source={{ uri: item }}
-                            style={{width: 60, height: 60}}
+                            style={styles.otherPhoto}
                         />
                     )}
                 />
-                {/* <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
-                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View>
-                <View style={{ backgroundColor: 'black', width: 60, height: 60 }}></View> */}
             </View>
             <View style={styles.prices}>
-                <Text style={styles.price}>${product.price}</Text>
+                <Text style={styles.price}>${(product.price).toFixed(2)}</Text>
                 <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text>
             </View>
             <View style={styles.shippingContainer}>
                 <Text style={styles.shipping}>Shipping: ${productShipping}</Text>
             </View>
-            <CustomButton title="Add on cart" />
+            <InputAmount 
+                quantity={productStock}
+                onChange={(selectedQuantity) => setProductQuantity(selectedQuantity)} 
+                style={styles.input}
+            />
+            <CustomButton title="Add to cart" />
         </View>
     );
 }
 
-const styles = StyleSheet.create ({
+const styles = StyleSheet.create({
     container: {
         gap: 10,
+        position: "relative",
     },  
     photoContainer: {
         height: 200,
@@ -57,6 +64,14 @@ const styles = StyleSheet.create ({
         gap: 10,
         alignItems: 'center',
         paddingLeft: 10,
+    },
+    otherPhoto: {
+        width: 60,
+        height: 60,
+        borderWidth: 1,
+        borderColor: '#00000040',
+        borderRadius: 2, 
+        marginRight: 8,
     },
     prices: {
         gap: 4,
@@ -77,6 +92,10 @@ const styles = StyleSheet.create ({
     },
     shipping: {
         fontSize: 16,
+    },
+    input: {
+        // overflow: 'visible',
+        // position: 'absolute',
     }
 });
 
