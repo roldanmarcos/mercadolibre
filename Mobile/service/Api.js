@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { saveToken, getToken } from '../resources/Storage';
 
-const baseUrl = 'http://192.168.0.130:7070';
+const baseUrl = 'http://192.168.213.56:7070';
 
 const login = async (email, password) => {
   try {
@@ -10,7 +10,6 @@ const login = async (email, password) => {
       password: password,
     });
     await saveToken(response.headers['authorization']);
-    
     return response.data;
   } catch (error) {
     console.error("Error al iniciar sesión:", error);
