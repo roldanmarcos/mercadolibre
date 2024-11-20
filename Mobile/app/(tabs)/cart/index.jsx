@@ -6,12 +6,15 @@ import CustomButton from "../../../components/CustomButton";
 import CartEmptyPage from "../../../components/CartEmptyPage";
 import service from '../../../service/Api';
 import { useNavigation } from '@react-navigation/native';
+import { useAuthContext } from "../../../hooks/AuthContext";
 
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
     const [error, setError] = useState(null);
     const [totalProducts, setTotalProducts] = useState(0);
+    const {user} = useAuthContext()
+
 
     const navigation = useNavigation();
 
@@ -25,7 +28,9 @@ export default function Cart() {
 
     useEffect(() => {
         const fetchCart = async () => {
+            if (user) {
             try {
+
                 const cartResponse = await service.getCart();
                 
                 if (cartResponse.items.length === 0) {
@@ -49,9 +54,10 @@ export default function Cart() {
             } catch (err) {
                 setError(err.message);
             }
-        };
+        }
+    };
         fetchCart();
-    }, []);
+    }, [cart?.items]);
 
     const handleDelete = async (productId) => {
         try {
@@ -96,7 +102,7 @@ export default function Cart() {
         return <View><Text>Error: {error}</Text></View>;
     }
 
-    if (cart?.items.length === 0) {
+    if (cart?.items.length === 0 || !!!user) {
         return <CartEmptyPage />;
     }
 

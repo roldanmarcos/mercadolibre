@@ -4,7 +4,7 @@ import DataProduct from "./DataProduct";
 import FavButton from "../FavButton";
 import { useRouter } from 'expo-router';
 
-const ProductMobile = ({ product }) => {
+const ProductMobile = ({ product , updateLikedProducts}) => {
     const router = useRouter();
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
 
@@ -14,9 +14,8 @@ const ProductMobile = ({ product }) => {
         <View style={styles.container}>
             <View style={styles.Product_top}>
                 <View style={styles.favButton}>
-                    <FavButton />
+                    <FavButton productId={product.id} />
                 </View>
-                {/* <FavButton productId={product.id} updateLikedProducts={(id) => updateLikedProducts(id)} /> */}
                 <Image 
                     style={styles.image} 
                     source={{ uri: product.images[0] }} 
