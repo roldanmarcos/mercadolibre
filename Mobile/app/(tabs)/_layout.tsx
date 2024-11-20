@@ -6,7 +6,7 @@ import CategoriesIcon from '../../assets/icons/categoriesIcon.svg';
 import SearchIcon from '../../assets/icons/searchIcon.svg';
 import CartIcon from '../../assets/icons/cartIcon.svg';
 import PersonIcon from '../../assets/icons/personIcon.svg';
-import Toast from 'react-native-toast-message';
+
 
 export default function TabLayout() {
   return (
@@ -68,7 +68,6 @@ export default function TabLayout() {
           }}
         />
       </Tabs>
-      <Toast/>
       </>
   );
 }

@@ -25,7 +25,7 @@ const RegisterForm = () => {
                 text1: 'Registro exitoso',
                 text2: 'Te has registrado correctamente',
             });
-            router.push("/(tabs)/user/login")
+            router.push("/(tabs)/user")
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');
             Toast.show({
