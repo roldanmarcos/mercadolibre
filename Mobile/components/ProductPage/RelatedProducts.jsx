@@ -1,49 +1,62 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import SectionWithName from "./SectionWithName";
 import { View, StyleSheet, FlatList } from "react-native";
 import ProductMobile from "../Product/ProductMobile";
+import service from "../../service/Api"
 
-const RelatedProducts = () => {
+const RelatedProducts = ({ product }) => {
+    const [relatedProducts, setRelatedProducts] = useState([]);
+    const [error, setError] = useState(null);
 
-    const exampleProduct = {
-        id: '1',
-        price: 120.00,
-        images: ['https://static.elcorreo.com/www/multimedia/201911/18/media/cortadas/reagan-macneil-R9sG58ndcQXncQCLCsQqnqI-984x608@El%20Correo.jpg'],
-        owner: {
-            name: 'John Doe',
-        },
-    };
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const products = await service.getRelatedProducts(product.id);
+                setRelatedProducts(products);
+            } catch (err) {
+                console.error("Error fetching products:", err);
+                setError(err.message);
+            }
+        };
 
-    const products = [exampleProduct, exampleProduct, exampleProduct, exampleProduct];
+        fetchProducts();
+    }, []);
 
     return (
         <SectionWithName title="Related Products">
-            <View style={styles.container}>
-            <FlatList
-                data={products}
-                renderItem={({ item }) => (
-                    <View style={styles.product}>
-                        <ProductMobile product={item} />
-                    </View>
-                )}
-                keyExtractor={(item, index) => index.toString()}
-                numColumns={2}
-                contentContainerStyle={styles.grid}
-            />
+            <View style={styles.parent}>
+                <View style={styles.container}>
+                    <FlatList
+                        data={relatedProducts.slice(0, 4)}
+                        renderItem={({ item }) => (
+                            <View style={styles.product}>
+                                <ProductMobile product={item} />
+                            </View>
+                        )}
+                        keyExtractor={(item, index) => index.toString()}
+                        numColumns={2}
+                        contentContainerStyle={styles.grid}
+                    />
+                </View>
             </View>
         </SectionWithName>
     );
-}
+};
 
 const styles = StyleSheet.create({
     container: {
-        paddingHorizontal: 0,
+        alignSelf: 'center',
         borderRadius: 8,
         overflow: 'hidden',
         borderWidth: 1,
         borderColor: '#00000040',
     },
     grid: {
+        alignItems: 'center',
+    },
+    parent: {
+        flex: 1,
+        justifyContent: 'center',
         alignItems: 'center',
     },
 });

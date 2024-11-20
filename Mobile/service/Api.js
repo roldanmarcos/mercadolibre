@@ -215,8 +215,9 @@ const addProductToCart = async (productId, amount) => {
 
 const getRelatedProducts = async (id) => {
   try {
+    const token = await getToken();
     const response = await axios.get(`${baseUrl}/products/${id}/related`, {
-      headers: { Authorization: localStorage.getItem('token') }
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {
