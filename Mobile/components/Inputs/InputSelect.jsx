@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-// import { Portal } from 'react-native-paper';
 import { View, Text, TouchableOpacity, FlatList, StyleSheet, Image, Modal } from 'react-native';
 import ChevronDown from '../../assets/icons/chevronDownIcon.svg';
 
@@ -27,26 +26,24 @@ const InputSelectUnits = ({ quantity, onChange }) => {
                     <ChevronDown />
                 </View>
             </TouchableOpacity>
-            {/* <Portal> */}
             {showOptions && ( 
                 <Modal transparent={true} animationType="fade" visible={showOptions}>
-                <TouchableOpacity style={styles.modalOverlay} onPress={() => setShowOptions(false)} />
-                <View style={styles.modalContent}>
-                <FlatList
-                    data={quantities}
-                    keyExtractor={(item) => item.toString()}
-                    style={styles.optionsList}
-                    // nestedScrollEnabled 
-                    renderItem={({ item }) => (
-                    <TouchableOpacity onPress={() => handleOptionClick(item)} style={styles.dropdownItem}>
-                        <Text style={styles.optionText}>{item}</Text>
-                    </TouchableOpacity>
-                    )}
-                />
-                </View>
+                    <TouchableOpacity style={styles.modalOverlay} onPress={() => setShowOptions(false)} />
+                    <View style={styles.modalContent}>
+                        <FlatList
+                                data={quantities}
+                                keyExtractor={(item) => item.toString()}
+                                style={styles.optionsList}
+                                // nestedScrollEnabled 
+                                renderItem={({ item }) => (
+                                    <TouchableOpacity onPress={() => handleOptionClick(item)} style={styles.dropdownItem}>
+                                        <Text style={styles.optionText}>{item}</Text>
+                                    </TouchableOpacity>
+                                )}
+                        />
+                    </View>
                 </Modal>
             )}
-            {/* </Portal> */}
         </View>
     );
 };
@@ -62,18 +59,16 @@ const styles = StyleSheet.create({
     },
     modalOverlay: {
         flex: 1,
-        // backgroundColor: 'rgba(0, 0, 0, 0.5)', // Ajusta la opacidad según sea necesario
-        justifyContent: 'center', // Asegúrate de que el contenido esté centrado
-        alignItems: 'center',
+        backgroundColor: '#00000050', 
+        justifyContent: 'center',
+        alignItems: 'center'
     },
     modalContent: {
         backgroundColor: 'white',
         padding: 180,
-        marginLeft: 10,
-        borderRadius: 8,
-        maxHeight: '0%', // Ajusta esto según tu diseño
-        width: '97%', // O cualquier otra dimensión que necesites
-        alignSelf: 'left',
+        maxHeight: '33%',
+        width: '100%', 
+        alignSelf: 'center'
     },
     text: {
         fontSize: 14,
@@ -89,15 +84,8 @@ const styles = StyleSheet.create({
     },
     optionsList: {
         position: 'absolute',
-        top: 30,
-        left: 0,
-        width: '100%',
-        maxHeight: 200,
-        borderWidth: 1,
-        borderColor: '#CCC',
-        borderRadius: 4,
+        width: '800%',
         backgroundColor: '#FFFFFF',
-        // zIndex: 10,
     },
     dropdownItem: {
         padding: 10,
@@ -107,7 +95,6 @@ const styles = StyleSheet.create({
     },
     optionText: {
         textAlign: 'center',
-        color: '#000',
     },
 });
 
