@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, StyleSheet, Image, Text, FlatList } from "react-native";
 import CustomButton from "../CustomButton";
 import DataProduct from "../Product/DataProduct";
@@ -7,6 +7,8 @@ import InputAmount from "../Inputs/InputAmount";
 const ProductInfo = ({ product }) => {
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
     const productShipping = product.shipping.price ? product.shipping.price.toFixed(2) : '0.00';
+    const productStock= product.stock;
+    const [productQuantity, setProductQuantity] = useState(1); 
 
     return (
         <View style={styles.container}>
@@ -22,7 +24,7 @@ const ProductInfo = ({ product }) => {
                     data={product.images}
                     keyExtractor={(item, index) => index.toString()}
                     horizontal
-                    nestedScrollEnabled 
+                    // nestedScrollEnabled 
                     renderItem={({ item }) => (
                         <Image
                             source={{ uri: item }}
@@ -38,8 +40,12 @@ const ProductInfo = ({ product }) => {
             <View style={styles.shippingContainer}>
                 <Text style={styles.shipping}>Shipping: ${productShipping}</Text>
             </View>
-            {/* <InputAmount /> */}
-            <CustomButton title="Add on cart" />
+            <InputAmount 
+                quantity={productStock}
+                onChange={(selectedQuantity) => setProductQuantity(selectedQuantity)} 
+                style={styles.input}
+            />
+            <CustomButton title="Add to cart" />
         </View>
     );
 }
@@ -47,6 +53,7 @@ const ProductInfo = ({ product }) => {
 const styles = StyleSheet.create({
     container: {
         gap: 10,
+        position: "relative",
     },  
     photoContainer: {
         height: 200,
@@ -85,6 +92,10 @@ const styles = StyleSheet.create({
     },
     shipping: {
         fontSize: 16,
+    },
+    input: {
+        // overflow: 'visible',
+        // position: 'absolute',
     }
 });
 

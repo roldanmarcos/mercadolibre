@@ -10,8 +10,8 @@ const Product = ({ product }) => {
 
     return (
         <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
-            <ProductInfo product={product}/>
-            <CharacteristicsProduct product={product}/>
+            <ProductInfo product={product} style={styles.info} />
+            <CharacteristicsProduct product={product} style={styles.characteristics} />
             <DescriptionProduct product={product}/>
             <RelatedProducts product={product}/>
             <QuestionProduct product={product}/>
@@ -27,6 +27,12 @@ const styles = StyleSheet.create({
         padding: 10,
         gap: 10,
         paddingBottom: 90,
+    },
+    info: {
+        zIndex: 10,
+    },
+    characteristics: {
+        zIndex: 1,
     }
 });
 
