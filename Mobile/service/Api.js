@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { saveToken, getToken, removeToken } from '../resources/Storage';
 
-const baseUrl = 'http://192.168.0.130:7070';
+const baseUrl = 'http://192.168.0.18:7070';
 
 const login = async (email, password) => {
   try {
