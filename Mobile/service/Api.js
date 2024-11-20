@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { saveToken, getToken, removeToken } from '../resources/Storage';
 
-const baseUrl = 'http://192.168.1.47:7070';
+const baseUrl = 'http://192.168.0.130:7070';
 
 const login = async (email, password) => {
   try {
@@ -36,8 +36,9 @@ const register = async (name, email, password, image) => {
 
 const getUser = async () => {
   try {
+    const token = await getToken();
     const response = await axios.get(`${baseUrl}/user`, {
-      headers: { 'Authorization': localStorage.getItem('token') }
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {
