@@ -57,7 +57,7 @@ export default function Cart() {
         }
     };
         fetchCart();
-    }, [totalProducts]);
+    }, [cart?.items]);
 
     const handleDelete = async (productId) => {
         try {

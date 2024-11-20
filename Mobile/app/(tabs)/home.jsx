@@ -3,6 +3,7 @@ import Template from "../../components/navigation/Template";
 import { FlatList, StyleSheet, View, ActivityIndicator } from "react-native";
 import service from "../../service/Api";
 import ProductMobile from "../../components/Product/ProductMobile";
+import { updateLikedProducts } from "./user/likedProducts";
 
 export default function HomeScreen() {
     const [products, setProducts] = useState([]);
@@ -10,6 +11,7 @@ export default function HomeScreen() {
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
+
 
     const fetchProducts = async (newPage) => {
         try {
@@ -48,6 +50,9 @@ export default function HomeScreen() {
         }
     };
 
+    
+
+
     return (
         <Template name="Latest updated products">
             <View style={styles.container}>
@@ -56,7 +61,7 @@ export default function HomeScreen() {
                 ) : (
                     <FlatList
                         data={products}
-                        renderItem={({ item }) => <ProductMobile product={item} />}
+                        renderItem={({ item }) => <ProductMobile product={item}/>}
                         keyExtractor={(item) => item.id.toString()}
                         numColumns={2}
                         contentContainerStyle={styles.grid}

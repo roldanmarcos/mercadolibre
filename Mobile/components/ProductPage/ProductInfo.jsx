@@ -10,7 +10,7 @@ const ProductInfo = ({ product }) => {
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
     const productShipping = product.shipping.price ? product.shipping.price.toFixed(2) : '0.00';
 
-    const {user, token, handleLogout, handleLogin} = useAuthContext()
+    const {user} = useAuthContext()
     
     const handleAddProduct = () => {
         if (user) {
