@@ -20,7 +20,7 @@ const RelatedProducts = ({ product }) => {
         };
 
         fetchProducts();
-    }, []);
+    }, [product]);
 
     return (
         <SectionWithName title="Related Products">

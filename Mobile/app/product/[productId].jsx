@@ -11,7 +11,6 @@ export default function ProductScreen() {
     const getProduct = async () => {
         try {
             const response = await api.getProductByID(productId);
-            console.log(response);
             setProduct(response);
         } catch (error) {
             console.error("Error getting product:", error);

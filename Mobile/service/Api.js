@@ -1,8 +1,7 @@
 import axios from 'axios';
-import { saveToken, getToken, removeToken } from '../resources/Storage';
-import { PanResponder } from 'react-native';
+import { saveToken, getToken } from '../resources/Storage';
 
-const baseUrl = 'http://192.168.1.47:7070';
+const baseUrl = 'http://192.168.0.130:7070';
 
 const login = async (email, password) => {
   try {
@@ -241,9 +240,10 @@ const likeProduct = async (id) => {
 
 const addQuestionProduct = async (id, text) => {
   try {
+    const token = await getToken();
     const response = await axios.post(`${baseUrl}/products/${id}/question`, {
       text: text,
-    }, { headers: { Authorization: localStorage.getItem('token') } });
+    }, { headers: { Authorization: token } });
     return response.data;
   } catch (error) {
     throw error;
@@ -252,9 +252,10 @@ const addQuestionProduct = async (id, text) => {
 
 const addAnswerProduct = async (productId, text, questionId) => {
   try {
+    const token = await getToken();
     const response = await axios.put(`${baseUrl}/products/${productId}/question/${questionId}`, {
       text: text,
-    }, { headers: { Authorization: localStorage.getItem('token') } });
+    }, { headers: { Authorization: token } });
     return response.data;
   } catch (error) {
     throw error;

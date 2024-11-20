@@ -1,49 +1,187 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import SectionWithName from "./SectionWithName";
-import { View, StyleSheet, TextInput, Text } from "react-native";
+import { View, StyleSheet, TextInput, Text, FlatList, TouchableWithoutFeedback } from "react-native";
 import CustomButton from "../CustomButton";
+import service from "../../service/Api";
+import ArrowResponse from "../../assets/icons/arrowResponse.svg";
+import {useAuthContext} from "../../hooks/AuthContext";
+import Toast from 'react-native-toast-message';
 
-const QuestionProduct = () => {
+const QuestionProduct = ({ product }) => {
+
+    const {user} = useAuthContext();
+
+    const [text, setText] = useState('');
+    const [questions, setQuestions] = useState([]);
+    const [error, setError] = useState(null);
+    const [productOwnerId, setProductOwnerId] = useState("");
+    const [answer, setAnswer] = useState('');
+    const [answeringQuestionId, setAnsweringQuestionId] = useState(null);
+
+
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                setQuestions(Array.isArray(product.question) ? product.question : []);
+                setProductOwnerId(product.owner.id)
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+        fetchProduct();
+    }, [product]);
+
+    const askQuestion = async () => {
+        try {
+            await service.addQuestionProduct(product.id, text);
+            setQuestions([...questions, { text, response: null, id: questions.length + 1 }]);
+            setText('');
+            Toast.show({
+                type: 'success',
+                position: 'top',
+                text1: 'Pregunta enviada con éxito',
+                visibilityTime: 3000,
+            });
+        } catch (error) {
+            Toast.show({
+                type: 'error',
+                position: 'top',
+                text1: 'Error al preguntar',
+                text2: error.message || "Error desconocido",
+                visibilityTime: 3000,
+            });
+        }
+    };
+
+    const answerQuestion = async (questionId) => {
+        try {
+            await service.addAnswerProduct(product.id, answer, questionId);
+            const updatedQuestions = questions.map((question) => {
+                if (question.id === questionId) {
+                    return { ...question, response: answer };
+                }
+                return question;
+            });
+            console.log("hiciste la pregunta")
+            setQuestions(updatedQuestions);
+            setAnswer('');
+            setAnsweringQuestionId(null);
+            Toast.show({
+                type: 'success',
+                position: 'top',
+                text1: 'Respuesta enviada con éxito',
+                visibilityTime: 3000,
+            });
+        } catch (error) {
+            console.error;
+            Toast.show({
+                type: 'error',
+                position: 'top',
+                text1: 'Error al responder',
+                text2: error.message || "Error desconocido",
+                visibilityTime: 3000,
+            });
+        }
+    };
+
     return (
-        <SectionWithName title="Question">
+        <SectionWithName title="Questions">
             <View style={styles.container}>
-                <View style={styles.inputContainer}>
-                    <TextInput style={styles.input}></TextInput>
-                    <View style={styles.buttonContainer}><CustomButton title="Ask"/></View>
-                    <Text style={styles.lastQuestions}>Last questions</Text>
-                    <View style={styles.questionsContainer}>
-                        
-                    </View>
-                </View>
+                <TextInput 
+                    style={styles.input}
+                    value={text}
+                    onChangeText={(text) => setText(text)} />
+                    <View style={styles.buttonContainer}><CustomButton title="Ask" onPress={askQuestion}/></View>
+
+                <Text style={styles.lastQuestions}>Last questions</Text>
+                {error ? (
+                    <Text style={styles.errorText}>Error: {error}</Text>
+                ) : (
+                    <FlatList
+                        data={questions}
+                        keyExtractor={(item, index) => index.toString()}
+                        renderItem={({ item }) => (
+                            <View style={styles.questionItem}>
+                                <TouchableWithoutFeedback onPress={
+                                    () => {if (user.id === productOwnerId && item.response === null) {
+                                        setAnsweringQuestionId(item.id);
+                                    }}}>
+                                    <Text style={styles.questionText}>{item.text}</Text>
+                                </TouchableWithoutFeedback>
+                                {item.response && (
+                                    <View style={styles.responseItem}>
+                                        <ArrowResponse />
+                                        <Text style={styles.responseText}>{item.response}</Text>
+                                    </View>
+                                )}
+                                {answeringQuestionId === item.id && (
+                                    <View>
+                                        <ArrowResponse />
+                                        <TextInput
+                                        style={styles.input}
+                                            value={answer}
+                                            onChangeText={(text) => setAnswer(text)}
+                                            placeholder="Answer">
+
+                                        </TextInput>
+                                        <View style={styles.buttonContainer}><CustomButton title="Answer" onPress={() => answerQuestion(item.id)} /></View>
+                                    </View>
+                                )}
+                            </View>
+                        )}
+                    />
+                )}
             </View>
         </SectionWithName>
     );
-}
+};
 
-const styles = StyleSheet.create ({
+const styles = StyleSheet.create({
     container: {
-        padding: 16
+        padding: 16,
     },
     input: {
         borderRadius: 10,
-        height: 100,
+        height: 40,
         borderWidth: 1,
-        borderColor: '#00000026',
+        borderColor: "#00000026",
+        paddingHorizontal: 8,
     },
     buttonContainer: {
         width: 57,
         height: 34,
-        alignSelf: "flex-end"
+        alignSelf: "flex-end",
+        marginTop: 8,
     },
     inputContainer: {
-        gap: 12,
+        marginBottom: 16,
     },
     lastQuestions: {
         fontSize: 16,
+        marginVertical: 8,
     },
-    questionsContainer: {
-        height: 67,
-    }
+    questionItem: {
+        padding: 8,
+        marginBottom: 8,
+        gap: 12,
+    },
+    responseItem: {
+        flexDirection: 'row',
+        gap: 16,
+        paddingLeft: 16,
+    },
+    questionText: {
+        fontSize: 14,
+    },
+    responseText: {
+        fontSize: 12,
+        marginTop: 4,
+        bottom: 3,
+    },
+    errorText: {
+        color: "red",
+        marginTop: 8,
+    },
 });
 
 export default QuestionProduct;
