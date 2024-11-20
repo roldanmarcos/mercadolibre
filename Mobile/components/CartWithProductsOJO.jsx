@@ -92,8 +92,6 @@ const CartWithProducts = () => {
         return <CartEmptyPage />;
     }
 
-
-
     return (
         <Template name="Cart" style={{ flex: 1 }}> 
             <ScrollView 
@@ -104,16 +102,14 @@ const CartWithProducts = () => {
                     <Text style={styles.titleProduct}>Productos</Text>
                     <FlatList
                         data={cart.items}
-                        renderItem={({ item }) => <CartProductMobile    product= {item.product}
-                                                                        quantity={item.amount}
-                                                                        onAmountChange={(newAmount) => updateAmount(item.product.id, newAmount)}
-                                                                        onDelete={() => handleDelete(item.product.id)}
-                                                                        />}
+                        renderItem={({ item }) => <CartProductMobile    
+                                                        product= {item.product}
+                                                        quantity={item.amount}
+                                                        onAmountChange={(newAmount) => updateAmount(item.product.id, newAmount)}
+                                                        onDelete={() => handleDelete(item.product.id)}
+                                                   />}
                         keyExtractor={(item) => item.id.toString()}
-                        />
-                       
-                    
-                        
+                        />      
                 </View>
 
                 <View style={styles.summaryContainer}> 

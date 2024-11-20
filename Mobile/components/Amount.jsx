@@ -4,7 +4,6 @@ import service from '../service/Api';
 
 const Amount = ({ amount, setAmount, max, productId }) => {
 
-
     const increaseAmount = async () => {
         if (amount < max) {
             try {

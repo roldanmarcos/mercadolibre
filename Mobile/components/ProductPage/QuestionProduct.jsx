@@ -12,7 +12,7 @@ const QuestionProduct = () => {
                     <View style={styles.buttonContainer}><CustomButton title="Ask"/></View>
                     <Text style={styles.lastQuestions}>Last questions</Text>
                     <View style={styles.questionsContainer}>
-
+                        
                     </View>
                 </View>
             </View>

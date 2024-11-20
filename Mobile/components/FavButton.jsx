@@ -2,23 +2,40 @@ import React from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import StarIcon from "../assets/icons/starIcon.svg";
 import StarIconFilled from "../assets/icons/starIconFilled.svg";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useAuthContext } from "../hooks/AuthContext";
+import service from '../service/Api'
 
-const FavButton = () => {
+const FavButton = ({ productId, updateLikedProducts}) => {
 
     const [isLiked, setIsLiked] = useState(false);
+    const {user, setUser} = useAuthContext()
 
-    const toggleLiked = async () => {
+    useEffect(() => {
+        if (user) {
+        const checkIfLiked = () => {
+            const isProductLiked = user.likedProducts.some(product => product.id === productId);
+            setIsLiked(isProductLiked);
+        };
+        checkIfLiked();
+        }
+    }, [productId, user]);   
+
+    const toggleLiked =  async () => {
+        if (user) {
+            const userWithupdatedProduct = await service.likeProduct(productId); 
             setIsLiked(!isLiked);
+            setUser(userWithupdatedProduct)
+    }
     };
 
+
     return (
-        <TouchableOpacity  onPress={toggleLiked}>
-            <View style={styles.container}>
-                {isLiked ? <StarIconFilled/> : <StarIcon/>}
-            </View>
-        </TouchableOpacity>
-    );
+        <TouchableOpacity onPress={toggleLiked}>
+        <View style={styles.container}>
+            {isLiked ? <StarIconFilled /> : <StarIcon />}
+        </View>
+    </TouchableOpacity>)
 }
 
 const styles = StyleSheet.create({
@@ -29,6 +46,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         justifyContent: 'center',
         alignItems: 'center',
+        zIndex: 10, // Se asegura de estar por encima
     },
     img: {
         width: 20,

@@ -1,43 +1,47 @@
-// import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet, Image } from 'react-native';
-import chevronDown from '../../assets/icons/chevronDownIcon.svg';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Modal } from 'react-native';
+import { Picker } from '@react-native-picker/picker'; 
+import ChevronDown from '../../assets/icons/chevronDownIcon.svg';
 
-// const InputSelectUnits = ({ quantity, onChange }) => {
-//   const [showOptions, setShowOptions] = useState(false);
-//   const [selectedQuantity, setSelectedQuantity] = useState(quantity || 1);
+const InputSelectUnits = ({ quantity, onChange }) => {
+    const [showOptions, setShowOptions] = useState(false);
+    const [selectedQuantity, setSelectedQuantity] = useState(1);
 
-//   const quantities = Array.from({ length: quantity }, (_, i) => i + 1);
+    const quantities = Array.from({ length: quantity }, (_, i) => i + 1);
 
-//   const handleOptionClick = (quantity) => {
-//     setSelectedQuantity(quantity);
-//     onChange(quantity);
-//     // setShowOptions(false);
-//   };
+    const handleValueChange = (value) => {
+        setSelectedQuantity(value);
+        onChange(value);
+        setShowOptions(false); 
+    };
 
-//   const toggleDropdown = () => {
-//     setShowOptions(!showOptions);
-//   };
-
-const InputSelectUnits = () => {
     return (
         <View style={styles.container}>
-            <TouchableOpacity style={styles.buttonContainer}> {/* onPress={toggleDropdown}> */}
-                {/* <Text style={styles.text}>{selectedQuantity} unit</Text> */}
-                <Text style={styles.text}>1 unit</Text>
-                <Image source={chevronDown} style={styles.chevronDown} />
+            <TouchableOpacity style={styles.buttonContainer} onPress={() => setShowOptions(true)}>
+                <Text style={styles.text}>{selectedQuantity} units</Text>
+                <View style={styles.chevronDown}>
+                    <ChevronDown />
+                </View>
             </TouchableOpacity>
-            {/* {showOptions && ( 
-                <FlatList
-                    data={quantities}
-                    keyExtractor={(item) => item.toString()}
-                    style={styles.optionsList}
-                    renderItem={({ item }) => (
-                    <TouchableOpacity onPress={() => handleOptionClick(item)} style={styles.dropdownItem}>
-                        <Text style={styles.optionText}>{item}</Text>
-                    </TouchableOpacity>
-                    )}
-                />
-            )} */}
+
+            {showOptions && (
+                <Modal transparent={true} animationType="fade" visible={showOptions}>
+                    <TouchableOpacity
+                        style={styles.modalOverlay}
+                        onPress={() => setShowOptions(false)}
+                    />
+                    <View style={styles.modalContent}>
+                        <Picker
+                            selectedValue={selectedQuantity}
+                            onValueChange={(value) => handleValueChange(value)}
+                        >
+                            {quantities.map((item) => (
+                                <Picker.Item key={item} label={`${item} units`} value={item} />
+                            ))}
+                        </Picker>
+                    </View>
+                </Modal>
+            )}
         </View>
     );
 };
@@ -48,12 +52,10 @@ const styles = StyleSheet.create({
     },
     buttonContainer: {
         flexDirection: 'row',
-        alignItems: 'center',
-        cursor: 'pointer',
+        alignItems: 'center'
     },
     text: {
         fontSize: 14,
-        // fontWeight: '500',
         color: '#000000',
         textAlign: 'left',
         marginRight: 4,
@@ -64,27 +66,17 @@ const styles = StyleSheet.create({
         height: 7,
         marginLeft: 4,
     },
-//   optionsList: {
-//     position: 'absolute',
-//     top: 30, // Ajusta según el diseño
-//     left: 0,
-//     width: '100%',
-//     backgroundColor: '#FFFFFF',
-//     maxHeight: 200,
-//     borderWidth: 1,
-//     borderColor: '#CCC',
-//     borderRadius: 4,
-//     zIndex: 10,
-//   },
-//   dropdownItem: {
-//     padding: 10,
-//     borderBottomWidth: 1,
-//     borderBottomColor: '#F1F1F1',
-//   },
-//   optionText: {
-//     textAlign: 'center',
-//     color: '#000',
-//   },
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: '#00000050',
+    },
+    modalContent: {
+        backgroundColor: 'white',
+        borderRadius: 8,
+        padding: 24,
+        alignSelf: 'center',
+        width: '100%',
+    },
 });
 
 export default InputSelectUnits;

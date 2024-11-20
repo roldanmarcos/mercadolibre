@@ -7,15 +7,15 @@ const CharacteristicsProduct = ({ product }) => {
         <SectionWithName title="Characteristics">
             <View style={styles.container}>
                 <View style={styles.values}>
-                {/* {product.characteristics.length > 0 ? (
+                {product.characteristics.length > 0 ? (
                         product.characteristics.map((item, index)=>(
-                            <View style={styles.item} key={index}>
+                            <View style={styles.item} key={index.toString()}>
                                 <Text> {item.name}: {item.value} </Text>
                             </View>
                         ))
                     ): ( <Text> No hay características </Text>)}
-                </View> */}
-                <View style={styles.item}>
+                </View>
+                {/* <View style={styles.item}>
                     <Text>Color: Rosita</Text>
                 </View>
                 <View style={styles.item}>
@@ -39,7 +39,7 @@ const CharacteristicsProduct = ({ product }) => {
                 <View style={styles.item}>
                     <Text>Peso: 250g</Text>
                 </View>
-                </View>
+                </View> */}
             </View>
         </SectionWithName>
     );

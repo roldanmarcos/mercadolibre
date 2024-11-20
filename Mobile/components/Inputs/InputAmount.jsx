@@ -1,13 +1,13 @@
 import InputSelect from './InputSelect';
 import { View, Text, StyleSheet } from 'react-native';
 
-const InputAmount = () => {
-// const InputAmount = ({ quantity, onChange }) => {
+// const InputAmount = () => {
+const InputAmount = ({ quantity, onChange }) => {
     return (
             <View style={styles.container}>
                 <View style={styles.input}>
                     <Text style={styles.text}>Amount: </Text>
-                    <InputSelect />
+                    <InputSelect quantity={quantity} onChange={onChange}/>
                 </View>
             </View>
     );
@@ -24,10 +24,10 @@ const styles = StyleSheet.create({
         borderColor: '#00000040',
         borderWidth: 1,
         borderRadius: 8,
+        zIndex: 10,
     },
     text:{
         fontSize: 14,
-        // fontWeight: 300,
         textAlign: 'left',
     },
     input: {
