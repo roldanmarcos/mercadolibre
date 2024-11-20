@@ -7,10 +7,12 @@ import SearchIcon from '../../assets/icons/searchIcon.svg';
 import CartIcon from '../../assets/icons/cartIcon.svg';
 import PersonIcon from '../../assets/icons/personIcon.svg';
 import Toast from 'react-native-toast-message';
+import {AuthProvider} from '../../hooks/AuthContext';
 
 export default function TabLayout() {
   return (
     <>
+    <AuthProvider>
       <Tabs
         screenOptions={{
           headerShown: false,
@@ -69,7 +71,9 @@ export default function TabLayout() {
         />
       </Tabs>
       <Toast/>
-    </>
+      </AuthProvider>
+      
+      </>
   );
 }
 

@@ -19,7 +19,7 @@ const Amount = ({ amount, setAmount, max, productId }) => {
     const decreaseAmount = async () => {
         if (amount > 1) {
             try {
-                await service.deleteProductFromCartProductToCart(productId, amount - 1);
+                await service.addProductToCart(productId, amount - 1);
                 setAmount(amount - 1);
             } catch (error) {
                 console.error("Error decrementando la cantidad:", error);

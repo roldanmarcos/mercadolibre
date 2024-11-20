@@ -1,0 +1,38 @@
+import Template from "../../../components/navigation/Template";
+import { useAuthContext } from "../../../hooks/AuthContext";
+import ProductMobile from "../../../components/Product/ProductMobile";
+import { StyleSheet, FlatList } from "react-native";
+
+const LikedProducts = () => {
+    const {user, token, handleLogout, handleLogin} = useAuthContext();
+    const purchases= user.purchaseHistory.flatMap(purchase => 
+        purchase.items.map(item => item.product))
+    
+
+return (
+    <Template name={user.name}> 
+            <FlatList
+                        data={purchases}
+                        renderItem={({ item }) => <ProductMobile product={item} />}
+                        keyExtractor={(item) => item.id.toString()}
+                        numColumns={2}
+                        contentContainerStyle={styles.grid}
+                        showsVerticalScrollIndicator={false}
+                        // onEndReached={handleLoadMore}
+                        // onEndReachedThreshold={0.5}
+                        // ListFooterComponent={
+                        //     isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
+                        // }
+                    />
+            </Template>)
+}
+
+const styles = StyleSheet.create({
+    grid: {
+        alignItems: 'center',
+        paddingBottom: 80
+    },
+});
+
+
+export default LikedProducts;

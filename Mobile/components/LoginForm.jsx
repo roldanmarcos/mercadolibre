@@ -4,39 +4,20 @@ import InputWithName from "./Inputs/InputWithName";
 import CustomButton from "./CustomButton";
 import BasicButton from "./BasicButton";
 import service from "../service/Api";
-import Toast from 'react-native-toast-message';
 import Vision from "../assets/icons/vision.svg";
 import NoVision from "../assets/icons/noVision.svg";
 import { useRouter } from 'expo-router';
+import { useAuthContext } from "../hooks/AuthContext";
 
 const LoginForm = () => {
 
     const router = useRouter();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const {handleLogin} = useAuthContext()
 
-    const login = async () => {
-        try {
-            const result = await service.login(email, password);
-            Toast.show({
-                type: 'success',
-                text1: 'Inicio de sesión exitoso',
-                text2: 'Iniciaste sesión correctamente',
-                
-            });
-            router.push("/(tabs)/home")
-        } catch (err) {
-            setError('Credenciales inválidas, intenta nuevamente.');
-            Toast.show({
-                type: 'error',
-                text1: 'Error de Inicio de sesión',
-                text2: 'Hubo un problema al iniciar sesión, intenta nuevamente.',
-            });
-        }
-    }
-
+    
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Login</Text>
@@ -61,7 +42,7 @@ const LoginForm = () => {
                     {showPassword ? <NoVision /> : <Vision />}
                 </TouchableOpacity>
             </View>
-            <CustomButton title="Login" onPress={login} />
+            <CustomButton title="Login" onPress={() => handleLogin(email,password)} />
             <BasicButton title="Register"  onPress={() => router.push("/(tabs)/user/register")}/>
         </View>
     );

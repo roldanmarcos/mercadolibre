@@ -1,9 +1,7 @@
 import axios from 'axios';
 import { saveToken, getToken, removeToken } from '../resources/Storage';
 
-const ipLari = 'http://192.168.0.19:7070';
-
-const baseUrl = 'http://192.168.0.19:7070';
+const baseUrl = 'http://192.168.1.47:7070';
 
 const login = async (email, password) => {
   try {
@@ -13,7 +11,7 @@ const login = async (email, password) => {
     });
     await saveToken(response.headers['authorization']);
     
-    return { user: response.data };
+    return response.data;
   } catch (error) {
     console.error("Error al iniciar sesión:", error);
     throw error;
@@ -169,6 +167,7 @@ const deleteProductFromCart = async (productId) => {
 };
 
 const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
+  const token = await getToken();
   try {
     const response = await axios.post(`${baseUrl}/purchase`, {
       cardNumber: cardNumber,
@@ -176,7 +175,7 @@ const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
       cvv: cvv,
       name: name,
     }, {
-      headers: { Authorization: localStorage.getItem('token') },
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {
@@ -199,11 +198,12 @@ const getUserById = async (id) => {
 
 const addProductToCart = async (productId, amount) => {
   try {
+    const token = await getToken();
     const response = await axios.put(`${baseUrl}/cart`, {
       productId: productId,
       amount: amount,
     }, {
-      headers: { Authorization: localStorage.getItem('token') },
+      headers: { 'Authorization': token },
     });
     return response.data;
   } catch (error) {

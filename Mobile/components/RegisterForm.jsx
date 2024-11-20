@@ -69,7 +69,7 @@ const RegisterForm = () => {
             />
             {error ? <Text style={styles.error}>{error}</Text> : null}
             <CustomButton title="Register" onPress={register} />
-            <BasicButton title="Login" onPress={() => router.push("/(tabs)/user/login")} />
+            <BasicButton title="Login" onPress={() => router.push("/(tabs)/user")} />
         </View>
     );
 }
