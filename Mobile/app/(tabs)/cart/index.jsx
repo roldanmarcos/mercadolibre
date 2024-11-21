@@ -114,22 +114,17 @@ export default function Cart() {
             <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}> 
                 <View style={styles.containerProducts}>
                     <Text style={styles.titleProduct}>Productos</Text>
-                    <FlatList
-                        data={cart.items}
-                        renderItem={({ item }) => (
-                            <CartProductMobile 
+                    {cart.items.map((item) => (
+                                <CartProductMobile 
+                                key={item.product.id}
                                 product={item.product}
                                 quantity={item.amount}
                                 onAmountChange={(newAmount) => updateAmount(item.product.id, newAmount)}
                                 onDelete={() => handleDelete(item.product.id)}
                             />
-                        )}
-                        keyExtractor={(item) => item.product.id.toString()}
-                        contentContainerStyle={styles.grid}
-                        
-                    />
+                            ))}
                 </View>
-
+                </ScrollView>        
                 <View style={styles.summaryContainer}> 
                     <View style={styles.summaryRowShipping}>
                         <Text style={styles.summaryText}>Envíos ({cart.items.length})</Text>
@@ -143,7 +138,7 @@ export default function Cart() {
                         <CustomButton title="Comprar" onPress={goToPurchase} />
                     </View>
                 </View>
-            </ScrollView>
+
         </Template>
     );
 };
