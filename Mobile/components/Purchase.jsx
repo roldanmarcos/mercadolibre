@@ -6,6 +6,7 @@ import CustomButton from './CustomButton';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import service from '../service/Api'
+import { useAuthContext } from "../hooks/AuthContext";
 
 const Purchase = ({ totalPrice, priceShipping }) => {
 
@@ -13,19 +14,21 @@ const Purchase = ({ totalPrice, priceShipping }) => {
     const [expirationDate, setDate] = useState('');
     const [cvv, setCvv] = useState('');
     const [name, setName] = useState('');
-    const [error, setError] = useState(null);  
+    const [error, setError] = useState(null); 
+    const { setUser } = useAuthContext();
     
     const navigation = useNavigation();
 
     const shopMethod = async () => {
         try {
-            await service.purchaseCart(cardNumber, expirationDate, cvv, name);
+            const newUser = await service.purchaseCart(cardNumber, expirationDate, cvv, name);
             Toast.show({
                 type: 'success',
                 position: 'bottom',
                 text1: 'Compra realizada con éxito',
                 visibilityTime: 3000,
             });
+            setUser(newUser);
             navigation.navigate('home');
         } catch (error) {
             const errorMessage = error.response?.data?.message || error.message || 'Error desconocido';
