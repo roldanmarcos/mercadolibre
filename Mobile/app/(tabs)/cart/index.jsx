@@ -64,9 +64,8 @@ export default function Cart() {
 
     const handleDelete = async (productId) => {
         try {
-            await service.deleteProductFromCart(productId);
-            const updatedProducts = cart.items.filter(el => el.product.id !== productId);
-            setCart({...cart, items: updatedProducts})
+            const newCart = await service.deleteProductFromCart(productId);
+            setCart(newCart)
         } catch (error) {
             console.error("Error al eliminar el producto:", error);
         }
@@ -147,6 +146,7 @@ export default function Cart() {
         </Template>
     );
 };
+
 
 const styles = StyleSheet.create({
     mainContainer: {
