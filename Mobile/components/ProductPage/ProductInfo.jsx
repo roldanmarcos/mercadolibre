@@ -21,7 +21,7 @@ const ProductInfo = ({ product }) => {
                 const response = service.addProductToCart(product.id, productQuantity)
                 Toast.show({
                     type: 'success',
-                    position: 'top',
+                    position: 'bottom',
                     text1: 'Producto añadido con éxito',
                     visibilityTime: 3000,
                 })
@@ -31,7 +31,7 @@ const ProductInfo = ({ product }) => {
         } else {
             Toast.show({
                 type: 'error',
-                position: 'top',
+                position: 'bottom',
                 text1: 'Inicie sesion para agregar productos al carrito',
                 visibilityTime: 3000,
             });

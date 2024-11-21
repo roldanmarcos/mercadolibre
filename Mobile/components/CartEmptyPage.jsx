@@ -10,7 +10,7 @@ const CartEmptyPage = () => {
     const navigation = useNavigation();
 
     const goToHome = () => {
-        navigation.navigate('home'); // me anda sin el import y sin el const de navigation = useNavigation()
+        navigation.navigate('home');
     } 
 
     return (
@@ -30,33 +30,30 @@ const CartEmptyPage = () => {
 
 const styles = StyleSheet.create({
     container: {
-        width: '90%',
+        flex:1,
         gap: 24,
-        flex: 0.9,
-        backgroundColor: '#FFFFFF',
-        alignSelf: 'center',
+        backgroundColor: 'white',
         borderRadius: 8,
-        marginVertical: 16,
+        marginTop: 16,
+        marginBottom: 96,
         marginHorizontal: 10,
-        flexDirection: 'column',
         justifyContent: 'center',
+        paddingTop: 50,
+        alignItems: 'center',
     },
     image: {
         width: 111,
         height: 95,
         color: "#666666",
-        alignSelf: 'center',
     },
     text: {
         fontSize: 32,
-        // fontWeight: 400,
-        textAlign: "center",
         color: "#000000",
+        textAlign: 'center'
     },
     button: {
-        width: 168,
-        height: 34,
-        alignSelf: 'center',
+        width: 184,
+        height: 100,
     }
 });
 

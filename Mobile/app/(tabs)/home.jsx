@@ -57,7 +57,7 @@ export default function HomeScreen() {
         <Template name="Latest updated products">
             <View style={styles.container}>
                 {loading && page === 1 ? ( 
-                    <ActivityIndicator size="large" color="#0000ff" />
+                    <ActivityIndicator size="large" color="#3483FA" />
                 ) : (
                     <FlatList
                         data={products}

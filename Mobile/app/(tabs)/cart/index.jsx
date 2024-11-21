@@ -8,13 +8,11 @@ import service from '../../../service/Api';
 import { useNavigation } from '@react-navigation/native';
 import { useAuthContext } from "../../../hooks/AuthContext";
 
-
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
     const [error, setError] = useState(null);
     const [totalProducts, setTotalProducts] = useState(0);
     const {user} = useAuthContext()
-
 
     const navigation = useNavigation();
 
@@ -25,6 +23,11 @@ export default function Cart() {
         });
     };
     
+    useEffect(() => {
+        if (!user) {
+            navigation.navigate("user");
+        }
+    }, [user]);
 
     useEffect(() => {
         const fetchCart = async () => {
@@ -145,7 +148,6 @@ export default function Cart() {
     );
 };
 
-
 const styles = StyleSheet.create({
     scrollViewContent: { 
         paddingBottom: 90,
@@ -202,12 +204,10 @@ const styles = StyleSheet.create({
     },
     totalText: { 
         fontSize: 24,
-        // fontWeight: '500',
         color: '#333333',
     },
     totalPrice: { 
         fontSize: 24,
-        // fontWeight: '500',
         color: '#333333',
     },
     button: {
