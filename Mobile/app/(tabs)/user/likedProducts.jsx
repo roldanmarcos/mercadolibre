@@ -2,18 +2,15 @@
 import TemplateWithBack from "../../../components/navigation/TemplateWithBack";
 import { useAuthContext } from "../../../hooks/AuthContext";
 import ProductMobile from "../../../components/Product/ProductMobile";
-import { StyleSheet, FlatList } from "react-native";
+import { StyleSheet, FlatList, View } from "react-native";
 import { useEffect, useState } from "react";
 
 const LikedProducts = () => {
-    const { user} = useAuthContext(); // Asegúrate de tener un método para actualizar `user`
-
-
-
-        
+    const { user} = useAuthContext();
 
 return (
     <TemplateWithBack name="Liked"> 
+        <View style={styles.container}>
             <FlatList
                         data={user?.likedProducts || []}
                         renderItem={({ item }) => <ProductMobile product={item} />}
@@ -26,14 +23,23 @@ return (
                         // ListFooterComponent={
                         //     isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
                         // }
-                    />
-            </TemplateWithBack>)
+                />
+        </View>
+    </TemplateWithBack>)
 }
 
 const styles = StyleSheet.create({
+    container: {
+        alignSelf: 'center',
+        borderRadius: 8,
+        marginVertical: 16,
+        marginHorizontal: 10,
+        overflow: 'hidden',
+    },
     grid: {
         alignItems: 'center',
-        paddingBottom: 80
+        paddingBottom: 80,
+        
     },
 });
 

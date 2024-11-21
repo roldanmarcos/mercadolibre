@@ -87,12 +87,14 @@ const QuestionProduct = ({ product }) => {
     return (
         <SectionWithName title="Questions">
             <View style={styles.container}>
-                <TextInput 
-                    style={styles.input}
-                    value={text}
-                    onChangeText={(text) => setText(text)} />
+                <View style={styles.askContainer}>
+                    <TextInput 
+                        placeholder="Do a question"
+                        style={styles.input}
+                        value={text}
+                        onChangeText={(text) => setText(text)} />
                     <View style={styles.buttonContainer}><CustomButton title="Ask" onPress={askQuestion}/></View>
-
+                </View>
                 <Text style={styles.lastQuestions}>Last questions</Text>
                 {error ? (
                     <Text style={styles.errorText}>Error: {error}</Text>
@@ -115,16 +117,12 @@ const QuestionProduct = ({ product }) => {
                                     </View>
                                 )}
                                 {answeringQuestionId === item.id && (
-                                    <View>
-                                        <ArrowResponse />
-                                        <TextInput
-                                        style={styles.input}
-                                            value={answer}
-                                            onChangeText={(text) => setAnswer(text)}
-                                            placeholder="Answer">
-
-                                        </TextInput>
-                                        <View style={styles.buttonContainer}><CustomButton title="Answer" onPress={() => answerQuestion(item.id)} /></View>
+                                    <View style={styles.answerContainer}>
+                                        <View style={styles.answerTop}>
+                                            <ArrowResponse />
+                                            <TextInput style={styles.inputAnswer} value={answer} onChangeText={(text) => setAnswer(text)} placeholder="Answer"/>
+                                        </View>
+                                        <View style={styles.buttonAnswerContainer}><CustomButton title="Answer" onPress={() => answerQuestion(item.id)} /></View>
                                     </View>
                                 )}
                             </View>
@@ -141,8 +139,8 @@ const styles = StyleSheet.create({
         padding: 16,
     },
     input: {
-        borderRadius: 10,
-        height: 40,
+        borderRadius: 2,
+        height: 100,
         borderWidth: 1,
         borderColor: "#00000026",
         paddingHorizontal: 8,
@@ -151,7 +149,11 @@ const styles = StyleSheet.create({
         width: 57,
         height: 34,
         alignSelf: "flex-end",
-        marginTop: 8,
+    },
+    buttonAnswerContainer: {
+        width: 82,
+        height: 34,
+        alignSelf: "flex-end",
     },
     inputContainer: {
         marginBottom: 16,
@@ -182,6 +184,28 @@ const styles = StyleSheet.create({
         color: "red",
         marginTop: 8,
     },
+    inputAnswer: {
+        flex: 1, 
+        borderRadius: 2,
+        width:'100%',
+        height: 40,
+        borderWidth: 1,
+        borderColor: "#00000026",
+        paddingHorizontal: 10,
+    },
+    answerContainer: {
+        flexDirection: 'column',
+        gap: 16,
+    },
+    answerTop: {
+        flexDirection: 'row',
+        gap: 16,
+        paddingLeft: 16,
+    },
+    askContainer: {
+        height: 140,
+        gap: 10,
+    }
 });
 
 export default QuestionProduct;

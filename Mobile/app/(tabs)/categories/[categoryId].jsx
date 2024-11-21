@@ -127,13 +127,14 @@ export default function CategoryScreen() {
     return (
         <TemplateWithBack name={categoryName}>
             <View style={styles.container}>
-                <View style={styles.title}>
-                    <Image style={styles.images} source={categoryIcon}/>
-                    <Text style={{fontSize: 18}}>{categoryName}</Text>
-                </View>
                 {loading && page === 1 ? ( 
-                    <ActivityIndicator size="large" color="#0000ff" />
+                    <ActivityIndicator size="large" color="#3483FA" />
                 ) : (
+                    <>
+                    <View style={styles.title}>
+                        <Image style={styles.images} source={categoryIcon}/>
+                        <Text style={{fontSize: 18}}>{categoryName}</Text>
+                    </View>
                     <FlatList
                         data={products}
                         renderItem={({ item }) => <ProductMobile product={item} />}
@@ -144,9 +145,10 @@ export default function CategoryScreen() {
                         onEndReached={handleLoadMore}
                         onEndReachedThreshold={0.5}
                         ListFooterComponent={
-                            isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
+                            isLoadingMore ? <ActivityIndicator size="small" color="#3483FA" /> : null
                         }
                     />
+                    </>
                 )}
             </View>
         </TemplateWithBack>
