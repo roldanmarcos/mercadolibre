@@ -26,7 +26,7 @@ const Purchase = ({ totalPrice, priceShipping }) => {
                 text1: 'Compra realizada con éxito',
                 visibilityTime: 3000,
             });
-            navigation.navigate('index');
+            navigation.navigate('home');
         } catch (error) {
             const errorMessage = error.response?.data?.message || error.message || 'Error desconocido';
             Toast.show({
