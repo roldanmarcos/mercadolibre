@@ -1,39 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { View, StyleSheet, Image, Text, FlatList, TouchableHighlight } from "react-native";
+import { View, StyleSheet, Image, Text, TouchableHighlight } from "react-native";
 import CustomButton from "../CustomButton";
 import DataProduct from "../Product/DataProduct";
 import InputAmount from "../Inputs/InputAmount";
 import service from "../../service/Api"
 import Toast from "react-native-toast-message";
 import { useAuthContext } from "../../hooks/AuthContext";
-
-//     return (
-//         <div className="ProductPhotos">
-//             <div className="left">
-//                 {Array.isArray(images) && images.length > 0 ? (
-//                     images.map((image, index) => (
-//                         <img
-//                             key={index}
-//                             src={image}
-//                             alt={`Product ${index + 1}`}
-//                             onClick={() => handleImageClick(image)}
-//                             style={{ cursor: 'pointer' }}
-//                         />
-//                     ))
-//                 ) : (
-//                     <p>No images available</p> 
-//                 )}
-//             </div>
-//             <div className="main-photo">
-//                 {mainImage ? (
-//                     <img src={mainImage} alt="Main Product" />
-//                 ) : (
-//                     <p>No main image available</p>
-//                 )}
-//             </div>
-//         </div>
-//     );
-// };
 
 const ProductInfo = ({ product }) => {
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
@@ -51,7 +23,7 @@ const ProductInfo = ({ product }) => {
                 const response = service.addProductToCart(product.id, productQuantity)
                 Toast.show({
                     type: 'success',
-                    position: 'top',
+                    position: 'bottom',
                     text1: 'Producto añadido con éxito',
                     visibilityTime: 3000,
                 })
@@ -61,8 +33,8 @@ const ProductInfo = ({ product }) => {
         } else {
             Toast.show({
                 type: 'error',
-                position: 'top',
-                text1: 'Inicie sesion para agregar productos al carrito',
+                position: 'bottom',
+                text1: 'Inicie sesión para agregar productos al carrito',
                 visibilityTime: 3000,
             });
         }
@@ -93,22 +65,22 @@ const ProductInfo = ({ product }) => {
                 )}
             </View>
             <View style={styles.otherPhotosContainer} >
-                <FlatList
-                    data={product.images}
-                    keyExtractor={(item, index) => index.toString()}
-                    horizontal
-                    renderItem={({ item }) => (
+                {product.images.length > 0 ? (
+                    product.images.map((item, index) => 
                         <TouchableHighlight 
                             onPress={() => handleImageClick(item)} 
                             underlayColor="transparent"
+                            key={index}
                         >
-                        <Image
-                            source={{ uri: item }}
-                            style={(item == mainImage)? (styles.mainPhoto) : (styles.otherPhoto)}
-                        />
+                            <Image
+                                source={{ uri: item }}
+                                style={(item == mainImage)? (styles.mainPhoto) : (styles.otherPhoto)}
+                            />
                         </TouchableHighlight>
-                    )}
-                />
+                    )   
+                ) : (
+                    <Text>No hay imágenes disponibles</Text>
+                )}      
             </View>
 
             <View style={styles.prices}>

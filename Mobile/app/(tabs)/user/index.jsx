@@ -13,27 +13,28 @@ export default function Person() {
     const {user, handleLogout} = useAuthContext()
 
     return (
-        
-            <View style={styles.container}>
+        <>
                 {user ? (
                     <Template name={user.name}>
-                        <UserMenu />
-                        <View style={styles.spacer} />
-                        <CustomButton title="Logout" onPress={handleLogout} />
+                        <View style={styles.container}>
+                            <UserMenu />
+                            <View style={styles.spacer} />
+                            <CustomButton title="Logout" onPress={handleLogout} />
+                        </View>
                     </Template>
                 ) : (
                     <View style={styles.login}>
                         <LoginForm/>
                     </View>
                 )}
-            </View>
+    </>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        marginHorizontal: 0,
+        paddingHorizontal: 8,
         backgroundColor: '#E7E7E7',
         paddingBottom: 96,
     },
@@ -48,5 +49,7 @@ const styles = StyleSheet.create({
     login: {
         flex: 1,
         justifyContent: "center",
+        backgroundColor: '#E7E7E7',
+        paddingHorizontal: 8,
     }
 });

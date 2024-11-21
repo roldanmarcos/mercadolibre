@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { saveToken, getToken } from '../resources/Storage';
 
-const baseUrl = 'http://192.168.213.56:7070';
+const baseUrl = 'http://192.168.1.63:7070';
 
 const login = async (email, password) => {
   try {
@@ -86,18 +86,6 @@ const getProductsByCategory = async (id, page) => {
   }
 };
 
-const editProduct = async (product, id) => {
-  try {
-    const response = await axios.put(`${baseUrl}/products/${id}`, product, {
-      headers: { 'Authorization': localStorage.getItem('token') }
-    });
-    return response.data;
-  } catch (error) {
-    console.error("Error al editar el producto");
-    throw error;
-  }
-};
-
 const search = async (text, page) => {
   try {
     const response = await axios.get(`${baseUrl}/search`, {
@@ -113,18 +101,6 @@ const search = async (text, page) => {
     };
   } catch (error) {
     console.error("Error al obtener los resultados: ", error.response?.data?.message || error.message);
-    throw error;
-  }
-};
-
-const createNewProduct = async (product) => {
-  try {
-    const response = await axios.post(`${baseUrl}/products`, product, {
-      headers: { 'Authorization': localStorage.getItem('token') }
-    });
-    return { product: response.data };
-  } catch (error) {
-    console.error(error.response);
     throw error;
   }
 };
@@ -180,18 +156,6 @@ const purchaseCart = async (cardNumber, expirationDate, cvv, name) => {
     return response.data;
   } catch (error) {
     console.error("Error al realizar la compra: ", error.response?.data?.message || error.message);
-    throw error;
-  }
-};
-
-const getUserById = async (id) => {
-  try {
-    const response = await axios.get(`${baseUrl}/user/${id}`, {
-      headers: { Authorization: localStorage.getItem('token') }
-    });
-    return response.data;
-  } catch (error) {
-    console.error("Error al buscar el usuario: ", error.response?.data?.message || error.message);
     throw error;
   }
 };
@@ -271,12 +235,9 @@ export default {
   getProductsByCategory,
   search,
   getCart,
-  editProduct,
-  createNewProduct,
   getProductByID,
   deleteProductFromCart,
   purchaseCart,
-  getUserById,
   addProductToCart,
   getRelatedProducts,
   likeProduct,

@@ -29,6 +29,23 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const handleLogin = async (email, password) => {
+
+        if (!email || email.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa un correo electrónico válido.",
+            });
+            return;
+        }
+
+        if (!password || password.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa una contraseña válida.",
+            });
+            return;
+        }
+
         try {
             const result = await Api.login(email, password);
             setUser(result);
@@ -40,6 +57,7 @@ export const AuthProvider = ({ children }) => {
             });
             router.push("/(tabs)/home");
         } catch (err) {
+        
             setError("Credenciales inválidas, intenta nuevamente.");
             Toast.show({
                 type: "error",

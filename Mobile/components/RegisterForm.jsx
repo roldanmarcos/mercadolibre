@@ -17,21 +17,56 @@ const RegisterForm = () => {
     const [error, setError] = useState('');
 
     const register = async () => {
+        if (!name || name.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa un nombre válido.",
+            });
+            return;
+        }
+        
+        if (!email || email.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa un email válido.",
+            });
+            return;
+        }
+
+        if (!image || image.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa una imagen válida.",
+            });
+            return;
+        }
+
+        if (!password || password.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa una contraseña válida.",
+            });
+            return;
+        }
+
         setError('');
         try {
             const result = await service.register(name, email, password, image);
             Toast.show({
                 type: 'success',
+                position: 'top',
                 text1: 'Registro exitoso',
-                text2: 'Te has registrado correctamente',
+                visibilityTime: 3000,
+                
             });
             router.push("/(tabs)/user")
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');
             Toast.show({
                 type: 'error',
-                text1: 'Error de registro',
-                text2: 'Hubo un problema al registrar, intenta nuevamente.',
+                position: 'top',
+                text1: 'Error en el registro',
+                visibilityTime: 3000,
             });
         }
     }

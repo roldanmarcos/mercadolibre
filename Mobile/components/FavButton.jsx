@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        zIndex: 10, // Se asegura de estar por encima
+        zIndex: 10, 
     },
     img: {
         width: 20,
