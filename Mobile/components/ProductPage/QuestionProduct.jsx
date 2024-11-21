@@ -106,7 +106,7 @@ const QuestionProduct = ({ product }) => {
                         renderItem={({ item }) => (
                             <View style={styles.questionItem}>
                                 <TouchableWithoutFeedback onPress={
-                                    () => {if (user.id === productOwnerId && item.response === null) {
+                                    () => {if (user?.id === productOwnerId && item.response === null) {
                                         setAnsweringQuestionId(item.id);
                                     }}}>
                                     <Text style={styles.questionText}>{item.text}</Text>
