@@ -17,6 +17,38 @@ const RegisterForm = () => {
     const [error, setError] = useState('');
 
     const register = async () => {
+        if (!name || name.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa un nombre válido.",
+            });
+            return;
+        }
+        
+        if (!email || email.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa un email válido.",
+            });
+            return;
+        }
+
+        if (!image || image.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa una imagen válida.",
+            });
+            return;
+        }
+
+        if (!password || password.trim() === "") {
+            Toast.show({
+                type: "error",
+                text1: "Por favor, ingresa una contraseña válida.",
+            });
+            return;
+        }
+
         setError('');
         try {
             const result = await service.register(name, email, password, image);
