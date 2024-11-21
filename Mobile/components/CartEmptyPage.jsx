@@ -11,7 +11,7 @@ const CartEmptyPage = () => {
 
     const goToHome = () => {
         navigation.navigate('home');
-    } 
+    }
 
     return (
         <Template name="Cart">
