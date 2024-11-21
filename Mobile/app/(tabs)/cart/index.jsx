@@ -115,42 +115,43 @@ export default function Cart() {
             <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}> 
                 <View style={styles.containerProducts}>
                     <Text style={styles.titleProduct}>Productos</Text>
-                    {cart.items.map((item) => (
-                                <CartProductMobile 
+                    {cart.items.length > 0 ? (
+                        cart.items.map((item) => (
+                            <CartProductMobile 
                                 key={item.product.id}
                                 product={item.product}
                                 quantity={item.amount}
                                 onAmountChange={(newAmount) => updateAmount(item.product.id, newAmount)}
                                 onDelete={() => handleDelete(item.product.id)}
                             />
-                            ))}
+                        ))
+                    ) : ( 
+                        <Text>No hay productos</Text>
+                    )}
                 </View>
-                </ScrollView>        
-                <View style={styles.summaryContainer}> 
-                    <View style={styles.summaryRowShipping}>
-                        <Text style={styles.summaryText}>Envíos ({cart.items.length})</Text>
-                        <Text style={styles.summaryPrice}>$ {totalShipping.toFixed(2)}</Text>
-                    </View>
-                    <View style={styles.summaryRowTotal}>
-                        <Text style={styles.totalText}>Total</Text>
-                        <Text style={styles.totalPrice}>$ {totalProducts.toFixed(2)}</Text>
-                    </View>
-                    <View style={styles.button}>
-                        <CustomButton title="Comprar" onPress={goToPurchase} />
-                    </View>
+            </ScrollView>        
+            <View style={styles.summaryContainer}> 
+                <View style={styles.summaryRowShipping}>
+                    <Text style={styles.summaryText}>Envíos ({cart.items.length})</Text>
+                    <Text style={styles.summaryPrice}>$ {totalShipping.toFixed(2)}</Text>
                 </View>
-                 </View>
-
-
+                <View style={styles.summaryRowTotal}>
+                    <Text style={styles.totalText}>Total</Text>
+                    <Text style={styles.totalPrice}>$ {totalProducts.toFixed(2)}</Text>
+                </View>
+                <View style={styles.button}>
+                    <CustomButton title="Comprar" onPress={goToPurchase} />
+                </View>
+            </View>
+        </View>
         </Template>
     );
 };
 
 const styles = StyleSheet.create({
     mainContainer: {
-        flex: 1
+        flex: 1,
     },
-
     scrollViewContent: { 
         paddingBottom: 60,
     },

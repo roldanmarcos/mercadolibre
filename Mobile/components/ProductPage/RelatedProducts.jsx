@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import SectionWithName from "./SectionWithName";
-import { View, StyleSheet, FlatList } from "react-native";
+import { View, StyleSheet, Text } from "react-native";
 import ProductMobile from "../Product/ProductMobile";
 import service from "../../service/Api"
 
@@ -18,7 +18,6 @@ const RelatedProducts = ({ product }) => {
                 setError(err.message);
             }
         };
-
         fetchProducts();
     }, [product]);
 
@@ -26,17 +25,13 @@ const RelatedProducts = ({ product }) => {
         <SectionWithName title="Related Products">
             <View style={styles.parent}>
                 <View style={styles.container}>
-                    <FlatList
-                        data={relatedProducts.slice(0, 4)}
-                        renderItem={({ item }) => (
-                            <View style={styles.product}>
+                    {relatedProducts.length > 0 ? (
+                        relatedProducts.map((item) => 
+                            <View style={styles.product} key={item.id} >
                                 <ProductMobile product={item} />
                             </View>
-                        )}
-                        keyExtractor={(item, index) => index.toString()}
-                        numColumns={2}
-                        contentContainerStyle={styles.grid}
-                    />
+                        )
+                    ) : (<Text>No hay productos relacionados</Text>)}
                 </View>
             </View>
         </SectionWithName>

@@ -12,7 +12,6 @@ export default function HomeScreen() {
     const [totalPages, setTotalPages] = useState(1);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-
     const fetchProducts = async (newPage) => {
         try {
             if (newPage === 1) {
@@ -49,9 +48,6 @@ export default function HomeScreen() {
             setPage((prevPage) => prevPage + 1);
         }
     };
-
-    
-
 
     return (
         <Template name="Latest updated products">

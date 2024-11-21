@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import SectionWithName from "./SectionWithName";
-import { View, StyleSheet, TextInput, Text, FlatList, TouchableWithoutFeedback } from "react-native";
+import { View, StyleSheet, TextInput, Text, TouchableWithoutFeedback } from "react-native";
 import CustomButton from "../CustomButton";
 import service from "../../service/Api";
 import ArrowResponse from "../../assets/icons/arrowResponse.svg";
@@ -93,42 +93,53 @@ const QuestionProduct = ({ product }) => {
                         placeholder="Do a question"
                         style={styles.input}
                         value={text}
-                        onChangeText={(text) => setText(text)} />
-                    <View style={styles.buttonContainer}><CustomButton title="Ask" onPress={askQuestion}/></View>
+                        onChangeText={(text) => setText(text)} 
+                    />
+                    <View style={styles.buttonContainer}>
+                        <CustomButton title="Ask" onPress={askQuestion} />
+                    </View>
                 </View>
                 <Text style={styles.lastQuestions}>Last questions</Text>
                 {error ? (
                     <Text style={styles.errorText}>Error: {error}</Text>
-                ) : (
-                    <FlatList
-                        data={questions}
-                        keyExtractor={(item, index) => index.toString()}
-                        renderItem={({ item }) => (
-                            <View style={styles.questionItem}>
-                                <TouchableWithoutFeedback onPress={
-                                    () => {if (user?.id === productOwnerId && item.response === null) {
+                ) : questions.length > 0 ? (
+                    questions.map((item) => (
+                        <View style={styles.questionItem} key={item.id}>
+                            <TouchableWithoutFeedback
+                                onPress={() => {
+                                    if (user?.id === productOwnerId && item.response === null) {
                                         setAnsweringQuestionId(item.id);
-                                    }}}>
-                                    <Text style={styles.questionText}>{item.text}</Text>
-                                </TouchableWithoutFeedback>
-                                {item.response && (
-                                    <View style={styles.responseItem}>
+                                    }
+                                }}
+                            >
+                                <Text style={styles.questionText}>{item.text}</Text>
+                            </TouchableWithoutFeedback>
+                            {item.response && (
+                                <View style={styles.responseItem}>
+                                    <ArrowResponse />
+                                    <Text style={styles.responseText}>{item.response}</Text>
+                                </View>
+                            )}
+                            {answeringQuestionId === item.id && (
+                                <View style={styles.answerContainer}>
+                                    <View style={styles.answerTop}>
                                         <ArrowResponse />
-                                        <Text style={styles.responseText}>{item.response}</Text>
+                                        <TextInput
+                                            style={styles.inputAnswer}
+                                            value={answer}
+                                            onChangeText={(text) => setAnswer(text)}
+                                            placeholder="Answer"
+                                        />
                                     </View>
-                                )}
-                                {answeringQuestionId === item.id && (
-                                    <View style={styles.answerContainer}>
-                                        <View style={styles.answerTop}>
-                                            <ArrowResponse />
-                                            <TextInput style={styles.inputAnswer} value={answer} onChangeText={(text) => setAnswer(text)} placeholder="Answer"/>
-                                        </View>
-                                        <View style={styles.buttonAnswerContainer}><CustomButton title="Answer" onPress={() => answerQuestion(item.id)} /></View>
+                                    <View style={styles.buttonAnswerContainer}>
+                                        <CustomButton title="Answer" onPress={() => answerQuestion(item.id)} />
                                     </View>
-                                )}
-                            </View>
-                        )}
-                    />
+                                </View>
+                            )}
+                        </View>
+                    ))
+                ) : (
+                    <Text>No questions available</Text>
                 )}
             </View>
         </SectionWithName>
