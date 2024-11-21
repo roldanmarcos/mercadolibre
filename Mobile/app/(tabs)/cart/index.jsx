@@ -111,6 +111,7 @@ export default function Cart() {
 
     return (
         <Template name="Cart" style={{ flex: 1 }}> 
+        <View style={styles.mainContainer}> 
             <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}> 
                 <View style={styles.containerProducts}>
                     <Text style={styles.titleProduct}>Productos</Text>
@@ -138,14 +139,20 @@ export default function Cart() {
                         <CustomButton title="Comprar" onPress={goToPurchase} />
                     </View>
                 </View>
+                 </View>
+
 
         </Template>
     );
 };
 
 const styles = StyleSheet.create({
+    mainContainer: {
+        flex: 1
+    },
+
     scrollViewContent: { 
-        paddingBottom: 90,
+        paddingBottom: 60,
     },
     containerProducts: {
         width: '90%',
@@ -156,7 +163,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         alignSelf: 'center',
         borderRadius: 8,
-        marginVertical: 16,
+        marginVertical: 2,
     },
     titleProduct: { 
         fontSize: 24,
@@ -167,9 +174,10 @@ const styles = StyleSheet.create({
         borderBottomColor: '#00000024',
     },
     summaryContainer: {
+        flex: 0.40, 
         width: '90%',
         alignSelf: 'center',
-        marginTop: 16,
+        marginTop: 8,
         padding: 16,
         backgroundColor: '#F9F9F9',
         borderRadius: 8,
