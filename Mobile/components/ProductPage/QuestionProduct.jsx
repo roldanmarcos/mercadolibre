@@ -43,12 +43,11 @@ const QuestionProduct = ({ product }) => {
                 visibilityTime: 3000,
             });
         } catch (error) {
-            const errorMessage = error.response?.data?.message || error.message || 'Error desconocido';
             Toast.show({
                 type: 'error',
                 position: 'top',
                 text1: 'Error al enviar mensaje',
-                text2: errorMessage,
+                text2: 'Inicie sesión para completar la operación',
                 visibilityTime: 3000,
             });
         }
