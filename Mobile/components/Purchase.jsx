@@ -22,17 +22,18 @@ const Purchase = ({ totalPrice, priceShipping }) => {
             await service.purchaseCart(cardNumber, expirationDate, cvv, name);
             Toast.show({
                 type: 'success',
-                position: 'top',
+                position: 'bottom',
                 text1: 'Compra realizada con éxito',
                 visibilityTime: 3000,
             });
             navigation.navigate('index');
         } catch (error) {
+            const errorMessage = error.response?.data?.message || error.message || 'Error desconocido';
             Toast.show({
                 type: 'error',
-                position: 'top',
+                position: 'bottom',
                 text1: 'Error al realizar la compra',
-                text2: error.message || "Error desconocido",
+                text2: errorMessage,
                 visibilityTime: 3000,
             });
         }

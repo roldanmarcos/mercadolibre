@@ -62,7 +62,7 @@ const ProductInfo = ({ product }) => {
             Toast.show({
                 type: 'error',
                 position: 'bottom',
-                text1: 'Inicie sesion para agregar productos al carrito',
+                text1: 'Inicie sesión para agregar productos al carrito',
                 visibilityTime: 3000,
             });
         }

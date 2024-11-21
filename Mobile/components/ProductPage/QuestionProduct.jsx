@@ -39,15 +39,16 @@ const QuestionProduct = ({ product }) => {
             Toast.show({
                 type: 'success',
                 position: 'top',
-                text1: 'Pregunta enviada con éxito',
+                text1: 'Mensaje enviado con éxito',
                 visibilityTime: 3000,
             });
         } catch (error) {
+            const errorMessage = error.response?.data?.message || error.message || 'Error desconocido';
             Toast.show({
                 type: 'error',
                 position: 'top',
-                text1: 'Error al preguntar',
-                text2: error.message || "Error desconocido",
+                text1: 'Error al enviar mensaje',
+                text2: errorMessage,
                 visibilityTime: 3000,
             });
         }
