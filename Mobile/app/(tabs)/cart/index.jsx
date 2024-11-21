@@ -112,7 +112,7 @@ export default function Cart() {
     return (
         <Template name="Cart" style={{ flex: 1 }}> 
         <View style={styles.mainContainer}> 
-            <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}> 
+            <ScrollView style={styles.scrollViewContent} >
                 <View style={styles.containerProducts}>
                     <Text style={styles.titleProduct}>Productos</Text>
                     {cart.items.length > 0 ? (
@@ -150,21 +150,21 @@ export default function Cart() {
 
 const styles = StyleSheet.create({
     mainContainer: {
-        flex: 1,
+        flex: 0.9,
+        marginVertical: 24,
     },
     scrollViewContent: { 
         paddingBottom: 60,
+        marginBottom: 16,
     },
     containerProducts: {
         width: '90%',
         backgroundColor: "#FFFFFF",
         gap: 24,
-        paddingTop: 24,
-        paddingBottom: 16,
+        paddingVertical: 16,
         paddingHorizontal: 16,
         alignSelf: 'center',
         borderRadius: 8,
-        marginVertical: 2,
     },
     titleProduct: { 
         fontSize: 24,
@@ -175,10 +175,8 @@ const styles = StyleSheet.create({
         borderBottomColor: '#00000024',
     },
     summaryContainer: {
-        flex: 0.40, 
         width: '90%',
         alignSelf: 'center',
-        marginTop: 8,
         padding: 16,
         backgroundColor: '#F9F9F9',
         borderRadius: 8,
