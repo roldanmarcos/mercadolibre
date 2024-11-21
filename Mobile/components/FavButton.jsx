@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { useAuthContext } from "../hooks/AuthContext";
 import service from '../service/Api'
 
-const FavButton = ({ productId, updateLikedProducts}) => {
+const FavButton = ({ productId}) => {
 
     const [isLiked, setIsLiked] = useState(false);
     const {user, setUser} = useAuthContext()

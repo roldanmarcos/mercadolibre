@@ -3,7 +3,6 @@ import TemplateWithBack from "../../../components/navigation/TemplateWithBack";
 import { useAuthContext } from "../../../hooks/AuthContext";
 import ProductMobile from "../../../components/Product/ProductMobile";
 import { StyleSheet, FlatList, View } from "react-native";
-import { useEffect, useState } from "react";
 
 const LikedProducts = () => {
     const { user} = useAuthContext();

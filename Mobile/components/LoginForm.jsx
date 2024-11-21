@@ -3,7 +3,6 @@ import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
 import InputWithName from "./Inputs/InputWithName";
 import CustomButton from "./CustomButton";
 import BasicButton from "./BasicButton";
-import service from "../service/Api";
 import Vision from "../assets/icons/vision.svg";
 import NoVision from "../assets/icons/noVision.svg";
 import { useRouter } from 'expo-router';

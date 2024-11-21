@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Template from "../../../components/navigation/Template";
-import { StyleSheet, View, Text, ScrollView, FlatList } from "react-native";
+import { StyleSheet, View, Text, ScrollView } from "react-native";
 import CartProductMobile from '../../../components/Product/CartProductMobile';
 import CustomButton from "../../../components/CustomButton";
 import CartEmptyPage from "../../../components/CartEmptyPage";

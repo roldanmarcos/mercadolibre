@@ -5,7 +5,7 @@ import { StyleSheet, FlatList, View } from "react-native";
 
 const LikedProducts = () => {
     const {user, token, handleLogout, handleLogin} = useAuthContext();
-    const myProducts= user.products// Obtén las listas del contexto
+    const myProducts= user.products
     
 
 return (

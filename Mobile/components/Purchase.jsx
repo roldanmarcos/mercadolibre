@@ -14,7 +14,6 @@ const Purchase = ({ totalPrice, priceShipping }) => {
     const [expirationDate, setDate] = useState('');
     const [cvv, setCvv] = useState('');
     const [name, setName] = useState('');
-    const [error, setError] = useState(null); 
     const { setUser } = useAuthContext();
     
     const navigation = useNavigation();

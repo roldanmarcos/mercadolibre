@@ -152,8 +152,6 @@ const styles = StyleSheet.create({
         fontSize: 16,
     },
     input: {
-        // overflow: 'visible',
-        // position: 'absolute',
     }
 });
 

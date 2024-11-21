@@ -1,8 +1,5 @@
 import React from "react";
-import { TouchableOpacity, View, Text, StyleSheet, FlatList } from "react-native";
-import { useAuthContext } from "../hooks/AuthContext";
-import Template from "./navigation/Template";
-import ProductMobile from "./Product/ProductMobile";
+import { TouchableOpacity, View, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 
 const UserMenu = () => {
