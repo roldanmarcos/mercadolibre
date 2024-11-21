@@ -5,37 +5,44 @@ import StarIconFilled from "../assets/icons/starIconFilled.svg";
 import { useState, useEffect } from 'react';
 import { useAuthContext } from "../hooks/AuthContext";
 import service from '../service/Api'
+import { useNavigation, useRouter } from "expo-router";
 
-const FavButton = ({ productId}) => {
+const FavButton = ({ productId }) => {
 
     const [isLiked, setIsLiked] = useState(false);
     const {user, setUser} = useAuthContext()
+    // const navigation = useNavigation();
+    const router = useRouter();
+
+    // const goTologin = () => {
+    //     navigation.navigate('login');
+    // } 
 
     useEffect(() => {
         if (user) {
-        const checkIfLiked = () => {
-            const isProductLiked = user.likedProducts.some(product => product.id === productId);
-            setIsLiked(isProductLiked);
+            const checkIfLiked = () => {
+                const isProductLiked = user.likedProducts.some(product => product.id === productId);
+                setIsLiked(isProductLiked);
+            };
+            checkIfLiked();
         };
-        checkIfLiked();
-        }
     }, [productId, user]);   
 
-    const toggleLiked =  async () => {
+    const toggleLiked = async () => {
         if (user) {
             const userWithupdatedProduct = await service.likeProduct(productId); 
             setIsLiked(!isLiked);
             setUser(userWithupdatedProduct)
-    }
+        } else {router.push("/(tabs)/user")};
     };
-
 
     return (
         <TouchableOpacity onPress={toggleLiked}>
-        <View style={styles.container}>
-            {isLiked ? <StarIconFilled /> : <StarIcon />}
-        </View>
-    </TouchableOpacity>)
+            <View style={styles.container}>
+                {isLiked ? <StarIconFilled /> : <StarIcon />}
+            </View>
+        </TouchableOpacity>
+    )
 }
 
 const styles = StyleSheet.create({
