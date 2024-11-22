@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { Tabs } from 'expo-router';
+import { Tabs, useSegments } from 'expo-router';
 import HomeIcon from '../../assets/icons/homeIcon.svg';
 import CategoriesIcon from '../../assets/icons/categoriesIcon.svg';
 import SearchIcon from '../../assets/icons/searchIcon.svg';
@@ -9,6 +9,7 @@ import PersonIcon from '../../assets/icons/personIcon.svg';
 
 
 export default function TabLayout() {
+  const segment = useSegments();
   return (
     <>
       <Tabs
@@ -32,7 +33,10 @@ export default function TabLayout() {
           options={{
             tabBarIcon: ({ focused }) => (
               <CategoriesIcon fill="black" opacity={focused ? 1 : 0.3} />
-            ),
+            ), tabBarStyle: {
+              display: segment[2] === "[categoryId]" ? "none" : "flex",
+              ...styles.tabBar
+            }
           }}
         />
         <Tabs.Screen
@@ -48,7 +52,10 @@ export default function TabLayout() {
           options={{
             tabBarIcon: ({ focused }) => (
               <CartIcon fill="black" opacity={focused ? 1 : 0.3} />
-            ),
+            ), tabBarStyle: {
+              display: segment[2] === "purchase" ? "none" : "flex",
+              ...styles.tabBar
+            }
           }}
         />
         <Tabs.Screen
@@ -56,7 +63,10 @@ export default function TabLayout() {
           options={{
             tabBarIcon: ({ focused }) => (
               <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
-            ),
+            ), tabBarStyle: {
+              display: ["likedProducts", "myProducts", "purchases", "sales"].includes(segment[2]?? "") ? "none" : "flex",
+              ...styles.tabBar
+            }
           }}
         />
       </Tabs>
