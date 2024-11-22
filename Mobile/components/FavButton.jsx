@@ -11,12 +11,7 @@ const FavButton = ({ productId }) => {
 
     const [isLiked, setIsLiked] = useState(false);
     const {user, setUser} = useAuthContext()
-    // const navigation = useNavigation();
     const router = useRouter();
-
-    // const goTologin = () => {
-    //     navigation.navigate('login');
-    // } 
 
     useEffect(() => {
         if (user) {

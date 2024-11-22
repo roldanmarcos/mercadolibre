@@ -5,10 +5,10 @@ import CartProductMobile from '../../../components/Product/CartProductMobile';
 import CustomButton from "../../../components/CustomButton";
 import CartEmptyPage from "../../../components/CartEmptyPage";
 import service from '../../../service/Api';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { useAuthContext } from "../../../hooks/AuthContext";
 import { useIsFocused } from '@react-navigation/native';
-
+import { useRouter } from "expo-router";
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
@@ -16,6 +16,7 @@ export default function Cart() {
     const [totalProducts, setTotalProducts] = useState(0);
     const {user, setUser} = useAuthContext()
     const isFocused = useIsFocused();
+    const router = useRouter();
 
     const navigation = useNavigation();
 
@@ -25,7 +26,6 @@ export default function Cart() {
             priceShipping: totalShipping.toFixed(2),  
         });
     };
-
 
     useEffect(() => {
         const fetchCart = async () => {
@@ -53,7 +53,7 @@ export default function Cart() {
             } catch (err) {
                 setError(err.message);
             }
-        }
+        } else { router.push("/(tabs)/user") };
     };
         if(isFocused) fetchCart();
     }, [isFocused]);

@@ -63,7 +63,10 @@ export default function TabLayout() {
           options={{
             tabBarIcon: ({ focused }) => (
               <PersonIcon fill="black" opacity={focused ? 1 : 0.3} />
-            )
+            ), tabBarStyle: {
+              display: ["likedProducts", "myProducts", "purchases", "sales"].includes(segment[2]?? "") ? "none" : "flex",
+              ...styles.tabBar
+            }
           }}
         />
       </Tabs>

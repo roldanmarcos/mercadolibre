@@ -25,8 +25,8 @@ return (
 const styles = StyleSheet.create({
     container: {
         alignSelf: 'center',
-        borderRadius: 8,
-        marginVertical: 16,
+        borderTopEndRadius: 8,
+        marginTop: 16,
         marginHorizontal: 10,
         overflow: 'hidden',
     },

@@ -12,6 +12,7 @@ export default function Search() {
     const [searchQuery, setSearchQuery] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [loading, setLoading] = useState(false);
+    const [searchPerformed, setSearchPerformed] = useState(false);
 
     const getProducts = async () => {
         if (loading) return;
@@ -31,19 +32,21 @@ export default function Search() {
 
     const handleSearchChange = (text) => {
         setSearchQuery(text);
+        setSearchPerformed(false); 
     };
 
     const handleSearchSubmit = () => {
         setProducts([]);
-        setCurrentPage(1);
+        setCurrentPage(1); 
+        setSearchPerformed(true); 
         getProducts();
     };
 
     const handleEndReached = useCallback(() => {
-        if (!loading) {
+        if (!loading && searchPerformed) {
             getProducts();
         }
-    }, [loading]);
+    }, [loading, searchPerformed]);
 
     return (
         <Template name="Search">
@@ -54,17 +57,24 @@ export default function Search() {
                     onSearchSubmit={handleSearchSubmit} 
                 />
                 <FlatList
-                    data={products}
+                    data={searchPerformed ? products : []} 
                     renderItem={({ item }) => <ProductMobile product={item} />}
                     keyExtractor={(item, index) => index.toString()}
                     numColumns={2}
                     contentContainerStyle={styles.productsContainer}
                     showsVerticalScrollIndicator={false}
                     ListEmptyComponent={
-                        <View style={styles.noResultsContainer}>
-                            <NoResultsFound />
-                            <Text style={styles.noResultsText}>No results found</Text>
-                        </View>
+                        searchPerformed ? (
+                            <View style={styles.noResultsContainer}>
+                                <NoResultsFound />
+                                <Text style={styles.noResultsText}>No results found</Text>
+                            </View>
+                        ) : (
+                            <View style={styles.noResultsContainer}>
+                                <NoResultsFound />
+                                <Text style={styles.noResultsText}>Intente buscar un producto</Text>
+                            </View>
+                        )
                     }
                     onEndReached={handleEndReached}
                     onEndReachedThreshold={0.5}

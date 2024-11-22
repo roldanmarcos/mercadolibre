@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, TextInput, TouchableHighlight, View } from "react-native";
+import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
 import SearchIcon from "../../assets/icons/search-icon.svg";
 
 const InputSearch = ({ searchQuery, onSearchChange, onSearchSubmit }) => {
@@ -13,9 +13,9 @@ const InputSearch = ({ searchQuery, onSearchChange, onSearchSubmit }) => {
                 onSubmitEditing={onSearchSubmit}
             />
             <View style={styles.verticalLine} />
-            <TouchableHighlight style={styles.button} onPress={onSearchSubmit}>
+            <TouchableOpacity style={styles.button} onPress={onSearchSubmit}>
                 <SearchIcon />
-            </TouchableHighlight>
+            </TouchableOpacity>
         </View>
     );
 };
