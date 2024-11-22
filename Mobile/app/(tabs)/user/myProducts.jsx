@@ -4,8 +4,8 @@ import ProductMobile from "../../../components/Product/ProductMobile";
 import { StyleSheet, FlatList, View } from "react-native";
 
 const LikedProducts = () => {
-    const {user, token, handleLogout, handleLogin} = useAuthContext();
-    const myProducts= user.products// Obtén las listas del contexto
+    const {user} = useAuthContext();
+    const myProducts= user.products
     
 
 return (
@@ -18,11 +18,6 @@ return (
                         numColumns={2}
                         contentContainerStyle={styles.grid}
                         showsVerticalScrollIndicator={false}
-                        // onEndReached={handleLoadMore}
-                        // onEndReachedThreshold={0.5}
-                        // ListFooterComponent={
-                        //     isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
-                        // }
                     />
                     </View>
             </TemplateWithBack>)

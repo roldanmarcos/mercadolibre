@@ -15,31 +15,6 @@ const CharacteristicsProduct = ({ product }) => {
                         ))
                     ): ( <Text> No hay características </Text>)}
                 </View>
-                {/* <View style={styles.item}>
-                    <Text>Color: Rosita</Text>
-                </View>
-                <View style={styles.item}>
-                    <Text>Size: M</Text>
-                </View>
-                <View style={styles.item}>
-                    <Text>Material: Algodón</Text>
-                </View>
-                <View style={styles.item}>
-                    <Text>Peso: 250g</Text>
-                </View>
-                <View style={styles.item}>
-                    <Text>Material: Algodón</Text>
-                </View>
-                <View style={styles.item}>
-                    <Text>Peso: 250g</Text>
-                </View>
-                <View style={styles.item}>
-                    <Text>Material: Algodón</Text>
-                </View>
-                <View style={styles.item}>
-                    <Text>Peso: 250g</Text>
-                </View>
-                </View> */}
             </View>
         </SectionWithName>
     );

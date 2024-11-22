@@ -3,7 +3,6 @@ import Template from "../../components/navigation/Template";
 import { FlatList, StyleSheet, View, ActivityIndicator } from "react-native";
 import service from "../../service/Api";
 import ProductMobile from "../../components/Product/ProductMobile";
-import { updateLikedProducts } from "./user/likedProducts";
 
 export default function HomeScreen() {
     const [products, setProducts] = useState([]);

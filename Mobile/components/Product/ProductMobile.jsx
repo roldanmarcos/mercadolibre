@@ -4,7 +4,7 @@ import DataProduct from "./DataProduct";
 import FavButton from "../FavButton";
 import { useRouter } from 'expo-router';
 
-const ProductMobile = ({ product , updateLikedProducts}) => {
+const ProductMobile = ({product}) => {
     const router = useRouter();
     const priceDivided = product.price ? (product.price / 12).toFixed(2) : '0.00';
 
@@ -40,12 +40,10 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         justifyContent: "center",
         width: 188.5,
-        // height: 284,
         backgroundColor: "#FFFFFF",
         borderLeftWidth: 1,
         borderBottomWidth: 1,
         borderColor: '#00000040',
-        // paddingVertical: 24,
         gap: 16,
     },
     horizontal_line: {
@@ -64,8 +62,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 10,
         right: 10,
-        // marginTop: 80,
-        // paddingTop: 8,
         zIndex: 10,
     },
     image: {
@@ -76,8 +72,6 @@ const styles = StyleSheet.create({
         padding: 8,
         top: 24,
         zIndex: 1,
-        // marginLeft: 'auto',
-        // marginRight: 'auto',
     },
     Product_bottom: {
         paddingHorizontal: 8,
@@ -93,14 +87,12 @@ const styles = StyleSheet.create({
     },
     price: {
         fontSize: 18,
-        // fontWeight: 300,
         color: "#000000",
         lineHeight: 18,
         textAlign: "left",
     },
     installments: {
         fontSize: 14,
-        // fontWeight: 300,
         lineHeight: 18,
         textAlign: "left",
         color: "#00A650",

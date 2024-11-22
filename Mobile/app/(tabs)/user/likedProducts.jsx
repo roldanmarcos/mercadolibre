@@ -3,7 +3,6 @@ import TemplateWithBack from "../../../components/navigation/TemplateWithBack";
 import { useAuthContext } from "../../../hooks/AuthContext";
 import ProductMobile from "../../../components/Product/ProductMobile";
 import { StyleSheet, FlatList, View } from "react-native";
-import { useEffect, useState } from "react";
 
 const LikedProducts = () => {
     const { user} = useAuthContext();
@@ -18,11 +17,6 @@ return (
                         numColumns={2}
                         contentContainerStyle={styles.grid}
                         showsVerticalScrollIndicator={false}
-                        // onEndReached={handleLoadMore}
-                        // onEndReachedThreshold={0.5}
-                        // ListFooterComponent={
-                        //     isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
-                        // }
                 />
         </View>
     </TemplateWithBack>)

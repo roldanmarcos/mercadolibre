@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
+import {Text, StyleSheet, SafeAreaView } from 'react-native';
 
 const Template = ({ name, children }) => {
   return (
