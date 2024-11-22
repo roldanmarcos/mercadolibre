@@ -79,9 +79,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
                 marginBottom: 4,
             },
             topPrice: {
-                // fontWeight: 'bold',
                 fontSize: 18,
-                // fontWeight: 500,
                 color: '#333333',
                 textAlign: 'right',
                 flex: 1,
@@ -96,12 +94,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
             },
             left: {
                 fontSize: 18,
-                // fontWeight: 500,
                 color: '#333333',
             },
             right: {
                 fontSize: 18,
-                // fontWeight: 500,
                 color: '#333333',
             },
         });

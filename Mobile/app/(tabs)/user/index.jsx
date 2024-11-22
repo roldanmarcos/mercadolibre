@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { StyleSheet, View, Text, ActivityIndicator } from "react-native";
+import React from "react";
+import { StyleSheet, View } from "react-native";
 import Template from "../../../components/navigation/Template";
 import UserMenu from "../../../components/UserMenu";
-import { removeToken, getToken } from "../../../resources/Storage";
 import CustomButton from "../../../components/CustomButton";
 import { useRouter } from "expo-router";
 import { useAuthContext } from "../../../hooks/AuthContext";

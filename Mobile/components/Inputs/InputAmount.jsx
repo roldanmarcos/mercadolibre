@@ -1,7 +1,6 @@
 import InputSelect from './InputSelect';
 import { View, Text, StyleSheet } from 'react-native';
 
-// const InputAmount = () => {
 const InputAmount = ({ quantity, onChange }) => {
     return (
             <View style={styles.container}>

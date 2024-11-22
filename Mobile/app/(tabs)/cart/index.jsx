@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from "react";
 import Template from "../../../components/navigation/Template";
-import { StyleSheet, View, Text, ScrollView, FlatList } from "react-native";
+import { StyleSheet, View, Text, ScrollView } from "react-native";
 import CartProductMobile from '../../../components/Product/CartProductMobile';
 import CustomButton from "../../../components/CustomButton";
 import CartEmptyPage from "../../../components/CartEmptyPage";
 import service from '../../../service/Api';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useAuthContext } from "../../../hooks/AuthContext";
+import { useIsFocused } from '@react-navigation/native';
+
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
     const [error, setError] = useState(null);
     const [totalProducts, setTotalProducts] = useState(0);
-    const {user} = useAuthContext()
+    const {user, setUser} = useAuthContext()
+    const isFocused = useIsFocused();
 
     const navigation = useNavigation();
 
@@ -22,25 +25,18 @@ export default function Cart() {
             priceShipping: totalShipping.toFixed(2),  
         });
     };
-    
-    useEffect(() => {
-        if (!user) {
-            navigation.navigate("user");
-        }
-    }, [user]);
+
 
     useEffect(() => {
         const fetchCart = async () => {
             if (user) {
             try {
-
-                const cartResponse = await service.getCart();
-                
+                const cartResponse = await service.getCart();        
                 if (cartResponse.items.length === 0) {
+                                  
                     setCart(cartResponse);
                     return;  
                 }
-
                 const updatedItems = await Promise.all(cartResponse.items.map(async (item) => {
                     const productResponse = await service.getProductByID(item.product.id);
                     return {
@@ -52,24 +48,25 @@ export default function Cart() {
                         },
                     };
                 }));
-    
                 setCart({ ...cartResponse, items: updatedItems });
+
             } catch (err) {
                 setError(err.message);
             }
         }
     };
-        fetchCart();
-    }, [cart?.items]);
+        if(isFocused) fetchCart();
+    }, [isFocused]);
 
     const handleDelete = async (productId) => {
         try {
-            const newCart = await service.deleteProductFromCart(productId);
-            setCart(newCart)
+            await service.deleteProductFromCart(productId);
+            const updatedProducts = cart.items.filter(el => el.product?.id !== productId);
+            setCart({...cart, items: updatedProducts})
         } catch (error) {
             console.error("Error al eliminar el producto:", error);
         }
-    };
+    };  
     
     useEffect(() => {
         const total = cart?.items.reduce((acc, item) => {
@@ -114,8 +111,8 @@ export default function Cart() {
             <ScrollView style={styles.scrollViewContent} >
                 <View style={styles.containerProducts}>
                     <Text style={styles.titleProduct}>Productos</Text>
-                    {cart.items.length > 0 ? (
-                        cart.items.map((item) => (
+                    {cart.items.length ? (
+                        cart.items.map((item) => item.product && (
                             <CartProductMobile 
                                 key={item.product.id}
                                 product={item.product}
@@ -125,7 +122,7 @@ export default function Cart() {
                             />
                         ))
                     ) : ( 
-                        <Text>No hay productos</Text>
+                        <CartEmptyPage />
                     )}
                 </View>
             </ScrollView>        

@@ -4,7 +4,7 @@ import ProductMobile from "../../../components/Product/ProductMobile";
 import { StyleSheet, FlatList, View } from "react-native";
 
 const LikedProducts = () => {
-    const {user, token, handleLogout, handleLogin} = useAuthContext();
+    const {user} = useAuthContext();
     const purchases= user.purchaseHistory.flatMap(purchase => 
         purchase.items.map(item => item.product))
     
@@ -19,11 +19,6 @@ return (
                         numColumns={2}
                         contentContainerStyle={styles.grid}
                         showsVerticalScrollIndicator={false}
-                        // onEndReached={handleLoadMore}
-                        // onEndReachedThreshold={0.5}
-                        // ListFooterComponent={
-                        //     isLoadingMore ? <ActivityIndicator size="small" color="#0000ff" /> : null
-                        // }
                     />
                     </View>
             </TemplateWithBack>)
