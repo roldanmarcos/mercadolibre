@@ -59,7 +59,7 @@ export default function Search() {
                 <FlatList
                     data={searchPerformed ? products : []} 
                     renderItem={({ item }) => <ProductMobile product={item} />}
-                    keyExtractor={(item, index) => index.toString()}
+                    keyExtractor={({ item }) => item.id }
                     numColumns={2}
                     contentContainerStyle={styles.productsContainer}
                     showsVerticalScrollIndicator={false}
