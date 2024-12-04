@@ -3,6 +3,7 @@ import Template from "../../components/navigation/Template";
 import { FlatList, StyleSheet, View, ActivityIndicator } from "react-native";
 import service from "../../service/Api";
 import ProductMobile from "../../components/Product/ProductMobile";
+import { useIsFocused } from '@react-navigation/native';
 
 export default function HomeScreen() {
     const [products, setProducts] = useState([]);
@@ -10,6 +11,7 @@ export default function HomeScreen() {
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
+    const isFocused = useIsFocused();
 
     const fetchProducts = async (newPage) => {
         try {
@@ -40,7 +42,7 @@ export default function HomeScreen() {
 
     useEffect(() => {
         fetchProducts(page);
-    }, [page]);
+    }, [page, isFocused]);
 
     const handleLoadMore = () => {
         if (!isLoadingMore && !loading && page < totalPages) {
