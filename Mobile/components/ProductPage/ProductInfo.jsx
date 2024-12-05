@@ -73,7 +73,7 @@ const ProductInfo = ({ product }) => {
                         <TouchableHighlight 
                             onPress={() => handleImageClick(item)} 
                             underlayColor="transparent"
-                            key={index}
+                            key={`image-${index}`}
                         >
                             <Image
                                 source={{ uri: item }}

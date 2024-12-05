@@ -9,11 +9,11 @@ const CharacteristicsProduct = ({ product }) => {
                 <View style={styles.values}>
                 {product.characteristics.length > 0 ? (
                         product.characteristics.map((item, index)=>(
-                            <View style={styles.item} key={index.toString()}>
+                            <View style={styles.item} key={`characteristic-${index}`}>
                                 <Text> {item.name}: {item.value} </Text>
                             </View>
                         ))
-                    ): ( <Text> No hay características </Text>)}
+                    ): ( <Text> No characteristics </Text>)}
                 </View>
             </View>
         </SectionWithName>
