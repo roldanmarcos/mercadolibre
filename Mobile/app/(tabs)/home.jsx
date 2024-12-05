@@ -60,7 +60,7 @@ export default function HomeScreen() {
                     <FlatList
                         data={products}
                         renderItem={({ item }) => <ProductMobile product={item}/>}
-                        keyExtractor={(item) => item.id.toString()}
+                        keyExtractor={(item, index) => `${item.id}-${index}`}
                         numColumns={2}
                         contentContainerStyle={styles.grid}
                         showsVerticalScrollIndicator={false}
