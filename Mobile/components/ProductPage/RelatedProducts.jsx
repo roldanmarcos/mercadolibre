@@ -14,7 +14,10 @@ const RelatedProducts = ({ product }) => {
                 const products = await service.getRelatedProducts(product.id);
                 setRelatedProducts(products);
             } catch (err) {
-                console.error("Error fetching products:", err);
+                Toast.show({
+                    type: "error",
+                    text1: "Error fetching products"
+                });
                 setError(err.message);
             }
         };
@@ -31,7 +34,7 @@ const RelatedProducts = ({ product }) => {
                                 <ProductMobile product={item} />
                             </View>
                         )
-                    ) : (<Text>No hay productos relacionados</Text>)}
+                    ) : (<Text> There are no related products </Text>)}
                 </View>
             </View>
         </SectionWithName>

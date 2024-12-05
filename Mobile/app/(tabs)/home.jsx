@@ -4,6 +4,7 @@ import { FlatList, StyleSheet, View, ActivityIndicator } from "react-native";
 import service from "../../service/Api";
 import ProductMobile from "../../components/Product/ProductMobile";
 import { useIsFocused } from '@react-navigation/native';
+import Toast from "react-native-toast-message";
 
 export default function HomeScreen() {
     const [products, setProducts] = useState([]);
@@ -24,16 +25,16 @@ export default function HomeScreen() {
             const { products: newProducts, totalPages: fetchedTotalPages } = response;
 
             if (newProducts) {
-
                 setProducts((prevProducts) =>
                     newPage === 1 ? newProducts : [...prevProducts, ...newProducts]
                 );
                 setTotalPages(fetchedTotalPages || 1);
-            } else {
-                console.error("No products found in response:", response);
-            }
+            } 
         } catch (error) {
-            console.error("Error fetching products:", error);
+            Toast.show({
+                type: "error",
+                text1: "Error fetching products"
+            });
         } finally {
             setLoading(false);
             setIsLoadingMore(false);

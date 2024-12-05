@@ -3,6 +3,7 @@ import api from '../../service/Api';
 import Product from '../../components/ProductPage/Product';
 import TemplateWithBack from "../../components/navigation/TemplateWithBack";
 import { useLocalSearchParams } from "expo-router";
+import Toast from "react-native-toast-message";
 
 export default function ProductScreen() {
     const [product, setProduct] = useState(null);
@@ -13,7 +14,10 @@ export default function ProductScreen() {
             const response = await api.getProductByID(productId);
             setProduct(response);
         } catch (error) {
-            console.error("Error getting product:", error);
+            Toast.show({
+                type: "error",
+                text1: "Error getting product"
+            });
         } 
     };
 

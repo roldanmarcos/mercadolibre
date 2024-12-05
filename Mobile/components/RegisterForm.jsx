@@ -20,7 +20,7 @@ const RegisterForm = () => {
         if (!name || name.trim() === "") {
             Toast.show({
                 type: "error",
-                text1: "Por favor, ingresa un nombre válido.",
+                text1: "Please enter a valid name.",
             });
             return;
         }
@@ -28,48 +28,48 @@ const RegisterForm = () => {
         if (!email || email.trim() === "") {
             Toast.show({
                 type: "error",
-                text1: "Por favor, ingresa un email válido.",
+                text1: "Please enter a valid email address.",
             });
             return;
         }
-
+    
         if (!image || image.trim() === "") {
             Toast.show({
                 type: "error",
-                text1: "Por favor, ingresa una imagen válida.",
+                text1: "Please upload a valid image.",
             });
             return;
         }
-
+    
         if (!password || password.trim() === "") {
             Toast.show({
                 type: "error",
-                text1: "Por favor, ingresa una contraseña válida.",
+                text1: "Please enter a valid password.",
             });
             return;
         }
-
+    
         setError('');
         try {
             const result = await service.register(name, email, password, image);
             Toast.show({
                 type: 'success',
                 position: 'top',
-                text1: 'Registro exitoso',
+                text1: 'Registration successful',
                 visibilityTime: 3000,
-                
             });
-            router.push("/(tabs)/user")
+            router.push("/(tabs)/user");
         } catch (err) {
-            setError('Credenciales inválidas, intenta nuevamente.');
+            setError('Invalid credentials, please try again.');
             Toast.show({
                 type: 'error',
                 position: 'top',
-                text1: 'Error en el registro',
+                text1: 'Registration error',
                 visibilityTime: 3000,
             });
         }
     }
+    
 
     return (
         <View style={styles.container}>
@@ -77,7 +77,7 @@ const RegisterForm = () => {
             <View style={styles.divider} />
             <InputWithName 
                 title="Name" 
-                example="Nombre y Apellido" 
+                example="Name and Lastname" 
                 value={name} 
                 onChangeText={(text) => setName(text)} 
             />
@@ -90,7 +90,7 @@ const RegisterForm = () => {
             />
             <InputWithName 
                 title="Image" 
-                example="www.mifoto.com/imagen.png" 
+                example="www.yourPicture.com/image.png" 
                 value={image} 
                 onChangeText={(text) => setImage(text)} 
             />

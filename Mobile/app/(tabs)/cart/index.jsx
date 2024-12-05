@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useAuthContext } from "../../../hooks/AuthContext";
 import { useIsFocused } from '@react-navigation/native';
 import { useRouter } from "expo-router";
+import Toast from "react-native-toast-message";
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
@@ -64,7 +65,10 @@ export default function Cart() {
             const updatedProducts = cart.items.filter(el => el.product?.id !== productId);
             setCart({...cart, items: updatedProducts})
         } catch (error) {
-            console.error("Error al eliminar el producto:", error);
+            Toast.show({
+                type: "error",
+                text1: "Error deleting product"
+            });
         }
     };  
     
@@ -110,7 +114,7 @@ export default function Cart() {
         <View style={styles.mainContainer}> 
             <ScrollView style={styles.scrollViewContent} >
                 <View style={styles.containerProducts}>
-                    <Text style={styles.titleProduct}>Productos</Text>
+                    <Text style={styles.titleProduct}>Products</Text>
                     {cart.items.length ? (
                         cart.items.map((item) => item.product && (
                             <CartProductMobile 
@@ -128,7 +132,7 @@ export default function Cart() {
             </ScrollView>        
             <View style={styles.summaryContainer}> 
                 <View style={styles.summaryRowShipping}>
-                    <Text style={styles.summaryText}>Envíos ({cart.items.length})</Text>
+                    <Text style={styles.summaryText}>Shipping ({cart.items.length})</Text>
                     <Text style={styles.summaryPrice}>$ {totalShipping.toFixed(2)}</Text>
                 </View>
                 <View style={styles.summaryRowTotal}>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import service from '../service/Api';
+import Toast from 'react-native-toast-message';
 
 const Amount = ({ amount, setAmount, max, productId }) => {
 
@@ -10,7 +11,10 @@ const Amount = ({ amount, setAmount, max, productId }) => {
                 await service.addProductToCart(productId, amount + 1);
                 setAmount(amount + 1);
             } catch (error) {
-                console.error("Error incrementando la cantidad:", error);
+                Toast.show({
+                    type: "error",
+                    text1: "Error increasing amount"
+                });
             }
         }
     };
@@ -21,7 +25,10 @@ const Amount = ({ amount, setAmount, max, productId }) => {
                 await service.addProductToCart(productId, amount - 1);
                 setAmount(amount - 1);
             } catch (error) {
-                console.error("Error decrementando la cantidad:", error);
+                Toast.show({
+                    type: "error",
+                    text1: "Error decreasing amount"
+                });
             }
         }
     };

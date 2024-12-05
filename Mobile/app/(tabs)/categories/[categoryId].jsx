@@ -25,6 +25,7 @@ import tabletsIcon from "../../../assets/icons/categoriesIcons/tablets.png";
 import topsIcon from "../../../assets/icons/categoriesIcons/tops.png";
 import vehicleIcon from "../../../assets/icons/categoriesIcons/vehicle.png";
 import jewelleryIcon from "../../../assets/icons/categoriesIcons/jewellery.png";
+import Toast from "react-native-toast-message";
 
 export default function CategoryScreen() {
     const { categoryId } = useLocalSearchParams(); 
@@ -103,11 +104,12 @@ export default function CategoryScreen() {
                     newPage === 1 ? newProducts : [...prevProducts, ...newProducts]
                 );
                 setTotalPages(fetchedTotalPages || 1);
-            } else {
-                console.error("No products found in response:", response);
-            }
+            } 
         } catch (error) {
-            console.error("Error fetching products:", error);
+            Toast.show({
+                type: "error",
+                text1: "Error fetching products"
+            });
         } finally {
             setLoading(false);
             setIsLoadingMore(false);

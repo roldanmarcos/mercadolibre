@@ -24,23 +24,23 @@ const Purchase = ({ totalPrice, priceShipping }) => {
             Toast.show({
                 type: 'success',
                 position: 'bottom',
-                text1: 'Compra realizada con éxito',
+                text1: 'Purchase successful',
                 visibilityTime: 3000,
             });
             setUser(newUser);
             navigation.navigate('home');
         } catch (error) {
-            const errorMessage = error.response?.data?.message || error.message || 'Error desconocido';
+            const errorMessage = error.response?.data?.message || error.message || 'Unknown error';
             Toast.show({
                 type: 'error',
                 position: 'bottom',
-                text1: 'Error al realizar la compra',
+                text1: 'Error during purchase',
                 text2: errorMessage,
                 visibilityTime: 3000,
             });
         }
     };
-
+    
     return (
         <TemplateWithBack name="Purchase">
             <ScrollView contentContainerStyle={styles.scrollViewContent} style={{ flex: 1 }}>
@@ -50,12 +50,12 @@ const Purchase = ({ totalPrice, priceShipping }) => {
                         <Text style={styles.totalPrice}>$ {totalPrice}</Text>
                     </View>
                     <View style={styles.shippingRow}>
-                        <Text style={styles.shippingText}>Envío</Text>
+                        <Text style={styles.shippingText}>Shipping</Text>
                         <Text style={styles.shippingPrice}>$ {priceShipping}</Text>
                     </View>
                 </View>
                 <View style={styles.containerBottom}>
-                    <Text style={styles.paymentTitle}>Elegí cómo pagar</Text>
+                    <Text style={styles.paymentTitle}>Choose how to pay</Text>
 
                     <InputWithName 
                         title="Name"

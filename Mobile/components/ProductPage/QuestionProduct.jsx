@@ -39,19 +39,20 @@ const QuestionProduct = ({ product }) => {
             Toast.show({
                 type: 'success',
                 position: 'top',
-                text1: 'Mensaje enviado con éxito',
+                text1: 'Message sent successfully',
                 visibilityTime: 3000,
             });
         } catch (error) {
             Toast.show({
                 type: 'error',
                 position: 'top',
-                text1: 'Error al enviar mensaje',
-                text2: 'Inicie sesión para completar la operación',
+                text1: 'Error sending message',
+                text2: 'Please log in to complete the operation.',
                 visibilityTime: 3000,
             });
         }
     };
+    
 
     const answerQuestion = async (questionId) => {
         try {
@@ -62,34 +63,33 @@ const QuestionProduct = ({ product }) => {
                 }
                 return question;
             });
-            console.log("hiciste la pregunta")
             setQuestions(updatedQuestions);
             setAnswer('');
             setAnsweringQuestionId(null);
             Toast.show({
                 type: 'success',
                 position: 'top',
-                text1: 'Respuesta enviada con éxito',
+                text1: 'Answer sent successfully',
                 visibilityTime: 3000,
             });
         } catch (error) {
-            console.error;
             Toast.show({
                 type: 'error',
                 position: 'top',
-                text1: 'Error al responder',
-                text2: error.message || "Error desconocido",
+                text1: 'Error sending answer',
+                text2: error.message || 'Unknown error',
                 visibilityTime: 3000,
             });
         }
     };
+    
 
     return (
         <SectionWithName title="Questions">
             <View style={styles.container}>
                 <View style={styles.askContainer}>
                     <TextInput 
-                        placeholder="Do a question"
+                        placeholder="Make a question"
                         style={styles.input}
                         value={text}
                         onChangeText={(text) => setText(text)} 

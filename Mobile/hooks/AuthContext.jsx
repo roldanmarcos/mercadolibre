@@ -10,7 +10,6 @@ export const AuthProvider = ({ children }) => {
     const router = useRouter();
     const [user, setUser] = useState(null);
     const [token, setToken] = useState("");
-    const [error, setError] = useState("");
 
     useEffect(() => {
         const initializeAuth = async () => {
@@ -21,8 +20,10 @@ export const AuthProvider = ({ children }) => {
                     setUser(userData);
                 }
             } catch (error) {
-                console.error("Error al restaurar sesión:", error);
-                setError("No se pudo restaurar la sesión.");
+                Toast.show({
+                    type: "error",
+                    text1: "Error restoring"
+                });
             }
         };
         initializeAuth();
@@ -33,40 +34,37 @@ export const AuthProvider = ({ children }) => {
         if (!email || email.trim() === "") {
             Toast.show({
                 type: "error",
-                text1: "Por favor, ingresa un correo electrónico válido.",
+                text1: "Please enter a valid email address.",
             });
             return;
         }
-
+    
         if (!password || password.trim() === "") {
             Toast.show({
                 type: "error",
-                text1: "Por favor, ingresa una contraseña válida.",
+                text1: "Please enter a valid password.",
             });
             return;
         }
-
+    
         try {
             const result = await Api.login(email, password);
             setUser(result);
-
             Toast.show({
                 type: "success",
-                text1: "Inicio de sesión exitoso",
-                text2: "Iniciaste sesión correctamente",
+                text1: "Login successful",
+                text2: "You have logged in successfully.",
             });
             router.push("/(tabs)/home");
         } catch (err) {
-        
-            setError("Credenciales inválidas, intenta nuevamente.");
             Toast.show({
                 type: "error",
-                text1: "Error de Inicio de sesión",
-                text2: "Hubo un problema al iniciar sesión, intenta nuevamente.",
+                text1: "Login Error",
+                text2: "There was a problem logging in. Please try again.",
             });
         }
     };
-
+    
     const handleLogout = async () => {
         await removeToken();
         setUser(null);

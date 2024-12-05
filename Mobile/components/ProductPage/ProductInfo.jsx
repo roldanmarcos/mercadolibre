@@ -24,17 +24,20 @@ const ProductInfo = ({ product }) => {
                 Toast.show({
                     type: 'success',
                     position: 'bottom',
-                    text1: 'Producto añadido con éxito',
+                    text1: 'Product added successfully',
                     visibilityTime: 3000,
                 })
             } catch (error) {
-                console.log(error)
+                Toast.show({
+                    type: "error",
+                    text1: "Error adding product to cart"
+                });
             }
         } else {
             Toast.show({
                 type: 'error',
                 position: 'bottom',
-                text1: 'Inicie sesión para agregar productos al carrito',
+                text1: 'You must log in to add products to the cart.',
                 visibilityTime: 3000,
             });
         }
@@ -79,13 +82,13 @@ const ProductInfo = ({ product }) => {
                         </TouchableHighlight>
                     )   
                 ) : (
-                    <Text>No hay imágenes disponibles</Text>
+                    <Text>No images available</Text>
                 )}      
             </View>
 
             <View style={styles.prices}>
                 <Text style={styles.price}>${(product.price).toFixed(2)}</Text>
-                <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text>
+                <Text style={styles.installments}>In 12 payments of ${priceDivided}</Text>
             </View>
             <View style={styles.shippingContainer}>
                 <Text style={styles.shipping}>Shipping: ${productShipping}</Text>

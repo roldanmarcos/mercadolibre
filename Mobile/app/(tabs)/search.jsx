@@ -5,6 +5,7 @@ import { FlatList, StyleSheet, View, Text } from "react-native";
 import NoResultsFound from "../../assets/images/NoResultsFound.svg";
 import ProductMobile from "../../components/Product/ProductMobile"; 
 import service from "../../service/Api";
+import Toast from "react-native-toast-message";
 
 export default function Search() {
     const [products, setProducts] = useState([]);
@@ -23,7 +24,10 @@ export default function Search() {
             setProducts(prevProducts => [...prevProducts, ...response.products]);
             setCurrentPage(prevPage => prevPage + 1);
         } catch (error) {
-            console.error("Error al cargar los productos: ", error);
+            Toast.show({
+                type: "error",
+                text1: "Error fetching products"
+            });
             setError(error.message);
         } finally {
             setLoading(false);
@@ -72,7 +76,7 @@ export default function Search() {
                         ) : (
                             <View style={styles.noResultsContainer}>
                                 <NoResultsFound />
-                                <Text style={styles.noResultsText}>Intente buscar un producto</Text>
+                                <Text style={styles.noResultsText}>Try to search a product</Text>
                             </View>
                         )
                     }
