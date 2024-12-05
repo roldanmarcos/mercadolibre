@@ -15,10 +15,58 @@ const Purchase = ({ totalPrice, priceShipping }) => {
     const [cvv, setCvv] = useState('');
     const [name, setName] = useState('');
     const { setUser } = useAuthContext();
+    const [error, setError] = useState('');
     
     const navigation = useNavigation();
+    
+    const validateExpirationDate = (date) => {
+        const regex = /^\d{4}\/(0[1-9]|1[0-2])$/;
+        return regex.test(date);
+    };
 
     const shopMethod = async () => {
+        if (!name.trim()) {
+            Toast.show({
+                type: 'error',
+                text1: 'Name cannot be blank',
+            });
+            return;
+        }
+
+        if (!cardNumber.trim()) {
+            Toast.show({
+                type: 'error',
+                text1: 'Card number cannot be blank',
+            });
+            return;
+        }
+
+        if (!cvv.trim()) {
+            Toast.show({
+                type: 'error',
+                text1: 'Card CVV cannot be blank',
+            });
+            return;
+        }
+
+        if (!expirationDate.trim()) {
+            Toast.show({
+                type: 'error',
+                text1: 'Expiration date cannot be blank',
+            });
+            return;
+        }
+
+        if (!validateExpirationDate(expirationDate)) {
+            Toast.show({
+                type: 'error',
+                text1: "Invalid expiration date format. Use 'yyyy/MM'.",
+            });
+            return;
+        }
+        
+        setError('');
+
         try {
             const newUser = await service.purchaseCart(cardNumber, expirationDate, cvv, name);
             Toast.show({
@@ -30,12 +78,11 @@ const Purchase = ({ totalPrice, priceShipping }) => {
             setUser(newUser);
             navigation.navigate('home');
         } catch (error) {
-            const errorMessage = error.response?.data?.message || error.message || 'Unknown error';
+            setError('Invalid credentials, please try again.');
             Toast.show({
                 type: 'error',
-                position: 'bottom',
-                text1: 'Error during purchase',
-                text2: errorMessage,
+                position: 'top',
+                text1: 'Registration error',
                 visibilityTime: 3000,
             });
         }
@@ -77,6 +124,7 @@ const Purchase = ({ totalPrice, priceShipping }) => {
                         value={expirationDate}
                         onChangeText={(text) => setDate(text)}
                     />
+                    {error ? <Text style={styles.error}>{error}</Text> : null}
                     <CustomButton title="Comprar" onPress={shopMethod} /> 
                 </View>
             </ScrollView>
@@ -158,4 +206,3 @@ const styles = StyleSheet.create({
 });
 
 export default Purchase;
-
