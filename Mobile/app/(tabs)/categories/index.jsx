@@ -79,7 +79,6 @@ const categoryNames = {
 export default function Categories() {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
     const router = useRouter();
 
 
@@ -90,7 +89,6 @@ export default function Categories() {
                 setCategories(data);
                 setLoading(false);
             } catch (err) {
-                setError(err.message);
                 setLoading(false);
             }
         };

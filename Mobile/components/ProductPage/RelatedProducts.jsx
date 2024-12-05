@@ -6,7 +6,6 @@ import service from "../../service/Api"
 
 const RelatedProducts = ({ product }) => {
     const [relatedProducts, setRelatedProducts] = useState([]);
-    const [error, setError] = useState(null);
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -18,7 +17,6 @@ const RelatedProducts = ({ product }) => {
                     type: "error",
                     text1: "Error fetching products"
                 });
-                setError(err.message);
             }
         };
         fetchProducts();

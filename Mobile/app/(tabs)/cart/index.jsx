@@ -13,7 +13,6 @@ import Toast from "react-native-toast-message";
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
-    const [error, setError] = useState(null);
     const [totalProducts, setTotalProducts] = useState(0);
     const {user, setUser} = useAuthContext()
     const isFocused = useIsFocused();
@@ -52,7 +51,10 @@ export default function Cart() {
                 setCart({ ...cartResponse, items: updatedItems });
 
             } catch (err) {
-                setError(err.message);
+                Toast.show({
+                    type: "error",
+                    text1: "Error fetching cart"
+                });
             }
         } else { router.push("/(tabs)/user") };
     };

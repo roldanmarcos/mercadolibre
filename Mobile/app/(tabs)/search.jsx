@@ -9,7 +9,6 @@ import Toast from "react-native-toast-message";
 
 export default function Search() {
     const [products, setProducts] = useState([]);
-    const [error, setError] = useState(null);
     const [searchQuery, setSearchQuery] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -28,7 +27,6 @@ export default function Search() {
                 type: "error",
                 text1: "Error fetching products"
             });
-            setError(error.message);
         } finally {
             setLoading(false);
         }
