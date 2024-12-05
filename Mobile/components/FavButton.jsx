@@ -5,7 +5,7 @@ import StarIconFilled from "../assets/icons/starIconFilled.svg";
 import { useState, useEffect } from 'react';
 import { useAuthContext } from "../hooks/AuthContext";
 import service from '../service/Api'
-import { useNavigation, useRouter } from "expo-router";
+import {  useRouter } from "expo-router";
 
 const FavButton = ({ productId }) => {
 
