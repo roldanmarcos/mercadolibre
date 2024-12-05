@@ -24,7 +24,6 @@ const RelatedProducts = ({ product }) => {
 
     return (
         <SectionWithName title="Related Products">
-            <View style={styles.parent}>
                 <View style={styles.container}>
                     {relatedProducts.length > 0 ? (
                         relatedProducts.map((item) => 
@@ -34,7 +33,6 @@ const RelatedProducts = ({ product }) => {
                         )
                     ) : (<Text> There are no related products </Text>)}
                 </View>
-            </View>
         </SectionWithName>
     );
 };
@@ -46,15 +44,12 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         borderWidth: 1,
         borderColor: '#00000040',
+        flexWrap: 'wrap',
+        flexDirection: 'row',
     },
-    grid: {
-        alignItems: 'center',
-    },
-    parent: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
+    product: {
+        width: '50%',
+    }
 });
 
 export default RelatedProducts;
