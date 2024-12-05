@@ -7,7 +7,7 @@ const InputSearch = ({ searchQuery, onSearchChange, onSearchSubmit }) => {
         <View style={styles.container}>
             <TextInput
                 style={styles.input}
-                placeholder="Buscar productos, marcas y más..."
+                placeholder="Search for products, brands, and more..."
                 value={searchQuery}
                 onChangeText={onSearchChange}
                 onSubmitEditing={onSearchSubmit}

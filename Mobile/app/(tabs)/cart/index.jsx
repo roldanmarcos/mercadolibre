@@ -13,6 +13,7 @@ import Toast from "react-native-toast-message";
 
 export default function Cart() {
     const [cart, setCart] = useState({ user: null, items: [] });
+    const [error, setError] = useState(null);
     const [totalProducts, setTotalProducts] = useState(0);
     const {user, setUser} = useAuthContext()
     const isFocused = useIsFocused();
