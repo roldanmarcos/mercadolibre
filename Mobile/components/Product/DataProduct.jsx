@@ -5,7 +5,7 @@ const DataProduct = ({ product }) => {
     return(
         <View style={styles.container}>
             <Text style={styles.productName}>{product.title}</Text>
-            <Text style={styles.owner}>Por {product.owner.name}</Text>
+            <Text style={styles.owner}>By {product.owner.name}</Text>
     </View>
     );
 };

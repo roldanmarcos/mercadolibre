@@ -27,7 +27,7 @@ const ProductMobile = ({product}) => {
                 <DataProduct product={product}/>
                 <View style={styles.priceDataProduct}>
                     <Text style={styles.price}>$ {product.price ? product.price.toFixed(2) : '0.00'}</Text>
-                    <Text style={styles.installments}>En 12 cuotas de ${priceDivided}</Text>
+                    <Text style={styles.installments}>In 12 payments of ${priceDivided}</Text>
                 </View>
             </View>
         </View>
