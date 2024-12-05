@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
         height: 40,
         borderColor: 'transparent',
         paddingLeft: 10,
-        fontSize: 16,
+        fontSize: 13,
     },
     button: {
         height: 40,

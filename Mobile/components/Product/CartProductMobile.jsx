@@ -53,6 +53,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
                 width: '100%',
                 alignItems: 'flex-start',
                 marginBottom: 10,
+                overflow: 'hidden',
             },
             info: {
                 paddingTop: 5,
