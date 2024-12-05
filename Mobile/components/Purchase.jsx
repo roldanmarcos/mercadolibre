@@ -76,6 +76,7 @@ const Purchase = ({ totalPrice, priceShipping }) => {
                 visibilityTime: 3000,
             });
             setUser(newUser);
+            navigation.navigate('index');
             navigation.navigate('home');
         } catch (error) {
             setError('Invalid credentials, please try again.');

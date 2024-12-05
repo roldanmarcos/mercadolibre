@@ -31,7 +31,7 @@ const LoginForm = () => {
             <View style={styles.passwordContainer}>
                 <InputWithName 
                     title="Password" 
-                    example="*****"
+                    example="**********"
                     value={password}
                     secureTextEntry={!showPassword}
                     onChangeText={(text) => setPassword(text)} 

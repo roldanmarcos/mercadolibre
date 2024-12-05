@@ -7,9 +7,9 @@ export default function UserStack() {
         headerShown: false,
       }}
     >
-      <Stack.Screen name="index" options={{ title: "User Profile" }} />
-      <Stack.Screen name="register" options={{ title: "Register" }} />
-      <Stack.Screen name="likedProducts" options={{ title: "user liked products" }} />
+      <Stack.Screen name="index" />
+      <Stack.Screen name="register" />
+      <Stack.Screen name="likedProducts" />
       <Stack.Screen name="sales" />
       <Stack.Screen name="purchases" />
       <Stack.Screen name="myProducts" />
