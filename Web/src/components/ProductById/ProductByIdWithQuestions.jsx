@@ -2,10 +2,10 @@ import "./ProductByIdWQ.css"
 import ProductById from "./ProductById";
 import ProductQuestions from "../ProductQuestions/ProductQuestions";
 
-const ProductByIdWithQuestions = () => {
+const ProductByIdWithQuestions = ({ isLoggedIn }) => {
     return (
         <div className="ProductByIdWQ">
-            <ProductById />
+            <ProductById isLoggedIn={isLoggedIn}/>
             <ProductQuestions />
         </div>
     );

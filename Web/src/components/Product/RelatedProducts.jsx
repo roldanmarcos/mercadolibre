@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import service from '../../service/Api'
 
-const RelatedProducts = () => {
+const RelatedProducts = ({ isLoggedIn }) => {
     const {id} = useParams()
     const [relatedProducts, setRelatedProducts] = useState([])
     const [error, setError] = useState(null);
@@ -32,7 +32,7 @@ const RelatedProducts = () => {
             <div className="products">
             {relatedProducts.length > 0 ? (
                     relatedProducts.slice(0, 6).map(product => (
-                        <Product key={product.id} product={product} />
+                        <Product key={product.id} product={product} isLoggedIn={isLoggedIn}/>
                     ))
                 ) : (
                     <p>No hay productos relacionados.</p>

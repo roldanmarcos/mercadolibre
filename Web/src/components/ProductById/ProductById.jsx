@@ -56,7 +56,7 @@ const ProductById = ({ isLoggedIn }) => {
             <ProductHorizontal images={images} isLoggedIn={isLoggedIn}/>
             <ProductCharacteristics characteristics={characteristics} />
             <ProductDescription description={description}/>
-            <RelatedProducts />
+            <RelatedProducts isLoggedIn={isLoggedIn}/>
         </div>
     );
 };

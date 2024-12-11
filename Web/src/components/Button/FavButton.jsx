@@ -16,7 +16,7 @@ const FavButton = ({ productId, updateLikedProducts, isLoggedIn }) => {
             }
         };
         checkIfLiked();
-    }, [productId]);
+    }, [productId, isLoggedIn]);
 
     const toggleLiked = async () => {
         if(isLoggedIn) {
