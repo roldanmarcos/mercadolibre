@@ -5,7 +5,7 @@ import './SearchPage.css';
 import Product from '../../components/Product/Product';
 import useProducts from '../../hooks/useProducts';
 
-const SearchPage = () => {
+const SearchPage = ({ isLoggedIn }) => {
     const [searchParams] = useSearchParams();
     const searchQuery = searchParams.get('query');
 
@@ -32,7 +32,7 @@ const SearchPage = () => {
             <div className="search-product-list">
                 {products.length > 0 ? (
                     products.map((product) => (
-                        <Product key={product.id} product={product} />
+                        <Product key={product.id} product={product} isLoggedIn={isLoggedIn}/>
                     ))
                 ) : (
                     <div>No hay productos para esa búsqueda.</div>

@@ -37,7 +37,7 @@ const App = () => {
             <Route path="/purchase" element={<Purchase />} />
             <Route path="/product/:id" element={<ProductByIdWithQuestions isLoggedIn={isLoggedIn}/>} /> 
             <Route path="/category/:id" element={<CategoryProductsPage/>} />
-            <Route path="/search" element={<SearchPage />} />
+            <Route path="/search" element={<SearchPage isLoggedIn={isLoggedIn}/>} />
           </Route>
         </Routes>
         <ToastContainer /> 
