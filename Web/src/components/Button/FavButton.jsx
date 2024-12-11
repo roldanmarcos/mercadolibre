@@ -10,6 +10,9 @@ const FavButton = ({ productId, updateLikedProducts }) => {
     useEffect(() => {
         const checkIfLiked = async () => {
             const user = await service.getUser();
+            if (!user) {
+                return
+            }
             const isProductLiked = user.likedProducts.some(product => product.id === productId);
             setIsLiked(isProductLiked);
         };
@@ -17,6 +20,10 @@ const FavButton = ({ productId, updateLikedProducts }) => {
     }, [productId]);
 
     const toggleLiked = async () => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            return;
+        }
         try {
             const updatedProduct = await service.likeProduct(productId); 
             setIsLiked(!isLiked);
