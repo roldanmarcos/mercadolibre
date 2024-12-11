@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import service from '../../service/Api'
 import Product from '../Product/Product';
 
-const UserNav = () => {
+const UserNav = ({ isLoggedIn }) => {
 
     const [userData, setUserData] = useState({
         likedProducts: [],
@@ -67,7 +67,7 @@ const UserNav = () => {
         return (
             productList.length > 0 ? (
                 productList.map(product => (
-                    <Product key={product.id} product={product} updateLikedProducts={(id) => updateLikedProducts(id)} />
+                    <Product key={product.id} product={product} updateLikedProducts={(id) => updateLikedProducts(id)} isLoggedIn={isLoggedIn}/>
                 ))
             ) : (
                 <p>No hay productos disponibles.</p>

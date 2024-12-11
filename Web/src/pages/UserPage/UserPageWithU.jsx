@@ -9,7 +9,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState , useEffect} from 'react';
 import service from '../../service/Api'
 
-const UserPageWithU = ({setLoggedIn}) => {
+const UserPageWithU = ({setLoggedIn, isLoggedIn}) => {
     const [userName, setUserName] = useState('')
 
     useEffect(() => {
@@ -46,7 +46,7 @@ const UserPageWithU = ({setLoggedIn}) => {
                 </div>
             </div>
             <div className="menu">
-                <UserNav />
+                <UserNav isLoggedIn={isLoggedIn}/>
             </div>
         </>
     );

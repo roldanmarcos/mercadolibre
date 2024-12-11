@@ -4,7 +4,7 @@ import Pagination from '../../components/Pagination/Pagination';
 import './HomePage.css';
 import useProducts from '../../hooks/useProducts';
 
-const HomePage = () => {
+const HomePage = ({ isLoggedIn }) => {
     const {
         products,
         loading,
@@ -23,7 +23,7 @@ const HomePage = () => {
                 {products.length > 0 ? (
                     <div className="products-grid">
                         {products.map((p) => (
-                            <Product key={p.id} product={p} />
+                            <Product key={p.id} product={p} isLoggedIn={isLoggedIn}/>
                         ))}
                     </div>
                 ) : (

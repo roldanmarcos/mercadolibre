@@ -8,7 +8,7 @@ import InputSelectUnits from '../InputSelect/InputSelectUnits';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
-const ProductInfo = () => {
+const ProductInfo = ({ isLoggedIn }) => {
     const { id } = useParams();
     const [productName, setProductName] = useState('');
     const [productOwner, setProductOwner] = useState('');
@@ -79,7 +79,7 @@ const ProductInfo = () => {
     return (
         <div className="ProductInfo">
             <div className="info">
-                <FavButton productId={id}/>
+                <FavButton productId={id} isLoggedIn={isLoggedIn}/>
                 <p className="title">{productName}</p>
                 <Link to={`/user/${productOwner.id}`}>
                 <p className="owner">Por {productOwner.name}</p>

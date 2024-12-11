@@ -2,11 +2,11 @@ import './ProductHorizontal.css'
 import ProductPhotos from './ProductPhotos';
 import ProductInfo from './ProductInfo'
 
-const ProductHorizontal = ({images}) => {
+const ProductHorizontal = ({images, isLoggedIn}) => {
     return (
         <div className="ProductHorizontal">
             <ProductPhotos images={images}/>
-            <ProductInfo />
+            <ProductInfo isLoggedIn={isLoggedIn}/>
         </div>
     );
 };

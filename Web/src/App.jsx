@@ -25,12 +25,12 @@ const App = () => {
     <BrowserRouter>
         <Routes>
           <Route path="/" element={<PageTemplate isLoggedIn={isLoggedIn} setLoggedIn={setLoggedIn}/>}>
-            <Route index element={<HomePage />} />
+            <Route index element={<HomePage isLoggedIn={isLoggedIn}/>} />
             <Route path="/categories" element={<CategoriesForm />} />
             <Route path="/login" element={<LoginForm setLoggedIn={setLoggedIn}/>} />
             <Route path="/register" element={<RegisterForm />} />
             <Route path="/user/:id" element={<UserPageWithoutU />} />
-            <Route path="/user" element={<UserPageWithU setLoggedIn={setLoggedIn}/>} />
+            <Route path="/user" element={<UserPageWithU setLoggedIn={setLoggedIn} isLoggedIn={isLoggedIn}/>} />
             <Route path="/editProduct/:id" element={<EditForm />} />
             <Route path="/newProduct" element={<NewProductForm />} />
             <Route path="/cart" element={<CartWithProducts />} />

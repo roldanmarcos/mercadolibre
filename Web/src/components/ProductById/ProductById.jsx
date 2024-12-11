@@ -9,7 +9,7 @@ import service from '../../service/Api';
 import './ProductById.css';
 import { useEffect, useState } from 'react';
 
-const ProductById = () => {
+const ProductById = ({ isLoggedIn }) => {
     const {id} = useParams();
     const [categoryId, setCategoryId] = useState('');
     const [categoryName, setCategoryName] = useState('');
@@ -53,7 +53,7 @@ const ProductById = () => {
                     <BasicButton text={capitalize(categoryName)} />
                 </Link>
             </div>
-            <ProductHorizontal images={images}/>
+            <ProductHorizontal images={images} isLoggedIn={isLoggedIn}/>
             <ProductCharacteristics characteristics={characteristics} />
             <ProductDescription description={description}/>
             <RelatedProducts />

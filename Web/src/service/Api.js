@@ -34,18 +34,14 @@ const register = async (name, email, password, image) => {
 };
 
 const getUser = async () => {
-  const token = localStorage.getItem('token');
-  if (!token) {
-    return;
-  }
   try {
     const response = await axios.get(`${baseUrl}/user`, {
-      headers: { 'Authorization': token }
+      headers: { 'Authorization': localStorage.getItem('token') }
     });
     return response.data;
   } catch (error) {
-    console.error("Error al obtener los datos del usuario: ", error.response?.data?.message || error.message);
-    return null;
+    console.error("Error al obtener los datos del usuario: ", error.response.data.message);
+    throw error;
   }
 };
 
@@ -225,10 +221,6 @@ const getRelatedProducts = async (id) => {
 };
 
 const likeProduct = async (id) => {
-  const token = localStorage.getItem('token');
-  if (!token) {
-    return;
-  }
   try {
     const response = await axios.put(`${baseUrl}/products/${id}/like`, {}, {
       headers: { Authorization: localStorage.getItem('token') }

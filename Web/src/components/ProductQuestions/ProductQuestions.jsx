@@ -29,6 +29,10 @@ const ProductQuestionsWithoutQ = () => {
         };
 
         const fetchUser = async () => {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                return;
+            }
             try {
                 const userData = await service.getUser();
                 setUserId(userData.id);

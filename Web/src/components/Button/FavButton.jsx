@@ -4,32 +4,29 @@ import starIconFilled from '../../assets/icons/starIconFilled.svg';
 import { useEffect, useState } from 'react';
 import service from '../../service/Api';
 
-const FavButton = ({ productId, updateLikedProducts }) => {
+const FavButton = ({ productId, updateLikedProducts, isLoggedIn }) => {
     const [isLiked, setIsLiked] = useState(false);
 
     useEffect(() => {
         const checkIfLiked = async () => {
+            if(isLoggedIn) {
             const user = await service.getUser();
-            if (!user) {
-                return
-            }
             const isProductLiked = user.likedProducts.some(product => product.id === productId);
             setIsLiked(isProductLiked);
+            }
         };
         checkIfLiked();
     }, [productId]);
 
     const toggleLiked = async () => {
-        const token = localStorage.getItem('token');
-        if (!token) {
-            return;
-        }
+        if(isLoggedIn) {
         try {
             const updatedProduct = await service.likeProduct(productId); 
             setIsLiked(!isLiked);
             updateLikedProducts(updatedProduct); 
         } catch (err) {
            return;
+        }
         }
     };
 
