@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import useProducts from '../../hooks/useProducts';
 import { useParams } from "react-router-dom";
 import service from "../../service/Api";
 import Product from "../../components/Product/Product";
@@ -27,7 +27,6 @@ import dressesIcon from "../../assets/icons/dressesIcon.svg";
 import jewelleryIcon from "../../assets/icons/jewelleryIcon.svg";
 import Pagination from "../../components/Pagination/Pagination"
 import './CategoryProductsPage.css'
-
 
 const categoryIcons = {
     "c_1": beautyIcon,
@@ -81,30 +80,21 @@ const categoryNames = {
 
 const CategoryProductsPage = () => {
     const { id } = useParams();
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(0);
 
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const productsData = await service.getProductsByCategory(id, currentPage);
-                setProducts(productsData.products);
-                setTotalPages(productsData.totalPages);
-                setLoading(false);
-            } catch (err) {
-                setError(err.message);
-                setLoading(false);
-            }
-        };
+    const {
+        products,
+        loading,
+        error,
+        currentPage,
+        totalPages,
+        setCurrentPage,
+    } = useProducts(
+        (page) => service.getProductsByCategory(id, page),
+        [id]
+    );
 
-        fetchProducts();
-    }, [id, currentPage]);
-
-    if (loading) return <div>Cargando productos...</div>;
-    if (error) return <div>Error al cargar productos: {error}</div>;
+    if (loading) return <p>Cargando productos...</p>;
+    if (error) return <p>Error al cargar productos: {error}</p>;
 
     const categoryIcon = categoryIcons[id];
     const categoryName = categoryNames[id];
@@ -116,7 +106,7 @@ const CategoryProductsPage = () => {
             </div>
             <div className="products-grid">
                 {products.length > 0 ? (
-                    products.map(product => (
+                    products.map((product) => (
                         <Product key={product.id} product={product} />
                     ))
                 ) : (
@@ -124,10 +114,10 @@ const CategoryProductsPage = () => {
                 )}
             </div>
             {totalPages > 1 && (
-                <Pagination 
-                    currentPage={currentPage} 
-                    totalPages={totalPages} 
-                    setCurrentPage={setCurrentPage} 
+                <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    setCurrentPage={setCurrentPage}
                 />
             )}
         </>
