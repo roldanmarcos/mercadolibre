@@ -35,20 +35,24 @@ const ProductInfo = ({ isLoggedIn }) => {
         };
 
         const fetchUser = async () => {
-            try {
-                const user = await service.getUser(); 
-                setUserId(user.id); 
-            } catch (err) {
-                return;
+            if(isLoggedIn) {
+                try {
+                    const user = await service.getUser(); 
+                    setUserId(user.id); 
+                } catch (err) {
+                    return;
+                }
             }
         };
 
         const fetchCart = async () => {
-            try {
-                const cartBody = await service.getCart();
-                setAmount(cartBody.amount); 
-            } catch (err) {
-                setError(err.message);
+            if(isLoggedIn) {
+                try {
+                    const cartBody = await service.getCart();
+                    setAmount(cartBody.amount); 
+                } catch (err) {
+                    setError(err.message);
+                }
             }
         };
 
@@ -65,11 +69,11 @@ const ProductInfo = ({ isLoggedIn }) => {
     const navigate = useNavigate();
 
     const handleAdd = async () => {
-        try {
+        if(isLoggedIn) {
             await service.addProductToCart(id, amount); 
             toast.success('Producto añadido al carrito');
             navigate('/cart');
-        } catch (error) {
+        } else {
             toast.error('No se pudo añadir al carrito: debe iniciar sesion');
         }
     };

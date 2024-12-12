@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import arrowResponse from '../../assets/icons/arrowResponse.svg';
 
-const ProductQuestionsWithoutQ = () => {
+const ProductQuestionsWithoutQ = ({ isLoggedIn }) => {
     const { id } = useParams();
     const [text, setText] = useState('');
     const [questions, setQuestions] = useState([]);
@@ -29,15 +29,13 @@ const ProductQuestionsWithoutQ = () => {
         };
 
         const fetchUser = async () => {
-            const token = localStorage.getItem('token');
-            if (!token) {
-                return;
-            }
-            try {
-                const userData = await service.getUser();
-                setUserId(userData.id);
-            } catch (err) {
-                toast.error('Error al obtener el usuario');
+            if(isLoggedIn) {
+                try {
+                    const userData = await service.getUser();
+                    setUserId(userData.id);
+                } catch (err) {
+                    toast.error('Error al obtener el usuario');
+                }
             }
         };
 
@@ -46,13 +44,17 @@ const ProductQuestionsWithoutQ = () => {
     }, [id]);
 
     const askQuestion = async () => {
-        try {
-            await service.addQuestionProduct(id, text);
-            setQuestions([...questions, { text, response: null, id: questions.length + 1 }]);
-            setText('');
-            toast.success('Pregunta enviada con éxito');
-        } catch (error) {
-            toast.error('Error al enviar la pregunta');
+        if(isLoggedIn) {
+            try {
+                await service.addQuestionProduct(id, text);
+                setQuestions([...questions, { text, response: null, id: questions.length + 1 }]);
+                setText('');
+                toast.success('Pregunta enviada con éxito');
+            } catch (error) {
+                toast.error('Error al enviar la pregunta');
+            }
+        } else {
+            toast.error('Iniciar sesión para poder preguntar');
         }
     };
 

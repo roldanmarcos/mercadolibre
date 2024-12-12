@@ -6,7 +6,7 @@ const ProductByIdWithQuestions = ({ isLoggedIn }) => {
     return (
         <div className="ProductByIdWQ">
             <ProductById isLoggedIn={isLoggedIn}/>
-            <ProductQuestions />
+            <ProductQuestions isLoggedIn={isLoggedIn}/>
         </div>
     );
 };
