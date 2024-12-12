@@ -3,6 +3,7 @@ import starIcon from '../../assets/icons/starIcon.svg';
 import starIconFilled from '../../assets/icons/starIconFilled.svg';
 import { useEffect, useState } from 'react';
 import service from '../../service/Api';
+import { toast } from 'react-toastify';
 
 const FavButton = ({ productId, updateLikedProducts, isLoggedIn }) => {
     const [isLiked, setIsLiked] = useState(false);
@@ -20,13 +21,15 @@ const FavButton = ({ productId, updateLikedProducts, isLoggedIn }) => {
 
     const toggleLiked = async () => {
         if(isLoggedIn) {
-        try {
-            const updatedProduct = await service.likeProduct(productId); 
-            setIsLiked(!isLiked);
-            updateLikedProducts(updatedProduct); 
-        } catch (err) {
-           return;
-        }
+            try {
+                const updatedProduct = await service.likeProduct(productId); 
+                setIsLiked(!isLiked);
+                updateLikedProducts(updatedProduct); 
+            } catch (err) {
+            return;
+            }
+        } else {
+            toast.error('Inicia sesión para agregar a favoritos');
         }
     };
 

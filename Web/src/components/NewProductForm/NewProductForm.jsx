@@ -81,15 +81,18 @@ const NewProductForm = () => {
                 <InputWithName 
                     name="Price"
                     value={price}
-                    onChange={(e) => setPrice(e.target.value)}/>
+                    onChange={(e) => setPrice(e.target.value)}
+                    type="number"/>
                 <InputWithName 
                     name="Stock"
                     value={stock}
-                    onChange={(e) => setStock(e.target.value)}/>
+                    onChange={(e) => setStock(e.target.value)}
+                    type="number"/>
                 <InputWithName 
                     name="Shipping"
                     value={shipping.price}
-                    onChange={(e) => setShipping({...shipping, price: e.target.value})}/>
+                    onChange={(e) => setShipping({...shipping, price: e.target.value})}
+                    type="number"/>
                 <InputSelectWithName 
                     name="Category" 
                     value={categoryId}
