@@ -54,12 +54,7 @@ const CartWithProducts = () => {
             const price = parseFloat(item.product.price) || 0;
             const quantity = parseFloat(item.product.quantity) || 0;
             return acc + (price * quantity);
-    
-            console.log(`Producto: ${item.product.title}, Precio: ${price}, Cantidad: ${quantity}`);
-            return acc + price * quantity;
         }, 0);
-    
-        console.log(`Total calculado: ${total}`);
         setTotalProducts(total);
     }, [cart?.items]);
     

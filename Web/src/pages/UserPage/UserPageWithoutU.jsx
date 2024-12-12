@@ -27,7 +27,6 @@ const UserPageWithoutU = () => {
                 const user = await service.getUserById(id);
                 setUserName(user.name);
             } catch (err) {
-                console.error("Error fetching user:", err);
             }
         };
 

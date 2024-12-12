@@ -15,7 +15,6 @@ const RelatedProducts = ({ isLoggedIn }) => {
                 const products = await service.getRelatedProducts(id)
                 setRelatedProducts(products);
             } catch (err) {
-                console.error("Error fetching user:", err);
                 setError(err.message);
             }
         };
