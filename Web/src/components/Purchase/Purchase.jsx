@@ -17,8 +17,7 @@ const Purchase = () => {
                 priceProduct={priceProduct} 
                 priceShipping={priceShipping} 
             />
-            </div>
-
+        </div>
     )         
 
 };

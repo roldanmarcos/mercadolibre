@@ -62,4 +62,3 @@ const ProductById = ({ isLoggedIn }) => {
 };
 
 export default ProductById;
-

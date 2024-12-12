@@ -3,7 +3,6 @@ import chevronDown from '../../assets/icons/chevronDownIcon.svg'
 import { useEffect, useState } from 'react';
 import service from '../../service/Api';
 
-
 const InputSelect = ({ value, onChange }) => {
   const [categories,setCategories] = useState([]);
   const [showOptions, setShowOptions] = useState(false);

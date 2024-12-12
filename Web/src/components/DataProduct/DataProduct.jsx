@@ -9,7 +9,7 @@ const DataProduct = ({ name, image, owner, onDelete }) => {
             <div className="Info">
                 <p className="productName">{name}</p>
                 <p className="owner">Por {owner}</p>
-                <button onClick={onDelete}>Eliminar</button> {/* Vincula el botón a la función onDelete */}
+                <button onClick={onDelete}>Eliminar</button>
             </div>
         </div>
     );

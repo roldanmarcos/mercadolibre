@@ -11,7 +11,6 @@ import BasicButton from "../Button/BasicButton";
 import { useNavigate } from "react-router-dom";
 import { toast } from 'react-toastify';
 
-
 const NewProductForm = () => {
     const [title, setTitle] = useState('')
     const [description, setDescription] = useState('')

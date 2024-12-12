@@ -23,7 +23,6 @@ const RegisterForm = () => {
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');
             toast.error('Error en el register:' + (error.message || "Error desconocido"));
-            
         }
     }
 

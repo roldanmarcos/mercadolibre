@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import './Amount.css';
-import service from '../../service/Api'
+import service from '../../service/Api';
 
 const Amount = ({ amount, setAmount, max, productId}) => {
 

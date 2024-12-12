@@ -63,7 +63,6 @@ const CartWithProducts = () => {
         setTotalProducts(total);
     }, [cart?.items]);
     
-
     const totalShipping = cart?.items.length > 0 
         ? cart?.items.reduce((acc, item) => acc + parseFloat(item.product.shipping), 0) 
         : 0;

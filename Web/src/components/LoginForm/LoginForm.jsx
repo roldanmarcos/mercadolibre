@@ -24,7 +24,6 @@ const LoginForm = ({setLoggedIn}) => {
         } catch (err) {
             setError('Credenciales inválidas, intenta nuevamente.');
             toast.error('Error en el login: credenciales incorrectas');
-            
         }
     };
 

@@ -23,8 +23,6 @@ const RelatedProducts = ({ isLoggedIn }) => {
         fetchProducts();
     }, [id]);
 
-
-
     return (
         <div className='RelatedProducts' >
             <h1>Productos relacionados</h1>
