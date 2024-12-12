@@ -13,6 +13,7 @@ const Header = ({ isLoggedIn, setLoggedIn }) => {
 
     useEffect(() => {
         const fetchUser = async () => {
+            if (localStorage.getItem('token')) {
                 try {
                     const user = await service.getUser(); 
                     setUserName(user.name); 
@@ -22,8 +23,8 @@ const Header = ({ isLoggedIn, setLoggedIn }) => {
                         setError(err.message);
                     }
                 }
+            }
         };
-
         fetchUser();
     }, [isLoggedIn]);
 
