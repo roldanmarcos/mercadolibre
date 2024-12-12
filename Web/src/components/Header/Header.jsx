@@ -13,15 +13,15 @@ const Header = ({ isLoggedIn, setLoggedIn }) => {
 
     useEffect(() => {
         const fetchUser = async () => {
-            try {
-                const user = await service.getUser(); 
-                setUserName(user.name); 
-                setLoggedIn(true)
-            } catch (err) {
-                if (err.response && err.response.status !== 401) {
-                    setError(err.message);
+                try {
+                    const user = await service.getUser(); 
+                    setUserName(user.name); 
+                    setLoggedIn(true)
+                } catch (err) {
+                    if (err.response && err.response.status !== 401) {
+                        setError(err.message);
+                    }
                 }
-            }
         };
 
         fetchUser();
