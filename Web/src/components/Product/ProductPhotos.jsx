@@ -2,7 +2,7 @@ import './ProductPhotos.css'
 import { useState, useEffect } from 'react';
 
 const ProductPhotos = ({ images }) => {
-    const [mainImage, setMainImage] = useState(images && images.length > 0 ? images[0] : null);
+    const [mainImage, setMainImage] = useState(null);
 
     useEffect(() => {
         if (images && images.length > 0) {
