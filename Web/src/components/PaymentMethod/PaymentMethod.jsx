@@ -70,11 +70,13 @@ const PaymentMethod = () => {
                     name="Card Number"
                     value={cardNumber}
                     onChange={(e) => setCardNumber(e.target.value)}
+                    type='number'
                 />
                 <InputWithName
                     name="CVV"
                     value={cvv}
                     onChange={(e) => setCvv(e.target.value)}
+                    type='number'
                 />
                 <InputWithName
                     name="Expiration date"
