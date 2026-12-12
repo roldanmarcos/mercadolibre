@@ -1,3 +1,17 @@
+## Capturas del proyecto
+
+### Catálogo de productos
+
+<img src="screenshots/catalogo-productos.png" alt="Catálogo de productos" width="700">
+
+### Detalle del producto
+
+<img src="screenshots/detalle-producto.png" alt="Detalle de un producto" width="700">
+
+### Carrito de compras
+
+<img src="screenshots/carrito.png" alt="Carrito de compras en la aplicación móvil" width="300">
+
 # Enunciado
 
 https://github.com/unq-ui/material/tree/master/TPs/2024s2
